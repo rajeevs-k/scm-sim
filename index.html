@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scm-sim · Buyer mockup</title>
+<meta name="description" content="A clickable mockup for buyers. Sample data only. No real company, no real ERP.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="banner" role="note">Sample data. No real company, no real ERP.</div>
+
+<header class="top">
+  <div class="brand">
+    <strong>scm-sim</strong>
+    <span class="muted">Buyer mockup, V1</span>
+  </div>
+  <label class="viewas">
+    <span>View as</span>
+    <select id="viewas" aria-label="View as"></select>
+  </label>
+</header>
+
+<nav class="steps" id="steps" aria-label="Screens"></nav>
+
+<main id="view" tabindex="-1"></main>
+
+<footer>
+  <p>All data is invented and every number is an assumption. Agent actions are simulated and nothing leaves your browser. Notes live in this browser tab only.</p>
+  <p>
+    <a href="https://github.com/rajeevs-k/scm-sim/blob/main/specs/spec-v1.md" target="_blank" rel="noopener">Spec</a> ·
+    <a href="https://github.com/rajeevs-k/scm-sim/discussions" target="_blank" rel="noopener">Say what is useful or wrong</a>
+  </p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+
+<script src="data/mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
