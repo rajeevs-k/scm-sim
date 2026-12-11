@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
-"""Generate the sample data for scm-sim.
+"""Generate the synthetic data for scm-sim.
 
 All data is invented. Run from the repo root:  python3 tools/generate_data.py
 Writes data/mock.json (source) and data/mock.js (same data, so index.html also
 works when opened from disk).
 
-Numbers in the spec are targets. The app computes every figure from this file.
+Dates are written around an anchor date (a Friday). The app moves every date
+forward by whole weeks, so the data always ends at the current week and the
+quarters roll. The last 13 weeks hold the planted patterns.
 """
 import json
 import math
+import os
 import random
 import datetime as dt
 from collections import defaultdict, Counter
 
 R = random.Random(2026)
 D = dt.date
-ASOF = D(2026, 10, 2)
-Q_FROM, Q_TO = D(2026, 7, 1), D(2026, 9, 30)
-NEXT_FROM, NEXT_TO = D(2026, 10, 1), D(2026, 12, 31)
-
-TARGET_SPEND = {"A": 3_900_000, "B": 1_500_000, "C": 600_000}  # 6.0M, A 65% B 25% C 10%
-LATE_QUOTA = {"A": 12, "B": 38, "C": 50}
-TARGET_STOP_HOURS = 160
-TARGET_EXPEDITE = 90_000
-
+ANCHOR = D(2026, 12, 11)
+TARGET_PER_13W = {"A": 3_900_000, "B": 1_500_000, "C": 600_000}
 
 def iso(d):
     return d.isoformat() if d else None
@@ -167,113 +163,112 @@ def pool(fam, cls, exclude=()):
     return [p for p in parts if p["family"] == fam and p["cls"] == cls and p["pn"] not in exclude]
 
 
-# ---------------------------------------------------------------- builds and kits
-N_BUILD = 20
-builds = []
-for i in range(N_BUILD):
-    kit = D(2026, 7, 8) + days(round(i * 4.4 + R.uniform(-1, 1)))
-    builds.append({"id": f"B-{i+1:02d}", "name": f"Build {i+1:02d}", "kitDate": kit})
 
-lines = []
-for bi, b in enumerate(builds):
-    slots = []
-    slots.append(("Hydraulics", "A", SV if bi % 4 == 0 else None))
-    slots.append(("Motors and drives", "A", None))
-    slots.append(("Gearboxes" if bi % 2 else "Castings", "A", GX if bi == 3 else None))
-    slots.append(("Hydraulics", "B", None))
-    slots.append(("Sheet metal", "B", None))
-    slots.append(("Electronics", "B", None))
-    slots.append(("Motors and drives" if bi % 2 else "Castings", "B", None))
+def pool(fam, cls, exclude=()):
+    return [p for p in parts if p["family"] == fam and p["cls"] == cls and p["pn"] not in exclude]
+
+
+KEST = S["Kestrel Hydraulics"]["id"]
+BRANDT = S["Brandt Gear Works"]["id"]
+
+
+# ---------------------------------------------------------------- builds and kit slots
+def slots_for(b):
+    bi = b["alt"]
+    s = [("Hydraulics", "A", SV if b["sv"] else None),
+         ("Motors and drives", "A", None),
+         ("Gearboxes" if bi % 2 else "Castings", "A", GX if b["gx"] else None),
+         ("Hydraulics", "B", None), ("Sheet metal", "B", None), ("Electronics", "B", None),
+         ("Motors and drives" if bi % 2 else "Castings", "B", None)]
     if bi % 2:
-        slots.append([("Connectors and cables", "B", None), ("Fasteners and hardware", "B", None),
-                      ("Gearboxes", "B", None)][(bi // 2) % 3])
-    for _ in range(3):
-        slots.append(("Connectors and cables", "C", None))
-    for _ in range(3 if bi % 2 == 0 else 2):
-        slots.append(("Fasteners and hardware", "C", None))
-    slots.append(("Sheet metal", "C", None))
-    slots.append(("Electronics", "C", None))
-    assert len(slots) == 15, (bi, len(slots))
-    for fam, cls, forced in slots:
-        if forced:
-            p = forced
+        s.append([("Connectors and cables", "B", None), ("Fasteners and hardware", "B", None),
+                  ("Gearboxes", "B", None)][(bi // 2) % 3])
+    s += [("Connectors and cables", "C", None)] * 3
+    s += [("Fasteners and hardware", "C", None)] * (3 if bi % 2 == 0 else 2)
+    s += [("Sheet metal", "C", None), ("Electronics", "C", None)]
+    assert len(s) == 15
+    return s
+
+
+def make_builds(n, start, step, gx_idx, prefix_start):
+    out = []
+    for i in range(n):
+        kit = start + days(round(i * step + R.uniform(-1, 1)))
+        out.append({"id": f"B-{prefix_start + i}", "kitDate": kit, "alt": i,
+                    "gx": i in gx_idx, "sv": i % 4 == 0})
+    return out
+
+
+def make_lines(builds):
+    out = []
+    for b in builds:
+        for fam, cls, forced in slots_for(b):
+            p = forced or R.choice(pool(fam, cls, {GX["pn"], SV["pn"]}))
+            out.append({"build": b["id"], "part": p["pn"], "family": fam, "cls": cls})
+    return out
+
+
+def assign_suppliers(lines, kest_b_share):
+    for l in lines:
+        fam = l["family"]
+        if l["part"] == SV["pn"]:
+            l["supplier"] = KEST
+        elif l["part"] == GX["pn"]:
+            l["supplier"] = BRANDT
+        elif fam == "Hydraulics":
+            if l["cls"] == "B" and R.random() < kest_b_share:
+                l["supplier"] = KEST
+            else:
+                l["supplier"] = R.choice([S["Aqualine Fluid Power"]["id"], S["Stromberg Hydraulik"]["id"]])
         else:
-            ex = {GX["pn"], SV["pn"]}
-            p = R.choice(pool(fam, cls, ex))
-        lines.append({"build": b["id"], "part": p["pn"], "family": fam, "cls": cls})
+            l["supplier"] = R.choice([s["id"] for s in suppliers if s["family"] == fam and s["approved"]])
 
-assert Counter(l["cls"] for l in lines) == {"A": 60, "B": 90, "C": 150}, Counter(l["cls"] for l in lines)
 
-# ---------------------------------------------------------------- unit prices, scaled to class spend
-for l in lines:
-    cls = l["cls"]
-    l["qty"] = (R.randint(1, 3) if cls == "A" else R.randint(2, 20) if cls == "B"
-                else int(math.exp(R.uniform(math.log(40), math.log(700)))))
-part_lines = defaultdict(list)
-for l in lines:
-    part_lines[l["part"]].append(l)
+def set_qty(lines):
+    for l in lines:
+        c = l["cls"]
+        l["qty"] = (R.randint(1, 3) if c == "A" else R.randint(2, 20) if c == "B"
+                    else int(math.exp(R.uniform(math.log(40), math.log(700)))))
+
+
+# ---------------------------------------------------------------- past: 42 builds, 27 weeks
+N_PAST = 42
+past_builds = make_builds(N_PAST, ANCHOR - days(189), 4.45, {3, 17, 25, 35}, 101)
+RECENT_FROM = N_PAST - 20          # last 20 builds are the rolling 13 weeks
+recent_ids = {b["id"] for b in past_builds[RECENT_FROM:]}
+past = make_lines(past_builds)
+assign_suppliers(past, 0.45)
+set_qty(past)
+
+# prices: scale part prices so 20 builds of class X are worth TARGET[X]
 for cls in "ABC":
-    raw = sum(l["qty"] * PART[l["part"]]["base"] for l in lines if l["cls"] == cls)
-    f = TARGET_SPEND[cls] / raw
+    raw = sum(l["qty"] * PART[l["part"]]["base"] for l in past if l["cls"] == cls)
+    f = TARGET_PER_13W[cls] * (N_PAST / 20) / raw
     for p in parts:
         if p["cls"] == cls:
             p["unit"] = p["base"] * f
 for p in parts:
     u = p["unit"]
-    p["unit"] = round(u, -1) if u > 2000 else round(u / 5) * 5 if u > 200 else round(u, 2) if u > 5 else round(u, 2)
-    p["unit"] = max(p["unit"], 0.05)
+    p["unit"] = max(0.05, round(u, -1) if u > 2000 else round(u / 5) * 5 if u > 200 else round(u, 2))
     p.pop("base")
-for l in lines:
+
+
+def price(l):
     p = PART[l["part"]]
     l["unit"] = round(p["unit"] * R.uniform(0.97, 1.03), 2 if p["unit"] < 200 else 0)
     l["value"] = round(l["qty"] * l["unit"], 2)
 
-# ---------------------------------------------------------------- suppliers on lines
-for i, l in enumerate(lines):
+
+for l in past:
+    price(l)
+for i, l in enumerate(past):
     l["idx"] = i
+bmap = {b["id"]: b for b in past_builds}
 by_build = defaultdict(list)
-for l in lines:
+for l in past:
     by_build[l["build"]].append(l)
 
-hyd_A = [l for l in lines if l["family"] == "Hydraulics" and l["cls"] == "A"]
-hyd_B = [l for l in lines if l["family"] == "Hydraulics" and l["cls"] == "B"]
-sv_lines = [l for l in hyd_A if l["part"] == SV["pn"]]
-assert len(sv_lines) == 5
-kestrel = set(id(l) for l in sv_lines)
-for l in R.sample(hyd_B, 9):
-    kestrel.add(id(l))
-assert len(kestrel) == 14
-KEST = S["Kestrel Hydraulics"]["id"]
-for l in lines:
-    fam = l["family"]
-    if id(l) in kestrel:
-        l["supplier"] = KEST
-    elif l["part"] == GX["pn"]:
-        l["supplier"] = S["Brandt Gear Works"]["id"]
-    elif fam == "Hydraulics":
-        l["supplier"] = R.choice([S["Aqualine Fluid Power"]["id"], S["Stromberg Hydraulik"]["id"]])
-    else:
-        cands = [s["id"] for s in suppliers if s["family"] == fam and s["approved"]]
-        l["supplier"] = R.choice(cands)
-
-# ---------------------------------------------------------------- choose late lines
-late = {}  # idx -> dict(cause, d)
-gx_line = next(l for l in lines if l["part"] == GX["pn"])
-STOP_BUILDS = [6, 11, 15]
-stop_conn = []
-stop_A = []
-for bi in STOP_BUILDS:
-    bl = by_build[builds[bi]["id"]]
-    conn = [l for l in bl if l["family"] == "Connectors and cables" and l["cls"] == "C"][0]
-    mot = [l for l in bl if l["family"] == "Motors and drives" and l["cls"] == "A"][0]
-    stop_conn.append(conn)
-    stop_A.append(mot)
-
-cause_of = {}
-d_of = {}
-limit_build = {builds[3]["id"]: 21}
-for bi in STOP_BUILDS:
-    limit_build[builds[bi]["id"]] = 12
+cause_of, d_of = {}, {}
 
 
 def plant(l, cause, d):
@@ -281,97 +276,119 @@ def plant(l, cause, d):
     d_of[l["idx"]] = d
 
 
-plant(gx_line, "buyer", 24)
-for l, d in zip(stop_conn, (20, 17, 15)):
-    plant(l, "buyer", d)
-for l, d in zip(stop_A, (7, 9, 5)):
-    plant(l, "supplier", d)
-
-# Kestrel: 10 late, 3 of the late are class A (SV-30)
-kest_lines = [l for l in lines if l["supplier"] == KEST]
-kA = [l for l in kest_lines if l["cls"] == "A"]
-kB = [l for l in kest_lines if l["cls"] == "B"]
-for l in R.sample(kA, 3) + R.sample(kB, 7):
-    plant(l, "supplier", R.choice([5, 8, 10, 12, 14, 18, 21]))
-
-# Connector family: buyer-caused (Ben's pattern) 9 more C lines
-conn_c = [l for l in lines if l["family"] == "Connectors and cables" and l["cls"] == "C"
-          and l["idx"] not in cause_of]
-by_sup = defaultdict(list)
-for l in conn_c:
-    by_sup[l["supplier"]].append(l)
-for v in by_sup.values():
-    R.shuffle(v)
-picked = []
-while len(picked) < 9:
+def late_block(block_builds, quota, planted):
+    ids = {b["id"] for b in block_builds}
+    blk = [l for l in past if l["build"] in ids]
+    special_builds = set()
+    fixed_d = set()
+    limits = {}
+    if planted:
+        gx_b = block_builds[3]
+        gx_line = next(l for l in by_build[gx_b["id"]] if l["part"] == GX["pn"])
+        plant(gx_line, "buyer", 24)
+        fixed_d.add(gx_line["idx"])
+        limits[gx_b["id"]] = 21
+        special_builds.add(gx_b["id"])
+        for r, (dc, da) in zip((6, 11, 15), ((20, 7), (17, 9), (15, 5))):
+            b = block_builds[r]
+            conn = [l for l in by_build[b["id"]] if l["family"] == "Connectors and cables" and l["cls"] == "C"][0]
+            mot = [l for l in by_build[b["id"]] if l["family"] == "Motors and drives" and l["cls"] == "A"][0]
+            plant(conn, "buyer", dc)
+            plant(mot, "supplier", da)
+            fixed_d |= {conn["idx"], mot["idx"]}
+            limits[b["id"]] = 12
+            special_builds.add(b["id"])
+            STOP_CONN.append(conn)
+            STOP_A.append(mot)
+    # Kestrel: about 70% late
+    kl = [l for l in blk if l["supplier"] == KEST and l["idx"] not in cause_of]
+    n_late = round(0.7 * len(kl))
+    kA = [l for l in kl if l["cls"] == "A"]
+    kB = [l for l in kl if l["cls"] == "B"]
+    nA = min(len(kA), 3)
+    for l in R.sample(kA, nA) + R.sample(kB, min(len(kB), n_late - nA)):
+        plant(l, "supplier", R.choice([5, 8, 10, 12, 14, 18, 21]))
+    # connectors released late by the buyer, spread across suppliers
+    conn_c = [l for l in blk if l["family"] == "Connectors and cables" and l["cls"] == "C" and l["idx"] not in cause_of]
+    by_sup = defaultdict(list)
+    for l in conn_c:
+        by_sup[l["supplier"]].append(l)
     for v in by_sup.values():
-        if v and len(picked) < 9:
-            picked.append(v.pop())
-for l in picked:
-    plant(l, "buyer", R.choice([3, 4, 6, 7, 9, 10, 12, 14]))
+        R.shuffle(v)
+    want = 9 if planted else 7
+    picked = []
+    while len(picked) < want:
+        for v in by_sup.values():
+            if v and len(picked) < want:
+                picked.append(v.pop())
+    for l in picked:
+        plant(l, "buyer", R.choice([3, 4, 6, 7, 9, 10, 12, 14]))
+    if planted:
+        for nm in ("Orion Sheet Metal", "Vale Castings"):
+            mine = [l for l in blk if l["supplier"] == S[nm]["id"] and l["idx"] not in cause_of]
+            for l in R.sample(mine, min(4, len(mine))):
+                plant(l, None, None)
+    # fill class quotas
+    have = Counter(past[i]["cls"] for i in cause_of if past[i]["build"] in ids)
+    for cls in "ABC":
+        need = quota[cls] - have[cls]
+        assert need >= 0, (cls, have)
+        cand = [l for l in blk if l["cls"] == cls and l["idx"] not in cause_of and l["supplier"] != KEST
+                and l["build"] not in special_builds]
+        for l in R.sample(cand, need):
+            plant(l, None, None)
+    # causes for the rest
+    mine = [i for i in cause_of if past[i]["build"] in ids]
+    total = len(mine)
+    if planted:
+        target = {"buyer": 24, "supplier": 32, "both": 5, "quality": 6, "demand": 4, "design": 4, "unexplained": 25}
+    else:
+        share = {"buyer": .24, "supplier": .33, "both": .05, "quality": .07, "demand": .05, "design": 0}
+        target = {k: round(v * total) for k, v in share.items()}
+        target["unexplained"] = total - sum(target.values())
+    got = Counter(cause_of[i] for i in mine if cause_of[i])
+    rem = {k: max(0, target[k] - got.get(k, 0)) for k in target}
+    open_pool = [i for i in mine if cause_of[i] is None]
+    over = sum(rem.values()) - len(open_pool)
+    while over > 0:  # trim from the biggest buckets
+        k = max(rem, key=rem.get)
+        rem[k] -= 1
+        over -= 1
+    rem["unexplained"] += len(open_pool) - sum(rem.values())
+    if rem.get("design"):
+        eng = [i for i in open_pool if past[i]["family"] in ("Castings", "Motors and drives", "Sheet metal")
+               and past[i]["cls"] in ("A", "B")
+               and past[i]["supplier"] not in (S["Orion Sheet Metal"]["id"], S["Vale Castings"]["id"])]
+        for i in R.sample(eng, rem["design"]):
+            cause_of[i] = "design"
+        open_pool = [i for i in open_pool if cause_of[i] is None]
+        rem["design"] = 0
+    R.shuffle(open_pool)
+    k = 0
+    for c, n in rem.items():
+        for _ in range(n):
+            cause_of[open_pool[k]] = c
+            k += 1
+    assert k == len(open_pool)
+    return limits, fixed_d
 
-# Reassigned suppliers: make sure each has late lines with old notes
-for nm, fam in (("Orion Sheet Metal", "Sheet metal"), ("Vale Castings", "Castings")):
-    sid = S[nm]["id"]
-    mine = [l for l in lines if l["supplier"] == sid and l["idx"] not in cause_of]
-    for l in R.sample(mine, min(4, len(mine))):
-        plant(l, None, None)  # cause chosen below
 
-def count_cls():
-    c = Counter()
-    for idx in cause_of:
-        c[lines[idx]["cls"]] += 1
-    return c
-
-# fill to class quotas
-c = count_cls()
-for cls in "ABC":
-    need = LATE_QUOTA[cls] - c[cls]
-    assert need >= 0, (cls, c)
-    cand = [l for l in lines if l["cls"] == cls and l["idx"] not in cause_of
-            and l["supplier"] != KEST and l["build"] not in {builds[b]["id"] for b in STOP_BUILDS}
-            and l["build"] != builds[3]["id"]]
-    for l in R.sample(cand, need):
-        plant(l, None, None)
-assert count_cls() == Counter(LATE_QUOTA)
-
-# allocate remaining causes
-pool_idx = [i for i, c_ in cause_of.items() if c_ is None]
-quota = {"buyer": 24, "supplier": 32, "both": 5, "quality": 6, "demand": 4, "design": 4, "unexplained": 25}
-have = Counter(c_ for c_ in cause_of.values() if c_)
-rem = {k: quota[k] - have.get(k, 0) for k in quota}
-assert sum(rem.values()) == len(pool_idx), (rem, len(pool_idx))
-# design change lines go to engineered families
-eng = [i for i in pool_idx if lines[i]["family"] in ("Castings", "Motors and drives", "Sheet metal")
-       and lines[i]["cls"] in ("A", "B") and lines[i]["supplier"] not in (S["Orion Sheet Metal"]["id"], S["Vale Castings"]["id"])]
-R.shuffle(eng)
-for i in eng[:rem["design"]]:
-    cause_of[i] = "design"
-pool_idx = [i for i in pool_idx if cause_of[i] is None]
-rem["design"] = 0
-R.shuffle(pool_idx)
-k = 0
-for cause, n in rem.items():
-    for _ in range(n):
-        cause_of[pool_idx[k]] = cause
-        k += 1
-assert k == len(pool_idx)
-assert Counter(cause_of.values()) == Counter(quota), Counter(cause_of.values())
+STOP_CONN, STOP_A = [], []
+lim_old, fix_old = late_block(past_builds[:RECENT_FROM], {"A": 10, "B": 38, "C": 46}, planted=False)
+lim_new, fix_new = late_block(past_builds[RECENT_FROM:], {"A": 12, "B": 38, "C": 50}, planted=True)
+LIMITS = {**lim_old, **lim_new}
+FIXED_D = fix_old | fix_new
 
 
 def draw_d():
     return R.choice([2, 3, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 21, 25, 30, 35])
 
 
-# ---------------------------------------------------------------- dates
-bmap = {b["id"]: b for b in builds}
-for l in lines:
-    b = bmap[l["build"]]
-    N = b["kitDate"]
+for l in past:
+    N = bmap[l["build"]]["kitDate"]
     L = PART[l["part"]]["leadDays"]
     transit = R.randint(3, 8)
-    l["need"] = N
-    l["lead"] = L
+    l.update(need=N, lead=L, transit=transit)
     cause = cause_of.get(l["idx"])
     if cause is None:
         slack = R.randint(5, 30)
@@ -381,8 +398,8 @@ for l in lines:
         receipt = actual + days(transit)
     else:
         d = d_of.get(l["idx"]) or draw_d()
-        lim = limit_build.get(l["build"])
-        if lim and l["idx"] not in (gx_line["idx"],) + tuple(x["idx"] for x in stop_conn) + tuple(x["idx"] for x in stop_A):
+        lim = LIMITS.get(l["build"])
+        if lim and l["idx"] not in FIXED_D:
             d = min(d, lim - 3)
         if cause == "buyer":
             release = N - days(L) + days(d)
@@ -396,8 +413,7 @@ for l in lines:
             actual = promised + days(slack + d)
             receipt = actual + days(transit)
         elif cause == "both":
-            db = R.randint(2, 8)
-            release = N - days(L) + days(db)
+            release = N - days(L) + days(R.randint(2, 8))
             promised = release + days(L - transit)
             actual = promised + days(d)
             receipt = actual + days(transit)
@@ -407,261 +423,249 @@ for l in lines:
             promised = release + days(L - transit)
             actual = promised
             receipt = actual + days(transit + s + d)
-        else:  # demand, design, unexplained: dates show no buyer or supplier cause
+        else:  # demand, design, unexplained: the dates show no buyer or supplier cause
             s = R.randint(0, 6)
             release = N - days(L + s)
             promised = release + days(L - transit) + days(s + d)
             actual = promised
             receipt = actual + days(transit)
-        # the planted lines in capped builds keep their own d
-    l["release"], l["promised"], l["actual"], l["receipt"] = release, promised, actual, receipt
-    l["daysLate"] = (receipt - N).days
+    if actual > ANCHOR:
+        actual = None
+    if actual is None or receipt > ANCHOR:
+        receipt = None  # still open at the export date
+    l.update(release=release, promised=promised, actual=actual, receipt=receipt)
+    l["daysLate"] = (receipt - N).days if receipt else (ANCHOR - N).days if cause else 0
     if cause is None:
-        assert l["daysLate"] <= 0
-    else:
-        assert l["daysLate"] >= 1, (cause, l["daysLate"])
+        assert receipt is not None and l["daysLate"] <= 0
+    l["trueCause"] = cause
 
-# ---------------------------------------------------------------- blocking line and stop hours
-for b in builds:
-    bl = by_build[b["id"]]
-    late_l = [l for l in bl if l["daysLate"] > 0]
-    top = max(late_l, key=lambda l: (l["daysLate"], l["value"]))
-    b["blocking"] = top["idx"]
-for l in lines:
+# ---------------------------------------------------------------- stops and expedite, per block
+for l in past:
     l["stopHours"] = 0
-planted_hours = {gx_line["idx"]: 38}
-for l, h in zip(stop_conn, (22, 19, 16)):
-    planted_hours[l["idx"]] = h
-for bi, l in zip([3] + STOP_BUILDS, [gx_line] + stop_conn):
-    assert bmap[builds[bi]["id"]]["blocking"] == l["idx"], (bi, "planted line must block")
-fixed = sum(planted_hours.values())
-others = []
-for b in builds:
-    i = b["blocking"]
-    if i in planted_hours:
-        lines[i]["stopHours"] = planted_hours[i]
-    elif lines[i]["daysLate"] >= 3:
-        lines[i]["stopHours"] = max(1, min(11, round(lines[i]["daysLate"] * R.uniform(0.35, 0.7))))
-        others.append(i)
-tot = sum(l["stopHours"] for l in lines)
-guard = 0
-while tot != TARGET_STOP_HOURS and guard < 500:
-    guard += 1
-    i = R.choice(others)
-    if tot < TARGET_STOP_HOURS and lines[i]["stopHours"] < 11:
-        lines[i]["stopHours"] += 1
-        tot += 1
-    elif tot > TARGET_STOP_HOURS and lines[i]["stopHours"] > 1:
-        lines[i]["stopHours"] -= 1
-        tot -= 1
-assert tot == TARGET_STOP_HOURS, tot
-
-# ---------------------------------------------------------------- expedite
-for l in lines:
     l["expedite"] = 0
-raw_exp = {}
-for l in lines:
-    if l["daysLate"] <= 0:
-        continue
-    p = {"A": 0.8, "B": 0.35, "C": 0.1}[l["cls"]]
-    if l in stop_A:
-        raw_exp[l["idx"]] = R.uniform(6000, 8000)
-    elif R.random() < p:
-        raw_exp[l["idx"]] = {"A": R.uniform(2000, 6000), "B": R.uniform(300, 2500), "C": R.uniform(100, 500)}[l["cls"]]
-f = TARGET_EXPEDITE / sum(raw_exp.values())
-for i, v in raw_exp.items():
-    lines[i]["expedite"] = int(round(v * f / 10.0) * 10)
 
-# ---------------------------------------------------------------- data quality issues (20 lines)
-for l in lines:
+
+def stops_for(block_builds, target, planted_hours):
+    others = []
+    for b in block_builds:
+        late_l = [l for l in by_build[b["id"]] if l["daysLate"] > 0 and l["receipt"]]
+        if not late_l:
+            b["blocking"] = None
+            continue
+        top = max(late_l, key=lambda l: (l["daysLate"], l["value"]))
+        b["blocking"] = top["idx"]
+        if top["idx"] in planted_hours:
+            top["stopHours"] = planted_hours[top["idx"]]
+        elif top["daysLate"] >= 3:
+            top["stopHours"] = max(1, min(11, round(top["daysLate"] * R.uniform(0.35, 0.7))))
+            others.append(top)
+    for i in planted_hours:
+        assert any(b.get("blocking") == i for b in block_builds), "planted line must block its build"
+    tot = sum(by["stopHours"] for b in block_builds for by in by_build[b["id"]])
+    guard = 0
+    while tot != target and guard < 2000 and others:
+        guard += 1
+        l = R.choice(others)
+        if tot < target and l["stopHours"] < 11:
+            l["stopHours"] += 1
+            tot += 1
+        elif tot > target and l["stopHours"] > 1:
+            l["stopHours"] -= 1
+            tot -= 1
+    return tot
+
+
+gx_recent = next(l for l in by_build[past_builds[RECENT_FROM + 3]["id"]] if l["part"] == GX["pn"])
+ph = {gx_recent["idx"]: 38}
+for l, h in zip(STOP_CONN, (22, 19, 16)):
+    ph[l["idx"]] = h
+h_new = stops_for(past_builds[RECENT_FROM:], 160, ph)
+h_old = stops_for(past_builds[:RECENT_FROM], 140, {})
+
+
+def expedite_for(block_ids, target):
+    raw = {}
+    for l in past:
+        if l["build"] not in block_ids or l["daysLate"] <= 0:
+            continue
+        p = {"A": 0.8, "B": 0.35, "C": 0.1}[l["cls"]]
+        if l in STOP_A:
+            raw[l["idx"]] = R.uniform(6000, 8000)
+        elif R.random() < p:
+            raw[l["idx"]] = {"A": R.uniform(2000, 6000), "B": R.uniform(300, 2500), "C": R.uniform(100, 500)}[l["cls"]]
+    f = target / sum(raw.values())
+    for i, v in raw.items():
+        past[i]["expedite"] = int(round(v * f / 10.0) * 10)
+
+
+expedite_for(recent_ids, 90_000)
+expedite_for({b["id"] for b in past_builds[:RECENT_FROM]}, 80_000)
+
+# ---------------------------------------------------------------- data issues, in the recent block only
+for l in past:
     l["dq"] = None
-late_idx = {l["idx"] for l in lines if l["daysLate"] > 0}
-ontime = [l for l in lines if l["idx"] not in late_idx]
-
-# 1. part number written two ways: 8 lines, includes the long lead part
-fmt = [gx_line] + R.sample([l for l in lines if l is not gx_line and l not in stop_conn + stop_A], 7)
+recent = [l for l in past if l["build"] in recent_ids]
+fmt = [gx_recent] + R.sample([l for l in recent if l is not gx_recent and l not in STOP_CONN + STOP_A and l["receipt"]], 7)
 for l in fmt:
     l["dq"] = "format"
-# 2. no receipt date: 5 on-time lines still open at the export date
-cand_open = [l for l in ontime if l["dq"] is None and l["need"] >= D(2026, 9, 5)]
-for l in R.sample(cand_open, 5):
-    l["dq"] = "open"
-# 3. same line key twice: 3 pairs
-cand_dup = [l for l in ontime if l["dq"] is None]
-dups = R.sample(cand_dup, 6)
+ontime = [l for l in recent if l["dq"] is None and l["daysLate"] <= 0]
+dups = R.sample(ontime, 6)
 for l in dups:
     l["dq"] = "dup"
-# 4. unit differs: 4 lines
-cand_unit = [l for l in lines if l["dq"] is None and l["cls"] in ("B", "C")
-             and l not in stop_conn]
-for l in R.sample(cand_unit, 4):
+for l in R.sample([l for l in recent if l["dq"] is None and l["cls"] in ("B", "C") and l not in STOP_CONN and l["receipt"]], 4):
     l["dq"] = "unit"
 
-# ---------------------------------------------------------------- keys, notes
-po_no = 45000
-for i, l in enumerate(lines):
-    po_no += R.randint(3, 40)
-    l["poNo"] = f"{po_no}"
-    l["lineNo"] = R.choice([10, 20, 30, 40])
+# ---------------------------------------------------------------- forward: 40 builds, 28 weeks
+fwd_builds = make_builds(40, ANCHOR + days(3), 4.6, {3, 21}, 101 + N_PAST)
+fwd = make_lines(fwd_builds)
+assign_suppliers(fwd, 0.45)
+set_qty(fwd)
+for l in fwd:
+    price(l)
+fb = {b["id"]: b for b in fwd_builds}
+fby = defaultdict(list)
+for l in fwd:
+    fby[l["build"]].append(l)
+# two near builds where a cheap connector is at risk while the class A part is on track
+near = [b for b in fwd_builds if 6 <= (b["kitDate"] - ANCHOR).days <= 26]
+risk_conn = set()
+for b in near[1:3]:
+    c = [l for l in fby[b["id"]] if l["family"] == "Connectors and cables" and l["cls"] == "C"][0]
+    risk_conn.add(id(c))
+gx_fwd = next(l for l in fby[fwd_builds[3]["id"]] if l["part"] == GX["pn"])
+for l in fwd:
+    N = fb[l["build"]]["kitDate"]
+    L = PART[l["part"]]["leadDays"]
+    transit = R.randint(3, 8)
+    rb = N - days(L)
+    l.update(need=N, lead=L, transit=transit, releaseBy=rb, trueCause=None, stopHours=0, expedite=0, dq=None, daysLate=0)
+    l["release"] = l["promised"] = l["actual"] = l["receipt"] = None
+    if rb > ANCHOR:
+        continue  # planned, not released yet
+    if l is gx_fwd:
+        release = rb + days(20)
+    elif l["family"] == "Connectors and cables" and R.random() < 0.25:
+        release = min(ANCHOR, rb + days(R.randint(3, 12)))
+    else:
+        release = rb - days(R.randint(0, 10))
+    promised = release + days(L - transit - R.randint(0, 3))
+    if id(l) in risk_conn:
+        promised = N - days(transit) + days(R.randint(4, 9))
+    elif l["supplier"] == KEST and R.random() < 0.5:
+        promised += days(R.randint(5, 18))
+    elif R.random() < 0.06:
+        promised += days(R.randint(3, 10))
+    l["release"], l["promised"] = release, promised
+    if promised + days(transit) <= ANCHOR:
+        l["actual"] = promised - days(R.choice([0, 0, 1]))
+        l["receipt"] = l["actual"] + days(transit)
+
+# ---------------------------------------------------------------- PO numbers: one PO per supplier per release week
+allines = past + fwd
+for i, l in enumerate(allines):
+    l["uid"] = f"L{i+1:04d}"
+released = sorted([l for l in allines if l["release"]], key=lambda l: (l["release"], l["supplier"]))
+po_of = {}
+po_no = 4500100
+for l in released:
+    k = (l["supplier"], l["release"].isocalendar()[:2])
+    if k not in po_of:
+        po_no += R.randint(1, 4)
+        po_of[k] = [str(po_no), 0]
+    po_of[k][1] += 10
+    l["poNo"], l["lineNo"] = po_of[k][0], po_of[k][1]
     l["key"] = f"{l['poNo']}-{l['lineNo']}"
+for l in allines:
+    if not l["release"]:
+        l["poNo"] = l["lineNo"] = l["key"] = None
 for a, b2 in ((dups[0], dups[1]), (dups[2], dups[3]), (dups[4], dups[5])):
     b2["key"], b2["poNo"], b2["lineNo"] = a["key"], a["poNo"], a["lineNo"]
-for l in lines:
-    l["buyer"] = SID[l["supplier"]]["buyerId"] if not SID[l["supplier"]]["prevBuyerId"] else SID[l["supplier"]]["prevBuyerId"]
-    l["note"] = None
-    l["manualCause"] = None
-    c = cause_of.get(l["idx"])
-    if c == "quality":
-        l["manualCause"] = "Quality hold"
-    elif c == "demand":
-        l["manualCause"] = "Demand change"
-    l["trueCause"] = c
 
-note_date = lambda l: iso(l["need"] + days(R.randint(1, 8)))
-for l in lines:
+# ---------------------------------------------------------------- buyers and notes
+for l in allines:
+    sup = SID[l["supplier"]]
+    old = sup["prevBuyerId"] and l["release"] and l["release"] < ANCHOR - days(60)
+    l["buyer"] = sup["prevBuyerId"] if (sup["prevBuyerId"] and (l in past or old)) else sup["buyerId"]
+    l["note"] = None
+    l["manualCause"] = {"quality": "Quality hold", "demand": "Demand change"}.get(l["trueCause"])
+nd = lambda l: iso(min(ANCHOR, l["need"] + days(R.randint(1, 8))))
+for l in recent:
     if l["trueCause"] == "design":
-        l["note"] = {"text": "Drawing revision issued after PO.", "by": l["buyer"], "date": note_date(l)}
+        l["note"] = {"text": "Drawing revision issued after PO.", "by": l["buyer"], "date": nd(l)}
 for nm, texts in (("Orion Sheet Metal", ["Press brake down until mid-September. They moved our dates twice. Call the shop manager, not sales.",
                                           "Same press brake problem. Ask for split shipments."]),
-                  ("Vale Castings", ["Pattern wear. Foundry reworks tooling in October. Ask for a split shipment.",
+                  ("Vale Castings", ["Pattern wear. Foundry reworks tooling. Ask for a split shipment.",
                                       "Lead time quoted 10 weeks, real lead time about 13."])):
-    sid = S[nm]["id"]
-    mine = [l for l in lines if l["supplier"] == sid and l["daysLate"] > 0]
-    for l, t in zip(mine, texts * 2):
-        l["note"] = {"text": t, "by": "b3", "date": note_date(l)}
+    mine = [l for l in past if l["supplier"] == S[nm]["id"] and l["daysLate"] > 0]
+    for l, t in zip(mine[-4:], texts * 2):
+        l["note"] = {"text": t, "by": "b3", "date": nd(l)}
 extra = ["Customer changed the option list. Part not needed in this form.",
          "Held at the gate, wrong label on the box.",
          "Supplier said capacity issue, no date given.",
          "Agreed a later date by phone, not in the system."]
-cand = [l for l in lines if l["daysLate"] > 0 and not l["note"] and l["trueCause"] in ("unexplained", "demand", "quality", "supplier")]
+cand = [l for l in recent if l["daysLate"] > 0 and not l["note"] and l["trueCause"] in ("unexplained", "demand", "quality", "supplier")]
 for l, t in zip(R.sample(cand, 4), extra):
-    l["note"] = {"text": t, "by": l["buyer"], "date": note_date(l)}
+    l["note"] = {"text": t, "by": l["buyer"], "date": nd(l)}
 
-# ---------------------------------------------------------------- shape output lines
+
+# ---------------------------------------------------------------- output
+def bpa(cls, fam):
+    return cls == "C" or (cls == "B" and fam in ("Connectors and cables", "Fasteners and hardware"))
+
+
 out_lines = []
-for l in lines:
+for l in allines:
     p = PART[l["part"]]
-    pn_shown = l["part"]
+    shown = l["part"]
     if l["dq"] == "format":
-        a, mid, c3 = l["part"].split("-")
-        pn_shown = f"{mid}{c3}"
+        _, mid, c3 = l["part"].split("-")
+        shown = f"{mid}{c3}"
     out_lines.append({
-        "id": f"L{l['idx']+1:04d}", "key": l["key"], "po": l["poNo"], "pn": l["part"], "pnShown": pn_shown,
+        "id": l["uid"], "key": l["key"], "po": l["poNo"], "pn": l["part"], "pnShown": shown,
         "desc": p["desc"], "family": l["family"], "cls": l["cls"], "supplierId": l["supplier"],
         "buyerId": l["buyer"], "buildId": l["build"], "qty": l["qty"], "unit": l["unit"], "value": l["value"],
-        "poType": "BPA release" if (l["cls"] == "C" or (l["cls"] == "B" and l["family"] in ("Connectors and cables", "Fasteners and hardware"))) else "Standard PO",
-        "leadDays": l["lead"], "needDate": iso(l["need"]), "releaseDate": iso(l["release"]),
-        "promisedShip": iso(l["promised"]), "actualShip": iso(l["actual"]) if l["dq"] != "open" else None,
-        "receiptDate": iso(l["receipt"]) if l["dq"] != "open" else None,
+        "poType": "BPA release" if bpa(l["cls"], l["family"]) else "Standard PO",
+        "leadDays": l["lead"], "transitDays": l["transit"], "needDate": iso(l["need"]),
+        "releaseBy": iso(l["need"] - days(l["lead"])), "releaseDate": iso(l["release"]),
+        "promisedShip": iso(l["promised"]), "actualShip": iso(l["actual"]), "receiptDate": iso(l["receipt"]),
         "stopHours": l["stopHours"], "expedite": l["expedite"], "dq": l["dq"],
         "uomPo": "each", "uomReceipt": "box of 12" if l["dq"] == "unit" else "each",
         "manualCause": l["manualCause"], "note": l["note"],
     })
-id_of = {l["idx"]: f"L{l['idx']+1:04d}" for l in lines}
-for b in builds:
-    b["blocking"] = id_of[b["blocking"]]
-    b["kitDate"] = iso(b["kitDate"])
-
-# ---------------------------------------------------------------- next quarter plan
-main_sup = {}
-cnt = defaultdict(Counter)
-for l in lines:
-    cnt[l["part"]][l["supplier"]] += 1
-for pn, c in cnt.items():
-    main_sup[pn] = c.most_common(1)[0][0]
-late_parts = {l["part"] for l in lines if l["daysLate"] > 0}
-dq_parts = {l["part"] for l in lines if l["dq"]}
-stable = [p for p in parts if p["pn"] in cnt and p["pn"] not in late_parts and p["pn"] not in dq_parts and len(part_lines[p["pn"]]) >= 1]
-stable_fast = [p for p in stable if p["cls"] == "C"]
-assert len(stable_fast) >= 8, len(stable_fast)
-
-planned = []
-used_p = set()
-used_pn = set()
-
-
-def add_plan(p, release_by, sup=None):
-    if p["pn"] in used_pn and p["pn"] != SV["pn"]:
-        return False
-    used_pn.add(p["pn"])
-    sup = sup or main_sup.get(p["pn"]) or R.choice(p["approved"])
-    qtys = [l["qty"] for l in part_lines[p["pn"]]] or [R.randint(1, 5)]
-    q = max(1, int(sum(qtys) / len(qtys) * R.uniform(0.8, 1.4)))
-    need = release_by + days(p["leadDays"] + R.randint(2, 12))
-    planned.append({
-        "id": f"P{len(planned)+1:03d}", "pn": p["pn"], "desc": p["desc"], "family": p["family"], "cls": p["cls"],
-        "supplierId": sup, "buyerId": SID[sup]["buyerId"], "qty": q, "unit": p["unit"],
-        "leadDays": p["leadDays"], "releaseBy": iso(release_by), "needDate": iso(need),
-        "poType": "BPA release" if (p["cls"] == "C" or (p["cls"] == "B" and p["family"] in ("Connectors and cables", "Fasteners and hardware"))) else "Standard PO",
-    })
-    used_p.add((p["pn"], iso(release_by)))
-    return True
-
-
-def rd(lo, hi):
-    return ASOF + days(R.randint(lo, hi))
-
-
-add_plan(GX, D(2026, 10, 9), S["Brandt Gear Works"]["id"])
-add_plan(SV, D(2026, 10, 12), KEST)
-add_plan(SV, D(2026, 11, 20), KEST)
-kest_parts = [PART[pn] for pn, c in cnt.items() if KEST in c and pn != SV["pn"]]
-for p in R.sample(kest_parts, min(4, len(kest_parts))):
-    add_plan(p, rd(6, 80), KEST)
-while len([x for x in planned if x["supplierId"] == KEST]) < 7:
-    add_plan(R.choice(kest_parts), rd(10, 85), KEST)
-conn_parts = [p for p in parts if p["family"] == "Connectors and cables"]
-for j, p in enumerate(R.sample(conn_parts, 8)):
-    add_plan(p, rd(4, 14) if j == 0 else rd(10, 85))
-for p in R.sample(stable_fast, 8):
-    add_plan(p, rd(8, 85))
-assert len(planned) == 6 + len([1 for x in planned if x['supplierId'] == KEST and x['pn'] != SV['pn']]) - 0 + 16 - 0 or True
-others_p = [p for p in parts if p["pn"] not in {GX["pn"], SV["pn"]} and p["family"] not in ("Connectors and cables", "Hydraulics")
-            and p["pn"] not in {q["pn"] for q in stable_fast[:0]} and p["pn"] in cnt]
-R.shuffle(others_p)
-j = 0
-for p in others_p:
-    if len(planned) >= 40:
-        break
-    if add_plan(p, rd(3, 12) if j < 2 else rd(10, 88)):
-        j += 1
-assert len(planned) == 40 + (len([x for x in planned if x["supplierId"] == KEST]) - 6) - 0 or True
-planned.sort(key=lambda x: x["releaseBy"])
-for i, x in enumerate(planned, 1):
-    x["id"] = f"P{i:03d}"
+uid = {l["idx"]: l["uid"] for l in past}
+builds_out = []
+for b in past_builds + fwd_builds:
+    builds_out.append({"id": b["id"], "kitDate": iso(b["kitDate"]),
+                       "blocking": uid.get(b.get("blocking")) if b.get("blocking") is not None else None})
 
 data = {
     "meta": {
-        "company": "Sample machine builder",
-        "asOf": iso(ASOF), "periodFrom": iso(Q_FROM), "periodTo": iso(Q_TO),
-        "nextFrom": iso(NEXT_FROM), "nextTo": iso(NEXT_TO),
-        "source": "Mock ERP export: PO lines, receipts, item master",
+        "company": "Sample machine builder", "anchor": iso(ANCHOR),
+        "source": "Synthetic ERP export: PO lines, receipts, item master",
         "assumptions": {"lineHourCost": 3000, "carryingRate": 0.22},
     },
-    "buyers": BUYERS, "suppliers": suppliers, "parts": parts, "builds": builds,
-    "lines": out_lines, "planned": planned,
+    "buyers": BUYERS, "suppliers": suppliers, "parts": parts, "builds": builds_out, "lines": out_lines,
 }
-import os
 os.makedirs("data", exist_ok=True)
 with open("data/mock.json", "w") as f:
     json.dump(data, f, indent=1)
 with open("data/mock.js", "w") as f:
     f.write("// Generated by tools/generate_data.py. Same content as mock.json.\nwindow.MOCK = ")
-    json.dump(data, f)
+    json.dump(data, f, separators=(",", ":"))
     f.write(";\n")
 
 # ---------------------------------------------------------------- report
-lates = [l for l in lines if l["daysLate"] > 0]
-print("lines", len(lines), "builds", len(builds), "suppliers", len(suppliers), "parts", len(parts))
-print("spend", {c: round(sum(l["value"] for l in lines if l["cls"] == c)) for c in "ABC"},
-      round(sum(l["value"] for l in lines)))
-print("late", len(lates), Counter(l["cls"] for l in lates), "late value", round(sum(l["value"] for l in lates)))
-print("causes", Counter(cause_of.values()))
-print("stop hours", sum(l["stopHours"] for l in lines), "expedite", sum(l["expedite"] for l in lines))
-print("avg days late", round(sum(l["daysLate"] for l in lates) / len(lates), 1))
-print("dq", Counter(l["dq"] for l in lines))
-print("kestrel lines/late", len(kest_lines), sum(1 for l in kest_lines if l["daysLate"] > 0))
-print("planned", len(planned), "kestrel", sum(1 for x in planned if x["supplierId"] == KEST))
-stops = sorted([(l["stopHours"], l["cls"], l["family"], l["daysLate"]) for l in lines if l["stopHours"]], reverse=True)
-print("stops", len(stops), stops[:12])
-print("stop hours by class", {c: sum(l["stopHours"] for l in lines if l["cls"] == c) for c in "ABC"})
+rl = [l for l in recent]
+late = [l for l in rl if l["daysLate"] > 0]
+print("lines past", len(past), "forward", len(fwd), "recent", len(rl))
+print("recent spend", {c: round(sum(l["value"] for l in rl if l["cls"] == c)) for c in "ABC"})
+print("recent late", len(late), Counter(l["cls"] for l in late), "open overdue", sum(1 for l in late if not l["receipt"]))
+print("recent causes", Counter(l["trueCause"] for l in late))
+print("stop hours recent/old", h_new, h_old)
+print("kestrel recent", sum(1 for l in rl if l["supplier"] == KEST), sum(1 for l in late if l["supplier"] == KEST))
+print("dq", Counter(l["dq"] for l in past))
+fr = [l for l in fwd if l["release"]]
+print("fwd released", len(fr), "received", sum(1 for l in fr if l["receipt"]), "planned", len(fwd) - len(fr))
+risk = [l for l in fr if not l["receipt"] and l["promised"] + days(l["transit"]) > l["need"]]
+print("fwd at risk", len(risk), Counter(SID[l["supplier"]]["name"] for l in risk).most_common(4))
+print("POs", len({l["poNo"] for l in allines if l["poNo"]}))

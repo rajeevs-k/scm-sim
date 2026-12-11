@@ -57,7 +57,7 @@ a { color: var(--brand); }
 .brand { display: flex; gap: 10px; align-items: baseline; }
 .viewas { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 select, input, textarea, button { font: inherit; color: inherit; }
-select, textarea, input[type=text] {
+select, textarea, input[type=text], input[type=date], input[type=search] {
   background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
 }
 textarea { width: 100%; min-height: 90px; }
@@ -102,13 +102,17 @@ tr.click:focus-visible td { background: var(--chip); }
 .chip.good { background: var(--good-bg); color: var(--good); }
 .chip.bad { background: var(--bad-bg); color: var(--bad); }
 .chip.warn { background: var(--warn-bg); color: var(--warn-ink); }
-.chip.agent { background: #e3ecff; color: #1a4aa0; }
+.chip.inv { background: #e3ecff; color: #1a4aa0; }
+.chip.sup { background: #def3f0; color: #0f5e55; }
+.chip.info { background: #fbe6f1; color: #8a2457; }
 .chip.rule { background: #e9e3ff; color: #4a2ea0; }
-.chip.human { background: #ece7de; color: #5b4a22; }
+.chip.buyer { background: #ece7de; color: #5b4a22; }
 @media (prefers-color-scheme: dark) {
-  .chip.agent { background: #1d2c4d; color: #a9c4ff; }
+  .chip.inv { background: #1d2c4d; color: #a9c4ff; }
+  .chip.sup { background: #133631; color: #8fe0d3; }
+  .chip.info { background: #3d1a2c; color: #f3a6cc; }
   .chip.rule { background: #2a2350; color: #c9bcff; }
-  .chip.human { background: #3a3426; color: #e5d4a8; }
+  .chip.buyer { background: #3a3426; color: #e5d4a8; }
 }
 button.btn {
   border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; cursor: pointer;
@@ -160,3 +164,7 @@ footer { max-width: 1100px; margin: 0 auto; padding: 8px 16px 32px; color: var(-
   h1 { font-size: 20px; }
   .kv { grid-template-columns: 1fr; }
 }
+
+.clock { font-size: 14px; }
+.periodbar { margin: 8px 0 12px; font-size: 14px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
