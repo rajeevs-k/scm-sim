@@ -33,7 +33,7 @@ Raj (GitHub `rajeevs-k`). Former buyer and supply chain professional, GE Healthc
 
 ## Branches
 
-- `main`: what testers see on GitHub Pages. Changes only when something is ready.
+- `main`: what testers see on GitHub Pages. Changes only by pull request when something is ready.
 - `archive/v2-static`: frozen copy of the static mockup, version 2. Do not change.
 - `spec/v3`: work on the next spec (the vision doc and the architecture).
 - New work: `feature/<name>`, `fix/<name>`, `spec/<version>`.
