@@ -1,4 +1,4 @@
-/* scm-sim: buyer mockup. Plain JavaScript, no build step. All data is synthetic. */
+/* Carnot (repo scm-sim): buyer mockup. Plain JavaScript, no build step. All data is synthetic. */
 (function () {
   'use strict';
   const M = window.MOCK;
@@ -53,7 +53,7 @@
   const DATA_FROM = addD(sh(M.builds[0].kitDate), -2);
 
   /* ---------- session state (this tab only) ---------- */
-  const KEY = 'scm-sim-v2';
+  const KEY = 'carnot-v2';
   let S = {
     view: 'team', period: 'r13', from: '', to: '', oq: 'this', fixes: {}, dup: {}, tags: {}, notes: {}, done: {}, watch: {},
     reports: [], rfq: { sent: false, offset: 0, item: null }, rankBy: 'stop', clsF: 'all', causeF: 'all', patTab: 'supplier',
