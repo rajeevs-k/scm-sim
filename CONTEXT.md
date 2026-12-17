@@ -16,7 +16,7 @@ A second goal: learn how to build, run and secure agents by building this one.
 
 ## Owner
 
-Raj (GitHub `rajeevs-k`). Former buyer and supply chain professional, GE Healthcare.
+Raj (GitHub `rajeevs-k`). Former buyer and supply chain professional, GE Healthcare. Budget is tight. Cost control is a design rule, not an afterthought.
 
 ## Where things are
 
@@ -52,6 +52,7 @@ Raj (GitHub `rajeevs-k`). Former buyer and supply chain professional, GE Healthc
 10. Next build: one thin, complete, working loop (simulated ERP with a clock, two real agents, live events, a person approving) instead of more mockup screens. Put that in people's hands.
 11. The build doubles as a learning track for agents (see below).
 12. Agents are defined as below. MOQ and stock policy use the quantity discount model with a global inventory budget (see below).
+13. Models and cost: see that section. Agreed 12 Dec 2026.
 
 ## Agents
 
@@ -122,6 +123,32 @@ Worked example (invented inputs): hex screw, 20,800 a year, $42 per PO, 22% carr
 
 5,000 to 10,000 saves $416 for $400 of extra stock (1.04 a dollar). 10,000 to 20,000 saves $535 for $600 more (0.89 a dollar). The break-even discount for 5,000 to 10,000 is about 0.5%, so cheap parts almost always win locally. That is why the global budget is needed.
 
+## Models and cost (agreed 12 Dec 2026)
+
+Two layers. They do different jobs.
+
+| Layer | Job | Model |
+| --- | --- | --- |
+| Building the project | Specs, simulator code, test cases, review of results | Claude (Pro plan: chat and Claude Code) |
+| Agents inside the app | Inventory, supply and information control agents | Open models through the Ollama cloud API. Swappable. |
+
+Rules:
+
+- Claude folder setup (CLAUDE.md, specs folder, helper agents in `.claude/agents`) is for building only. It does not run inside the app.
+- Agent code talks to one small interface. Switching a model changes only the base URL and the model name. Ollama has an OpenAI-compatible endpoint (`https://ollama.com/v1`). Claude could be one more backend later.
+- No Claude API in the test loop. The Pro plan does not include API use. Claude Code writes the expected answers for the test set once. Only Ollama models run the agents in tests.
+- Code does the math. Line stop cost, carrying cost and on-time rate are computed in Python in the simulator. Models read the result and write the draft. This saves tokens and keeps numbers right.
+- Ollama billing: pay as you go, per token, credits bought in advance. The balance is the cap. Keep auto top up off. Pro ($20 a month with $60 of credits) only pays off above $20 a month of use. Rates and plans change, so check the Ollama pricing page before buying.
+- Claude Pro: chat and Claude Code share one limit. Keep extra usage credits off unless Raj decides otherwise.
+- Save Claude tokens: fresh session per task, short CLAUDE.md, no big data files pasted in.
+- Test set: about 20 cases from a seeded event stream (for example a late shipment on a class C part, a ship date change, a demand change). Each case has an expected draft. Same set for every model.
+- Scoring: valid output format, correct part and supplier, correct cost number, no invented data. Mostly rule checks. Claude as judge only for soft points, like how the draft reads.
+- Log tokens per run. Set a maximum number of events per run. Retries and long inputs are where cost grows.
+- Pick the model per agent. A mixed setup is fine.
+- Small open models are weaker at tool calling and structured output. Choose models that Ollama marks as supporting tools.
+- Free option for daily work: a small local model, if the laptop has enough memory. Raj's hardware is not checked yet.
+- GitHub Pages cannot reach Ollama on a laptop. A live version needs a server for the agents (hosted open model or an API). Goes into the vision doc.
+
 ## Learning track
 
 | Step | Build | Learn |
@@ -133,7 +160,7 @@ Worked example (invented inputs): hex screw, 20,800 a year, $42 per PO, 22% carr
 | 5 | Approval gates, permissions, audit log | Human in the loop, least privilege |
 | 6 | Planted attacks, such as a supplier email with hidden instructions | Prompt injection and other attacks, and the defences |
 
-The agent layer stays independent of one AI vendor. Ollama and vLLM accept the same message format as Claude, so one client can switch between Claude and a local open model by changing an address.
+The agent layer stays independent of one AI vendor (see Models and cost).
 
 ## Open questions
 
@@ -142,6 +169,8 @@ The agent layer stays independent of one AI vendor. Ollama and vLLM accept the s
 - Which actions would a real buyer use, and which look like a gimmick?
 - Vision for the working simulator: backend, hosting, which AI models. Waiting for Raj's vision doc.
 - Rename the GitHub repo to `carnot`? It changes the Pages address.
+- Which Ollama cloud models go into the first test round?
+- Does Raj's laptop run a small local model?
 
 ## Working style
 
@@ -154,4 +183,5 @@ The agent layer stays independent of one AI vendor. Ollama and vLLM accept the s
 - 11 Dec 2026: spec v1, static mockup v1 deployed.
 - 11 Dec 2026: spec v2, mockup v2 deployed (agent names, rolling calendar, Account summary, Open orders, Team lead data check).
 - 12 Dec 2026: branches set up (`archive/v2-static`, `spec/v3`). This context file created.
+- 12 Dec 2026: model and cost plan added (Claude builds, Ollama cloud runs agents, code does the math, balance caps spend).
 - 17 Dec 2026: name Carnot. Agent definitions, MOQ model, learning track and next build decided. Automatic checks added on every push.
