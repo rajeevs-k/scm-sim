@@ -19,7 +19,14 @@ from collections import defaultdict, Counter
 R = random.Random(2026)
 D = dt.date
 ANCHOR = D(2026, 12, 11)
-TARGET_PER_13W = {"A": 3_900_000, "B": 1_500_000, "C": 600_000}
+TARGET_PER_13W = {"A": 3_900_000, "B": 1_500_000}
+# class C unit price range per family, in dollars (low, high)
+C_PRICE = {
+    "Fasteners and hardware": (0.05, 0.60),
+    "Connectors and cables": (1.50, 8.00),
+    "Sheet metal": (1.00, 6.00),
+    "Electronics": (0.80, 6.00),
+}
 
 def iso(d):
     return d.isoformat() if d else None
@@ -240,13 +247,21 @@ past = make_lines(past_builds)
 assign_suppliers(past, 0.45)
 set_qty(past)
 
-# prices: scale part prices so 20 builds of class X are worth TARGET[X]
-for cls in "ABC":
+# prices: scale class A and B part prices so 20 builds of class X are worth TARGET[X]
+for cls in "AB":
     raw = sum(l["qty"] * PART[l["part"]]["base"] for l in past if l["cls"] == cls)
     f = TARGET_PER_13W[cls] * (N_PAST / 20) / raw
     for p in parts:
         if p["cls"] == cls:
             p["unit"] = p["base"] * f
+# class C: a fixed price range per part family. The base weight sets the place
+# in the range (log scale). No new random draws, so the rest of the data stays the same.
+BASE_MIN, BASE_MAX = 0.6 ** 2, 1.4 ** 2
+for p in parts:
+    if p["cls"] == "C":
+        lo, hi = C_PRICE[p["family"]]
+        t = (p["base"] - BASE_MIN) / (BASE_MAX - BASE_MIN)
+        p["unit"] = lo * (hi / lo) ** t
 for p in parts:
     u = p["unit"]
     p["unit"] = max(0.05, round(u, -1) if u > 2000 else round(u / 5) * 5 if u > 200 else round(u, 2))
