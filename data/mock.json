@@ -8,6 +8,26 @@
    "carryingRate": 0.22
   }
  },
+ "models": [
+  {
+   "id": "M-200",
+   "name": "Compact press M-200",
+   "share": 0.45,
+   "bias": -0.1
+  },
+  {
+   "id": "M-300",
+   "name": "Standard press M-300",
+   "share": 0.35,
+   "bias": 0.02
+  },
+  {
+   "id": "M-450",
+   "name": "Heavy press M-450",
+   "share": 0.2,
+   "bias": 0.3
+  }
+ ],
  "buyers": [
   {
    "id": "b1",
@@ -34,7 +54,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@halvorsen.example"
+   "email": "orders@halvorsen.example",
+   "region": "Overseas"
   },
   {
    "id": "s02",
@@ -43,7 +64,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@tamsin.example"
+   "email": "orders@tamsin.example",
+   "region": "Overseas"
   },
   {
    "id": "s03",
@@ -52,7 +74,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@voltaire.example"
+   "email": "orders@voltaire.example",
+   "region": "Overseas"
   },
   {
    "id": "s04",
@@ -61,7 +84,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@corbett.example"
+   "email": "orders@corbett.example",
+   "region": "Overseas"
   },
   {
    "id": "s05",
@@ -70,7 +94,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@brandt.example"
+   "email": "orders@brandt.example",
+   "region": "Overseas"
   },
   {
    "id": "s06",
@@ -79,7 +104,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@marlow.example"
+   "email": "orders@marlow.example",
+   "region": "Overseas"
   },
   {
    "id": "s07",
@@ -88,7 +114,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@meridian.example"
+   "email": "orders@meridian.example",
+   "region": "Regional"
   },
   {
    "id": "s08",
@@ -97,7 +124,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@ostrava.example"
+   "email": "orders@ostrava.example",
+   "region": "Regional"
   },
   {
    "id": "s09",
@@ -106,7 +134,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@kestrel.example"
+   "email": "orders@kestrel.example",
+   "region": "Regional"
   },
   {
    "id": "s10",
@@ -115,7 +144,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@aqualine.example"
+   "email": "orders@aqualine.example",
+   "region": "Regional"
   },
   {
    "id": "s11",
@@ -124,7 +154,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@stromberg.example"
+   "email": "orders@stromberg.example",
+   "region": "Regional"
   },
   {
    "id": "s12",
@@ -133,7 +164,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": false,
-   "email": "orders@delta.example"
+   "email": "orders@delta.example",
+   "region": "Overseas"
   },
   {
    "id": "s13",
@@ -142,7 +174,8 @@
    "buyerId": "b4",
    "prevBuyerId": "b3",
    "approved": true,
-   "email": "orders@vale.example"
+   "email": "orders@vale.example",
+   "region": "Overseas"
   },
   {
    "id": "s14",
@@ -151,7 +184,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@ironbridge.example"
+   "email": "orders@ironbridge.example",
+   "region": "Overseas"
   },
   {
    "id": "s15",
@@ -160,7 +194,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@northgate.example"
+   "email": "orders@northgate.example",
+   "region": "Overseas"
   },
   {
    "id": "s16",
@@ -169,7 +204,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@pellam.example"
+   "email": "orders@pellam.example",
+   "region": "Overseas"
   },
   {
    "id": "s17",
@@ -178,7 +214,8 @@
    "buyerId": "b4",
    "prevBuyerId": "b3",
    "approved": true,
-   "email": "orders@orion.example"
+   "email": "orders@orion.example",
+   "region": "Local"
   },
   {
    "id": "s18",
@@ -187,7 +224,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@redwater.example"
+   "email": "orders@redwater.example",
+   "region": "Local"
   },
   {
    "id": "s19",
@@ -196,7 +234,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@fairhaven.example"
+   "email": "orders@fairhaven.example",
+   "region": "Local"
   },
   {
    "id": "s20",
@@ -205,7 +244,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@lindqvist.example"
+   "email": "orders@lindqvist.example",
+   "region": "Local"
   },
   {
    "id": "s21",
@@ -214,7 +254,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@tulloch.example"
+   "email": "orders@tulloch.example",
+   "region": "Local"
   },
   {
    "id": "s22",
@@ -223,7 +264,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@quillon.example"
+   "email": "orders@quillon.example",
+   "region": "Regional"
   },
   {
    "id": "s23",
@@ -232,7 +274,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@sable.example"
+   "email": "orders@sable.example",
+   "region": "Regional"
   },
   {
    "id": "s24",
@@ -241,7 +284,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@brightline.example"
+   "email": "orders@brightline.example",
+   "region": "Local"
   },
   {
    "id": "s25",
@@ -250,7 +294,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@harlow.example"
+   "email": "orders@harlow.example",
+   "region": "Regional"
   },
   {
    "id": "s26",
@@ -259,7 +304,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@nexa.example"
+   "email": "orders@nexa.example",
+   "region": "Local"
   },
   {
    "id": "s27",
@@ -268,7 +314,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@tern.example"
+   "email": "orders@tern.example",
+   "region": "Local"
   },
   {
    "id": "s28",
@@ -277,7 +324,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@pacific.example"
+   "email": "orders@pacific.example",
+   "region": "Local"
   },
   {
    "id": "s29",
@@ -286,7 +334,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@boltworks.example"
+   "email": "orders@boltworks.example",
+   "region": "Regional"
   },
   {
    "id": "s30",
@@ -295,7 +344,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@anvil.example"
+   "email": "orders@anvil.example",
+   "region": "Regional"
   },
   {
    "id": "s31",
@@ -304,7 +354,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@greywell.example"
+   "email": "orders@greywell.example",
+   "region": "Regional"
   },
   {
    "id": "s32",
@@ -313,7 +364,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@pinecrest.example"
+   "email": "orders@pinecrest.example",
+   "region": "Local"
   },
   {
    "id": "s33",
@@ -322,7 +374,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@sutton.example"
+   "email": "orders@sutton.example",
+   "region": "Local"
   },
   {
    "id": "s34",
@@ -331,7 +384,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@corrin.example"
+   "email": "orders@corrin.example",
+   "region": "Regional"
   }
  ],
  "parts": [
@@ -347,7 +401,10 @@
     "s03",
     "s04"
    ],
-   "unit": 46760.0
+   "unit": 46760.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-7891-H",
@@ -361,7 +418,10 @@
     "s03",
     "s04"
    ],
-   "unit": 17160.0
+   "unit": 17160.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-2322-B",
@@ -375,7 +435,10 @@
     "s03",
     "s04"
    ],
-   "unit": 10150.0
+   "unit": 10150.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-9032-F",
@@ -389,7 +452,10 @@
     "s03",
     "s04"
    ],
-   "unit": 21100.0
+   "unit": 21100.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-6843-G",
@@ -403,7 +469,10 @@
     "s03",
     "s04"
    ],
-   "unit": 38000.0
+   "unit": 38000.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-2469-E",
@@ -417,7 +486,10 @@
     "s03",
     "s04"
    ],
-   "unit": 46320.0
+   "unit": 46320.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-6062-A",
@@ -431,7 +503,19 @@
     "s03",
     "s04"
    ],
-   "unit": 1340
+   "unit": 1340,
+   "size": "Medium",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-2485-G",
@@ -445,7 +529,19 @@
     "s03",
     "s04"
    ],
-   "unit": 2390.0
+   "unit": 2390.0,
+   "size": "Medium",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-7970-H",
@@ -459,7 +555,19 @@
     "s03",
     "s04"
    ],
-   "unit": 2320.0
+   "unit": 2320.0,
+   "size": "Medium",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-8851-A",
@@ -473,7 +581,19 @@
     "s03",
     "s04"
    ],
-   "unit": 2240.0
+   "unit": 2240.0,
+   "size": "Medium",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-1878-C",
@@ -484,7 +604,10 @@
    "approved": [
     "s05"
    ],
-   "unit": 44270.0
+   "unit": 44270.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8898-D",
@@ -496,7 +619,10 @@
     "s05",
     "s06"
    ],
-   "unit": 35520.0
+   "unit": 35520.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-5112-G",
@@ -508,7 +634,10 @@
     "s05",
     "s06"
    ],
-   "unit": 42060.0
+   "unit": 42060.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-9223-H",
@@ -520,7 +649,10 @@
     "s05",
     "s06"
    ],
-   "unit": 15890.0
+   "unit": 15890.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-5407-A",
@@ -532,7 +664,19 @@
     "s05",
     "s06"
    ],
-   "unit": 2670.0
+   "unit": 2670.0,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9567-H",
@@ -544,7 +688,19 @@
     "s05",
     "s06"
    ],
-   "unit": 1900
+   "unit": 1900,
+   "size": "Large",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7781-H",
@@ -555,7 +711,10 @@
    "approved": [
     "s09"
    ],
-   "unit": 50980.0
+   "unit": 50980.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1550-E",
@@ -568,7 +727,10 @@
     "s10",
     "s11"
    ],
-   "unit": 24730.0
+   "unit": 24730.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-9440-E",
@@ -581,7 +743,10 @@
     "s10",
     "s11"
    ],
-   "unit": 44410.0
+   "unit": 44410.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8850-B",
@@ -594,7 +759,10 @@
     "s10",
     "s11"
    ],
-   "unit": 21970.0
+   "unit": 21970.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-4188-G",
@@ -607,7 +775,10 @@
     "s10",
     "s11"
    ],
-   "unit": 12420.0
+   "unit": 12420.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8392-B",
@@ -620,7 +791,10 @@
     "s10",
     "s11"
    ],
-   "unit": 13280.0
+   "unit": 13280.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1731-E",
@@ -633,7 +807,19 @@
     "s10",
     "s11"
    ],
-   "unit": 745
+   "unit": 745,
+   "size": "Medium",
+   "moq": 50,
+   "breaks": [
+    {
+     "qty": 100,
+     "discount": 0.02
+    },
+    {
+     "qty": 200,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6135-H",
@@ -646,7 +832,19 @@
     "s10",
     "s11"
    ],
-   "unit": 865
+   "unit": 865,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3149-E",
@@ -659,7 +857,19 @@
     "s10",
     "s11"
    ],
-   "unit": 2590.0
+   "unit": 2590.0,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-6013-G",
@@ -672,7 +882,19 @@
     "s10",
     "s11"
    ],
-   "unit": 2210.0
+   "unit": 2210.0,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7160-A",
@@ -685,7 +907,19 @@
     "s10",
     "s11"
    ],
-   "unit": 585
+   "unit": 585,
+   "size": "Medium",
+   "moq": 50,
+   "breaks": [
+    {
+     "qty": 100,
+     "discount": 0.05
+    },
+    {
+     "qty": 200,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6685-F",
@@ -698,7 +932,19 @@
     "s10",
     "s11"
    ],
-   "unit": 1450
+   "unit": 1450,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6370-E",
@@ -712,7 +958,10 @@
     "s15",
     "s16"
    ],
-   "unit": 27250.0
+   "unit": 27250.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8644-C",
@@ -726,7 +975,10 @@
     "s15",
     "s16"
    ],
-   "unit": 16040.0
+   "unit": 16040.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-6511-H",
@@ -740,7 +992,10 @@
     "s15",
     "s16"
    ],
-   "unit": 29470.0
+   "unit": 29470.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1559-D",
@@ -754,7 +1009,10 @@
     "s15",
     "s16"
    ],
-   "unit": 34230.0
+   "unit": 34230.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1789-H",
@@ -768,7 +1026,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1390
+   "unit": 1390,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1335-C",
@@ -782,7 +1052,19 @@
     "s15",
     "s16"
    ],
-   "unit": 2150.0
+   "unit": 2150.0,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9468-C",
@@ -796,7 +1078,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1185
+   "unit": 1185,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-7969-G",
@@ -810,7 +1104,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1015
+   "unit": 1015,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6637-C",
@@ -824,7 +1130,19 @@
     "s15",
     "s16"
    ],
-   "unit": 2790.0
+   "unit": 2790.0,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-7811-E",
@@ -838,7 +1156,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1470
+   "unit": 1470,
+   "size": "Large",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.02
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8284-B",
@@ -853,7 +1183,19 @@
     "s20",
     "s21"
    ],
-   "unit": 2240.0
+   "unit": 2240.0,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-4511-D",
@@ -868,7 +1210,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1780
+   "unit": 1780,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7684-C",
@@ -883,7 +1237,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1110
+   "unit": 1110,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9820-D",
@@ -898,7 +1264,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1555
+   "unit": 1555,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4513-E",
@@ -913,7 +1291,19 @@
     "s20",
     "s21"
    ],
-   "unit": 710
+   "unit": 710,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-5320-B",
@@ -928,7 +1318,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1880
+   "unit": 1880,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6836-C",
@@ -943,7 +1345,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1440
+   "unit": 1440,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-5534-B",
@@ -958,7 +1372,19 @@
     "s20",
     "s21"
    ],
-   "unit": 935
+   "unit": 935,
+   "size": "Large",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.05
+    },
+    {
+     "qty": 100,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-2030-A",
@@ -973,7 +1399,19 @@
     "s20",
     "s21"
    ],
-   "unit": 27.64
+   "unit": 27.64,
+   "size": "Large",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.02
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1938-B",
@@ -988,7 +1426,19 @@
     "s20",
     "s21"
    ],
-   "unit": 7.16
+   "unit": 7.16,
+   "size": "Large",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6739-F",
@@ -1003,7 +1453,19 @@
     "s20",
     "s21"
    ],
-   "unit": 17.77
+   "unit": 17.77,
+   "size": "Large",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-1622-G",
@@ -1018,7 +1480,19 @@
     "s20",
     "s21"
    ],
-   "unit": 16.97
+   "unit": 16.97,
+   "size": "Large",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7981-B",
@@ -1033,7 +1507,19 @@
     "s20",
     "s21"
    ],
-   "unit": 19.24
+   "unit": 19.24,
+   "size": "Large",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-5121-G",
@@ -1048,7 +1534,19 @@
     "s20",
     "s21"
    ],
-   "unit": 20.72
+   "unit": 20.72,
+   "size": "Large",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8155-A",
@@ -1063,7 +1561,19 @@
     "s20",
     "s21"
    ],
-   "unit": 10.15
+   "unit": 10.15,
+   "size": "Large",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-3004-E",
@@ -1078,7 +1588,19 @@
     "s20",
     "s21"
    ],
-   "unit": 16.75
+   "unit": 16.75,
+   "size": "Large",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1332-F",
@@ -1092,7 +1614,19 @@
     "s22",
     "s23"
    ],
-   "unit": 1975
+   "unit": 1975,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.05
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-2844-C",
@@ -1106,7 +1640,19 @@
     "s22",
     "s23"
    ],
-   "unit": 565
+   "unit": 565,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9562-F",
@@ -1120,7 +1666,19 @@
     "s22",
     "s23"
    ],
-   "unit": 555
+   "unit": 555,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.05
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-3069-F",
@@ -1134,7 +1692,19 @@
     "s22",
     "s23"
    ],
-   "unit": 895
+   "unit": 895,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7897-D",
@@ -1148,7 +1718,19 @@
     "s22",
     "s23"
    ],
-   "unit": 1525
+   "unit": 1525,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9869-G",
@@ -1162,7 +1744,19 @@
     "s22",
     "s23"
    ],
-   "unit": 545
+   "unit": 545,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-5535-H",
@@ -1176,7 +1770,19 @@
     "s22",
     "s23"
    ],
-   "unit": 7.42
+   "unit": 7.42,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-2465-C",
@@ -1190,7 +1796,19 @@
     "s22",
     "s23"
    ],
-   "unit": 23.14
+   "unit": 23.14,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6582-F",
@@ -1204,7 +1822,19 @@
     "s22",
     "s23"
    ],
-   "unit": 17.83
+   "unit": 17.83,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-4978-H",
@@ -1218,7 +1848,19 @@
     "s22",
     "s23"
    ],
-   "unit": 24.41
+   "unit": 24.41,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-7538-F",
@@ -1232,7 +1874,19 @@
     "s22",
     "s23"
    ],
-   "unit": 23.42
+   "unit": 23.42,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6630-D",
@@ -1246,7 +1900,19 @@
     "s22",
     "s23"
    ],
-   "unit": 18.07
+   "unit": 18.07,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8767-E",
@@ -1260,7 +1926,19 @@
     "s22",
     "s23"
    ],
-   "unit": 7.67
+   "unit": 7.67,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-1087-F",
@@ -1274,7 +1952,19 @@
     "s22",
     "s23"
    ],
-   "unit": 22.43
+   "unit": 22.43,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-3827-B",
@@ -1288,7 +1978,19 @@
     "s22",
     "s23"
    ],
-   "unit": 20.6
+   "unit": 20.6,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-3260-B",
@@ -1302,7 +2004,19 @@
     "s22",
     "s23"
    ],
-   "unit": 24.04
+   "unit": 24.04,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6025-A",
@@ -1317,7 +2031,19 @@
     "s27",
     "s28"
    ],
-   "unit": 2680.0
+   "unit": 2680.0,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.02
+    },
+    {
+     "qty": 100,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9463-C",
@@ -1332,7 +2058,19 @@
     "s27",
     "s28"
    ],
-   "unit": 725
+   "unit": 725,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7376-F",
@@ -1347,7 +2085,19 @@
     "s27",
     "s28"
    ],
-   "unit": 570
+   "unit": 570,
+   "size": "Small",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-4109-C",
@@ -1362,7 +2112,19 @@
     "s27",
     "s28"
    ],
-   "unit": 10.07
+   "unit": 10.07,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-3195-G",
@@ -1377,7 +2139,19 @@
     "s27",
     "s28"
    ],
-   "unit": 23.96
+   "unit": 23.96,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.05
+    },
+    {
+     "qty": 8000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-8864-G",
@@ -1392,7 +2166,19 @@
     "s27",
     "s28"
    ],
-   "unit": 20.35
+   "unit": 20.35,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-1483-C",
@@ -1407,7 +2193,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.84
+   "unit": 7.84,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-2911-A",
@@ -1422,7 +2220,19 @@
     "s27",
     "s28"
    ],
-   "unit": 11.74
+   "unit": 11.74,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4542-C",
@@ -1437,7 +2247,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.22
+   "unit": 7.22,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6345-H",
@@ -1452,7 +2274,19 @@
     "s27",
     "s28"
    ],
-   "unit": 9.63
+   "unit": 9.63,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-5939-B",
@@ -1467,7 +2301,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.12
+   "unit": 7.12,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9502-D",
@@ -1482,7 +2328,19 @@
     "s27",
     "s28"
    ],
-   "unit": 26.12
+   "unit": 26.12,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6654-B",
@@ -1497,7 +2355,19 @@
     "s27",
     "s28"
    ],
-   "unit": 21.93
+   "unit": 21.93,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-5346-D",
@@ -1512,7 +2382,19 @@
     "s27",
     "s28"
    ],
-   "unit": 14.82
+   "unit": 14.82,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-6434-F",
@@ -1527,7 +2409,19 @@
     "s27",
     "s28"
    ],
-   "unit": 12.49
+   "unit": 12.49,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3895-D",
@@ -1542,7 +2436,19 @@
     "s27",
     "s28"
    ],
-   "unit": 24.51
+   "unit": 24.51,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6710-F",
@@ -1557,7 +2463,19 @@
     "s27",
     "s28"
    ],
-   "unit": 8.71
+   "unit": 8.71,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.02
+    },
+    {
+     "qty": 2000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-8236-C",
@@ -1572,7 +2490,19 @@
     "s27",
     "s28"
    ],
-   "unit": 23.61
+   "unit": 23.61,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6243-E",
@@ -1587,7 +2517,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.53
+   "unit": 7.53,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-5393-D",
@@ -1602,7 +2544,19 @@
     "s27",
     "s28"
    ],
-   "unit": 21.77
+   "unit": 21.77,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-5389-E",
@@ -1617,7 +2571,19 @@
     "s27",
     "s28"
    ],
-   "unit": 12.41
+   "unit": 12.41,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6393-G",
@@ -1633,7 +2599,19 @@
     "s33",
     "s34"
    ],
-   "unit": 2510.0
+   "unit": 2510.0,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-9465-D",
@@ -1649,7 +2627,19 @@
     "s33",
     "s34"
    ],
-   "unit": 600
+   "unit": 600,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7549-C",
@@ -1665,7 +2655,19 @@
     "s33",
     "s34"
    ],
-   "unit": 19.79
+   "unit": 19.79,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3139-F",
@@ -1681,7 +2683,19 @@
     "s33",
     "s34"
    ],
-   "unit": 12.74
+   "unit": 12.74,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8797-H",
@@ -1697,7 +2711,19 @@
     "s33",
     "s34"
    ],
-   "unit": 21.34
+   "unit": 21.34,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-2979-E",
@@ -1713,7 +2739,19 @@
     "s33",
     "s34"
    ],
-   "unit": 22.29
+   "unit": 22.29,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9436-E",
@@ -1729,7 +2767,19 @@
     "s33",
     "s34"
    ],
-   "unit": 6.45
+   "unit": 6.45,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4074-A",
@@ -1745,7 +2795,19 @@
     "s33",
     "s34"
    ],
-   "unit": 27.86
+   "unit": 27.86,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-8593-D",
@@ -1761,7 +2823,19 @@
     "s33",
     "s34"
    ],
-   "unit": 19.9
+   "unit": 19.9,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-2380-G",
@@ -1777,7 +2851,19 @@
     "s33",
     "s34"
    ],
-   "unit": 16.1
+   "unit": 16.1,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-2770-A",
@@ -1793,7 +2879,19 @@
     "s33",
     "s34"
    ],
-   "unit": 8.21
+   "unit": 8.21,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9411-D",
@@ -1809,7 +2907,19 @@
     "s33",
     "s34"
    ],
-   "unit": 11.23
+   "unit": 11.23,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.05
+    },
+    {
+     "qty": 8000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6207-H",
@@ -1825,7 +2935,19 @@
     "s33",
     "s34"
    ],
-   "unit": 23.71
+   "unit": 23.71,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1601-H",
@@ -1841,7 +2963,19 @@
     "s33",
     "s34"
    ],
-   "unit": 22.82
+   "unit": 22.82,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-5159-H",
@@ -1857,7 +2991,19 @@
     "s33",
     "s34"
    ],
-   "unit": 14.96
+   "unit": 14.96,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-7552-E",
@@ -1873,7 +3019,19 @@
     "s33",
     "s34"
    ],
-   "unit": 23.0
+   "unit": 23.0,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-2057-E",
@@ -1889,7 +3047,19 @@
     "s33",
     "s34"
    ],
-   "unit": 24.13
+   "unit": 24.13,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9559-F",
@@ -1905,7 +3075,19 @@
     "s33",
     "s34"
    ],
-   "unit": 11.57
+   "unit": 11.57,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-2279-C",
@@ -1921,7 +3103,19 @@
     "s33",
     "s34"
    ],
-   "unit": 15.16
+   "unit": 15.16,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7272-B",
@@ -1937,7 +3131,19 @@
     "s33",
     "s34"
    ],
-   "unit": 13.84
+   "unit": 13.84,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4435-G",
@@ -1953,7 +3159,19 @@
     "s33",
     "s34"
    ],
-   "unit": 15.0
+   "unit": 15.0,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-5434-H",
@@ -1969,7 +3187,19 @@
     "s33",
     "s34"
    ],
-   "unit": 11.65
+   "unit": 11.65,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-7422-D",
@@ -1985,7 +3215,19 @@
     "s33",
     "s34"
    ],
-   "unit": 19.88
+   "unit": 19.88,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.02
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3508-C",
@@ -2001,7 +3243,19 @@
     "s33",
     "s34"
    ],
-   "unit": 6.18
+   "unit": 6.18,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-1565-E",
@@ -2017,7 +3271,19 @@
     "s33",
     "s34"
    ],
-   "unit": 7.43
+   "unit": 7.43,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9852-F",
@@ -2033,419 +3299,513 @@
     "s33",
     "s34"
    ],
-   "unit": 8.24
+   "unit": 8.24,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.12
+    }
+   ]
   }
  ],
  "builds": [
   {
    "id": "B-101",
    "kitDate": "2026-06-06",
-   "blocking": "L0001"
+   "blocking": "L0001",
+   "model": "M-300"
   },
   {
    "id": "B-102",
    "kitDate": "2026-06-09",
-   "blocking": "L0019"
+   "blocking": "L0019",
+   "model": "M-200"
   },
   {
    "id": "B-103",
    "kitDate": "2026-06-14",
-   "blocking": "L0037"
+   "blocking": "L0037",
+   "model": "M-200"
   },
   {
    "id": "B-104",
    "kitDate": "2026-06-19",
-   "blocking": "L0049"
+   "blocking": "L0049",
+   "model": "M-450"
   },
   {
    "id": "B-105",
    "kitDate": "2026-06-22",
-   "blocking": "L0072"
+   "blocking": "L0072",
+   "model": "M-200"
   },
   {
    "id": "B-106",
    "kitDate": "2026-06-28",
-   "blocking": "L0079"
+   "blocking": "L0079",
+   "model": "M-300"
   },
   {
    "id": "B-107",
    "kitDate": "2026-07-02",
-   "blocking": "L0101"
+   "blocking": "L0101",
+   "model": "M-300"
   },
   {
    "id": "B-108",
    "kitDate": "2026-07-07",
-   "blocking": "L0112"
+   "blocking": "L0112",
+   "model": "M-300"
   },
   {
    "id": "B-109",
    "kitDate": "2026-07-10",
-   "blocking": "L0132"
+   "blocking": "L0132",
+   "model": "M-200"
   },
   {
    "id": "B-110",
    "kitDate": "2026-07-15",
-   "blocking": "L0148"
+   "blocking": "L0148",
+   "model": "M-300"
   },
   {
    "id": "B-111",
    "kitDate": "2026-07-19",
-   "blocking": "L0152"
+   "blocking": "L0152",
+   "model": "M-300"
   },
   {
    "id": "B-112",
    "kitDate": "2026-07-23",
-   "blocking": "L0179"
+   "blocking": "L0179",
+   "model": "M-450"
   },
   {
    "id": "B-113",
    "kitDate": "2026-07-28",
-   "blocking": "L0184"
+   "blocking": "L0184",
+   "model": "M-200"
   },
   {
    "id": "B-114",
    "kitDate": "2026-08-03",
-   "blocking": "L0209"
+   "blocking": "L0209",
+   "model": "M-450"
   },
   {
    "id": "B-115",
    "kitDate": "2026-08-07",
-   "blocking": "L0218"
+   "blocking": "L0218",
+   "model": "M-200"
   },
   {
    "id": "B-116",
    "kitDate": "2026-08-11",
-   "blocking": "L0232"
+   "blocking": "L0232",
+   "model": "M-450"
   },
   {
    "id": "B-117",
    "kitDate": "2026-08-15",
-   "blocking": "L0255"
+   "blocking": "L0255",
+   "model": "M-300"
   },
   {
    "id": "B-118",
    "kitDate": "2026-08-19",
-   "blocking": "L0260"
+   "blocking": "L0260",
+   "model": "M-450"
   },
   {
    "id": "B-119",
    "kitDate": "2026-08-24",
-   "blocking": "L0277"
+   "blocking": "L0277",
+   "model": "M-200"
   },
   {
    "id": "B-120",
    "kitDate": "2026-08-29",
-   "blocking": "L0300"
+   "blocking": "L0300",
+   "model": "M-200"
   },
   {
    "id": "B-121",
    "kitDate": "2026-09-01",
-   "blocking": "L0310"
+   "blocking": "L0310",
+   "model": "M-200"
   },
   {
    "id": "B-122",
    "kitDate": "2026-09-07",
-   "blocking": "L0324"
+   "blocking": "L0324",
+   "model": "M-300"
   },
   {
    "id": "B-123",
    "kitDate": "2026-09-10",
-   "blocking": "L0345"
+   "blocking": "L0345",
+   "model": "M-300"
   },
   {
    "id": "B-124",
    "kitDate": "2026-09-16",
-   "blocking": "L0351"
+   "blocking": "L0351",
+   "model": "M-200"
   },
   {
    "id": "B-125",
    "kitDate": "2026-09-19",
-   "blocking": "L0368"
+   "blocking": "L0368",
+   "model": "M-200"
   },
   {
    "id": "B-126",
    "kitDate": "2026-09-25",
-   "blocking": "L0378"
+   "blocking": "L0378",
+   "model": "M-200"
   },
   {
    "id": "B-127",
    "kitDate": "2026-09-29",
-   "blocking": "L0399"
+   "blocking": "L0399",
+   "model": "M-200"
   },
   {
    "id": "B-128",
    "kitDate": "2026-10-03",
-   "blocking": "L0415"
+   "blocking": "L0415",
+   "model": "M-300"
   },
   {
    "id": "B-129",
    "kitDate": "2026-10-08",
-   "blocking": "L0428"
+   "blocking": "L0428",
+   "model": "M-200"
   },
   {
    "id": "B-130",
    "kitDate": "2026-10-13",
-   "blocking": "L0449"
+   "blocking": "L0449",
+   "model": "M-300"
   },
   {
    "id": "B-131",
    "kitDate": "2026-10-17",
-   "blocking": "L0454"
+   "blocking": "L0454",
+   "model": "M-200"
   },
   {
    "id": "B-132",
    "kitDate": "2026-10-21",
-   "blocking": "L0471"
+   "blocking": "L0471",
+   "model": "M-450"
   },
   {
    "id": "B-133",
    "kitDate": "2026-10-25",
-   "blocking": "L0491"
+   "blocking": "L0491",
+   "model": "M-450"
   },
   {
    "id": "B-134",
    "kitDate": "2026-10-29",
-   "blocking": "L0504"
+   "blocking": "L0504",
+   "model": "M-300"
   },
   {
    "id": "B-135",
    "kitDate": "2026-11-03",
-   "blocking": "L0521"
+   "blocking": "L0521",
+   "model": "M-300"
   },
   {
    "id": "B-136",
    "kitDate": "2026-11-08",
-   "blocking": "L0531"
+   "blocking": "L0531",
+   "model": "M-450"
   },
   {
    "id": "B-137",
    "kitDate": "2026-11-13",
-   "blocking": "L0541"
+   "blocking": "L0541",
+   "model": "M-200"
   },
   {
    "id": "B-138",
    "kitDate": "2026-11-17",
-   "blocking": "L0564"
+   "blocking": "L0564",
+   "model": "M-300"
   },
   {
    "id": "B-139",
    "kitDate": "2026-11-21",
-   "blocking": "L0573"
+   "blocking": "L0573",
+   "model": "M-200"
   },
   {
    "id": "B-140",
    "kitDate": "2026-11-26",
-   "blocking": "L0589"
+   "blocking": "L0589",
+   "model": "M-300"
   },
   {
    "id": "B-141",
    "kitDate": "2026-11-29",
-   "blocking": "L0609"
+   "blocking": "L0609",
+   "model": "M-300"
   },
   {
    "id": "B-142",
    "kitDate": "2026-12-04",
-   "blocking": "L0620"
+   "blocking": "L0620",
+   "model": "M-200"
   },
   {
    "id": "B-143",
    "kitDate": "2026-12-14",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-144",
    "kitDate": "2026-12-19",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-145",
    "kitDate": "2026-12-22",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-146",
    "kitDate": "2026-12-28",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-147",
    "kitDate": "2027-01-01",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-148",
    "kitDate": "2027-01-07",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-149",
    "kitDate": "2027-01-10",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-150",
    "kitDate": "2027-01-16",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-151",
    "kitDate": "2027-01-20",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-152",
    "kitDate": "2027-01-25",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-153",
    "kitDate": "2027-01-29",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-154",
    "kitDate": "2027-02-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-155",
    "kitDate": "2027-02-07",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-156",
    "kitDate": "2027-02-11",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-157",
    "kitDate": "2027-02-17",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-158",
    "kitDate": "2027-02-22",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-159",
    "kitDate": "2027-02-25",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-160",
    "kitDate": "2027-03-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-161",
    "kitDate": "2027-03-07",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-162",
    "kitDate": "2027-03-11",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-163",
    "kitDate": "2027-03-17",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-164",
    "kitDate": "2027-03-21",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-165",
    "kitDate": "2027-03-26",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-166",
    "kitDate": "2027-03-30",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-167",
    "kitDate": "2027-04-03",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-168",
    "kitDate": "2027-04-08",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-169",
    "kitDate": "2027-04-13",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-170",
    "kitDate": "2027-04-17",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-171",
    "kitDate": "2027-04-21",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-172",
    "kitDate": "2027-04-27",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-173",
    "kitDate": "2027-05-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-174",
    "kitDate": "2027-05-06",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-175",
    "kitDate": "2027-05-10",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-176",
    "kitDate": "2027-05-14",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-177",
    "kitDate": "2027-05-19",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-178",
    "kitDate": "2027-05-24",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-179",
    "kitDate": "2027-05-28",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-180",
    "kitDate": "2027-06-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-181",
    "kitDate": "2027-06-06",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-182",
    "kitDate": "2027-06-12",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   }
  ],
  "lines": [

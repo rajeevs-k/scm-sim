@@ -638,13 +638,39 @@ for b in past_builds + fwd_builds:
     builds_out.append({"id": b["id"], "kitDate": iso(b["kitDate"]),
                        "blocking": uid.get(b.get("blocking")) if b.get("blocking") is not None else None})
 
+# ---------------------------------------------------------------- personas data (separate random stream, so lines above stay the same)
+R2 = random.Random(77)
+MODELS = [
+    {"id": "M-200", "name": "Compact press M-200", "share": 0.45, "bias": -0.10},
+    {"id": "M-300", "name": "Standard press M-300", "share": 0.35, "bias": 0.02},
+    {"id": "M-450", "name": "Heavy press M-450", "share": 0.20, "bias": 0.30},
+]
+for b in builds_out:
+    x = R2.random()
+    b["model"] = "M-200" if x < 0.45 else "M-300" if x < 0.80 else "M-450"
+REGION = {"Motors and drives": ["Overseas", "Regional"], "Gearboxes": ["Overseas"], "Hydraulics": ["Regional", "Overseas"],
+          "Castings": ["Overseas", "Regional"], "Sheet metal": ["Local"], "Electronics": ["Overseas", "Regional"],
+          "Connectors and cables": ["Regional", "Local"], "Fasteners and hardware": ["Local", "Regional"]}
+for s_ in suppliers:
+    s_["region"] = R2.choice(REGION[s_["family"]])
+SIZE = {"Motors and drives": "Medium", "Gearboxes": "Large", "Hydraulics": "Medium", "Castings": "Large",
+        "Sheet metal": "Large", "Electronics": "Small", "Connectors and cables": "Small", "Fasteners and hardware": "Small"}
+for p_ in parts:
+    c = p_["cls"]
+    p_["size"] = SIZE[p_["family"]]
+    p_["moq"] = 1 if c == "A" else R2.choice([10, 20, 25, 50]) if c == "B" else R2.choice([500, 1000, 2000, 5000])
+    p_["breaks"] = [] if c == "A" else [
+        {"qty": p_["moq"] * 2, "discount": R2.choice([0.02, 0.03, 0.05])},
+        {"qty": p_["moq"] * 4, "discount": R2.choice([0.06, 0.08, 0.10, 0.12])},
+    ]
+
 data = {
     "meta": {
         "company": "Sample machine builder", "anchor": iso(ANCHOR),
         "source": "Synthetic ERP export: PO lines, receipts, item master",
         "assumptions": {"lineHourCost": 3000, "carryingRate": 0.22},
     },
-    "buyers": BUYERS, "suppliers": suppliers, "parts": parts, "builds": builds_out, "lines": out_lines,
+    "models": MODELS, "buyers": BUYERS, "suppliers": suppliers, "parts": parts, "builds": builds_out, "lines": out_lines,
 }
 os.makedirs("data", exist_ok=True)
 with open("data/mock.json", "w") as f:
