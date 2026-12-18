@@ -1,4 +1,6 @@
-#This repo is `scm-sim`.
+#SCM-SIM
+
+This repo is `scm-sim`.
 
 A clickable mockup for buyers. It shows how digital and AI tools, including agentic AI, can help with the work of late parts, kits and line stops.
 
