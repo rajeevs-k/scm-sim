@@ -8,6 +8,26 @@
    "carryingRate": 0.22
   }
  },
+ "models": [
+  {
+   "id": "M-200",
+   "name": "Compact press M-200",
+   "share": 0.45,
+   "bias": -0.1
+  },
+  {
+   "id": "M-300",
+   "name": "Standard press M-300",
+   "share": 0.35,
+   "bias": 0.02
+  },
+  {
+   "id": "M-450",
+   "name": "Heavy press M-450",
+   "share": 0.2,
+   "bias": 0.3
+  }
+ ],
  "buyers": [
   {
    "id": "b1",
@@ -34,7 +54,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@halvorsen.example"
+   "email": "orders@halvorsen.example",
+   "region": "Overseas"
   },
   {
    "id": "s02",
@@ -43,7 +64,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@tamsin.example"
+   "email": "orders@tamsin.example",
+   "region": "Overseas"
   },
   {
    "id": "s03",
@@ -52,7 +74,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@voltaire.example"
+   "email": "orders@voltaire.example",
+   "region": "Overseas"
   },
   {
    "id": "s04",
@@ -61,7 +84,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@corbett.example"
+   "email": "orders@corbett.example",
+   "region": "Overseas"
   },
   {
    "id": "s05",
@@ -70,7 +94,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@brandt.example"
+   "email": "orders@brandt.example",
+   "region": "Overseas"
   },
   {
    "id": "s06",
@@ -79,7 +104,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@marlow.example"
+   "email": "orders@marlow.example",
+   "region": "Overseas"
   },
   {
    "id": "s07",
@@ -88,7 +114,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@meridian.example"
+   "email": "orders@meridian.example",
+   "region": "Regional"
   },
   {
    "id": "s08",
@@ -97,7 +124,8 @@
    "buyerId": "b1",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@ostrava.example"
+   "email": "orders@ostrava.example",
+   "region": "Regional"
   },
   {
    "id": "s09",
@@ -106,7 +134,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@kestrel.example"
+   "email": "orders@kestrel.example",
+   "region": "Regional"
   },
   {
    "id": "s10",
@@ -115,7 +144,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@aqualine.example"
+   "email": "orders@aqualine.example",
+   "region": "Regional"
   },
   {
    "id": "s11",
@@ -124,7 +154,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@stromberg.example"
+   "email": "orders@stromberg.example",
+   "region": "Regional"
   },
   {
    "id": "s12",
@@ -133,7 +164,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": false,
-   "email": "orders@delta.example"
+   "email": "orders@delta.example",
+   "region": "Overseas"
   },
   {
    "id": "s13",
@@ -142,7 +174,8 @@
    "buyerId": "b4",
    "prevBuyerId": "b3",
    "approved": true,
-   "email": "orders@vale.example"
+   "email": "orders@vale.example",
+   "region": "Overseas"
   },
   {
    "id": "s14",
@@ -151,7 +184,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@ironbridge.example"
+   "email": "orders@ironbridge.example",
+   "region": "Overseas"
   },
   {
    "id": "s15",
@@ -160,7 +194,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@northgate.example"
+   "email": "orders@northgate.example",
+   "region": "Overseas"
   },
   {
    "id": "s16",
@@ -169,7 +204,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@pellam.example"
+   "email": "orders@pellam.example",
+   "region": "Overseas"
   },
   {
    "id": "s17",
@@ -178,7 +214,8 @@
    "buyerId": "b4",
    "prevBuyerId": "b3",
    "approved": true,
-   "email": "orders@orion.example"
+   "email": "orders@orion.example",
+   "region": "Local"
   },
   {
    "id": "s18",
@@ -187,7 +224,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@redwater.example"
+   "email": "orders@redwater.example",
+   "region": "Local"
   },
   {
    "id": "s19",
@@ -196,7 +234,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@fairhaven.example"
+   "email": "orders@fairhaven.example",
+   "region": "Local"
   },
   {
    "id": "s20",
@@ -205,7 +244,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@lindqvist.example"
+   "email": "orders@lindqvist.example",
+   "region": "Local"
   },
   {
    "id": "s21",
@@ -214,7 +254,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@tulloch.example"
+   "email": "orders@tulloch.example",
+   "region": "Local"
   },
   {
    "id": "s22",
@@ -223,7 +264,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@quillon.example"
+   "email": "orders@quillon.example",
+   "region": "Regional"
   },
   {
    "id": "s23",
@@ -232,7 +274,8 @@
    "buyerId": "b4",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@sable.example"
+   "email": "orders@sable.example",
+   "region": "Regional"
   },
   {
    "id": "s24",
@@ -241,7 +284,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@brightline.example"
+   "email": "orders@brightline.example",
+   "region": "Local"
   },
   {
    "id": "s25",
@@ -250,7 +294,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@harlow.example"
+   "email": "orders@harlow.example",
+   "region": "Regional"
   },
   {
    "id": "s26",
@@ -259,7 +304,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@nexa.example"
+   "email": "orders@nexa.example",
+   "region": "Local"
   },
   {
    "id": "s27",
@@ -268,7 +314,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@tern.example"
+   "email": "orders@tern.example",
+   "region": "Local"
   },
   {
    "id": "s28",
@@ -277,7 +324,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@pacific.example"
+   "email": "orders@pacific.example",
+   "region": "Local"
   },
   {
    "id": "s29",
@@ -286,7 +334,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@boltworks.example"
+   "email": "orders@boltworks.example",
+   "region": "Regional"
   },
   {
    "id": "s30",
@@ -295,7 +344,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@anvil.example"
+   "email": "orders@anvil.example",
+   "region": "Regional"
   },
   {
    "id": "s31",
@@ -304,7 +354,8 @@
    "buyerId": "b2",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@greywell.example"
+   "email": "orders@greywell.example",
+   "region": "Regional"
   },
   {
    "id": "s32",
@@ -313,7 +364,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@pinecrest.example"
+   "email": "orders@pinecrest.example",
+   "region": "Local"
   },
   {
    "id": "s33",
@@ -322,7 +374,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@sutton.example"
+   "email": "orders@sutton.example",
+   "region": "Local"
   },
   {
    "id": "s34",
@@ -331,7 +384,8 @@
    "buyerId": "b3",
    "prevBuyerId": null,
    "approved": true,
-   "email": "orders@corrin.example"
+   "email": "orders@corrin.example",
+   "region": "Regional"
   }
  ],
  "parts": [
@@ -347,7 +401,10 @@
     "s03",
     "s04"
    ],
-   "unit": 46760.0
+   "unit": 46760.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-7891-H",
@@ -361,7 +418,10 @@
     "s03",
     "s04"
    ],
-   "unit": 17160.0
+   "unit": 17160.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-2322-B",
@@ -375,7 +435,10 @@
     "s03",
     "s04"
    ],
-   "unit": 10150.0
+   "unit": 10150.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-9032-F",
@@ -389,7 +452,10 @@
     "s03",
     "s04"
    ],
-   "unit": 21100.0
+   "unit": 21100.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-6843-G",
@@ -403,7 +469,10 @@
     "s03",
     "s04"
    ],
-   "unit": 38000.0
+   "unit": 38000.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-2469-E",
@@ -417,7 +486,10 @@
     "s03",
     "s04"
    ],
-   "unit": 46320.0
+   "unit": 46320.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-6062-A",
@@ -431,7 +503,19 @@
     "s03",
     "s04"
    ],
-   "unit": 1340
+   "unit": 1340,
+   "size": "Medium",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-2485-G",
@@ -445,7 +529,19 @@
     "s03",
     "s04"
    ],
-   "unit": 2390.0
+   "unit": 2390.0,
+   "size": "Medium",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-7970-H",
@@ -459,7 +555,19 @@
     "s03",
     "s04"
    ],
-   "unit": 2320.0
+   "unit": 2320.0,
+   "size": "Medium",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-8851-A",
@@ -473,7 +581,19 @@
     "s03",
     "s04"
    ],
-   "unit": 2240.0
+   "unit": 2240.0,
+   "size": "Medium",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-1878-C",
@@ -484,7 +604,10 @@
    "approved": [
     "s05"
    ],
-   "unit": 44270.0
+   "unit": 44270.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8898-D",
@@ -496,7 +619,10 @@
     "s05",
     "s06"
    ],
-   "unit": 35520.0
+   "unit": 35520.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-5112-G",
@@ -508,7 +634,10 @@
     "s05",
     "s06"
    ],
-   "unit": 42060.0
+   "unit": 42060.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-9223-H",
@@ -520,7 +649,10 @@
     "s05",
     "s06"
    ],
-   "unit": 15890.0
+   "unit": 15890.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-5407-A",
@@ -532,7 +664,19 @@
     "s05",
     "s06"
    ],
-   "unit": 2670.0
+   "unit": 2670.0,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9567-H",
@@ -544,7 +688,19 @@
     "s05",
     "s06"
    ],
-   "unit": 1900
+   "unit": 1900,
+   "size": "Large",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7781-H",
@@ -555,7 +711,10 @@
    "approved": [
     "s09"
    ],
-   "unit": 50980.0
+   "unit": 50980.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1550-E",
@@ -568,7 +727,10 @@
     "s10",
     "s11"
    ],
-   "unit": 24730.0
+   "unit": 24730.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-9440-E",
@@ -581,7 +743,10 @@
     "s10",
     "s11"
    ],
-   "unit": 44410.0
+   "unit": 44410.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8850-B",
@@ -594,7 +759,10 @@
     "s10",
     "s11"
    ],
-   "unit": 21970.0
+   "unit": 21970.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-4188-G",
@@ -607,7 +775,10 @@
     "s10",
     "s11"
    ],
-   "unit": 12420.0
+   "unit": 12420.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8392-B",
@@ -620,7 +791,10 @@
     "s10",
     "s11"
    ],
-   "unit": 13280.0
+   "unit": 13280.0,
+   "size": "Medium",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1731-E",
@@ -633,7 +807,19 @@
     "s10",
     "s11"
    ],
-   "unit": 745
+   "unit": 745,
+   "size": "Medium",
+   "moq": 50,
+   "breaks": [
+    {
+     "qty": 100,
+     "discount": 0.02
+    },
+    {
+     "qty": 200,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6135-H",
@@ -646,7 +832,19 @@
     "s10",
     "s11"
    ],
-   "unit": 865
+   "unit": 865,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3149-E",
@@ -659,7 +857,19 @@
     "s10",
     "s11"
    ],
-   "unit": 2590.0
+   "unit": 2590.0,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-6013-G",
@@ -672,7 +882,19 @@
     "s10",
     "s11"
    ],
-   "unit": 2210.0
+   "unit": 2210.0,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7160-A",
@@ -685,7 +907,19 @@
     "s10",
     "s11"
    ],
-   "unit": 585
+   "unit": 585,
+   "size": "Medium",
+   "moq": 50,
+   "breaks": [
+    {
+     "qty": 100,
+     "discount": 0.05
+    },
+    {
+     "qty": 200,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6685-F",
@@ -698,7 +932,19 @@
     "s10",
     "s11"
    ],
-   "unit": 1450
+   "unit": 1450,
+   "size": "Medium",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6370-E",
@@ -712,7 +958,10 @@
     "s15",
     "s16"
    ],
-   "unit": 27250.0
+   "unit": 27250.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-8644-C",
@@ -726,7 +975,10 @@
     "s15",
     "s16"
    ],
-   "unit": 16040.0
+   "unit": 16040.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-6511-H",
@@ -740,7 +992,10 @@
     "s15",
     "s16"
    ],
-   "unit": 29470.0
+   "unit": 29470.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1559-D",
@@ -754,7 +1009,10 @@
     "s15",
     "s16"
    ],
-   "unit": 34230.0
+   "unit": 34230.0,
+   "size": "Large",
+   "moq": 1,
+   "breaks": []
   },
   {
    "pn": "PN-1789-H",
@@ -768,7 +1026,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1390
+   "unit": 1390,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1335-C",
@@ -782,7 +1052,19 @@
     "s15",
     "s16"
    ],
-   "unit": 2150.0
+   "unit": 2150.0,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9468-C",
@@ -796,7 +1078,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1185
+   "unit": 1185,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-7969-G",
@@ -810,7 +1104,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1015
+   "unit": 1015,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6637-C",
@@ -824,7 +1130,19 @@
     "s15",
     "s16"
    ],
-   "unit": 2790.0
+   "unit": 2790.0,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-7811-E",
@@ -838,7 +1156,19 @@
     "s15",
     "s16"
    ],
-   "unit": 1470
+   "unit": 1470,
+   "size": "Large",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.02
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8284-B",
@@ -853,7 +1183,19 @@
     "s20",
     "s21"
    ],
-   "unit": 2240.0
+   "unit": 2240.0,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-4511-D",
@@ -868,7 +1210,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1780
+   "unit": 1780,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7684-C",
@@ -883,7 +1237,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1110
+   "unit": 1110,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9820-D",
@@ -898,7 +1264,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1555
+   "unit": 1555,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4513-E",
@@ -913,7 +1291,19 @@
     "s20",
     "s21"
    ],
-   "unit": 710
+   "unit": 710,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.03
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-5320-B",
@@ -928,7 +1318,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1880
+   "unit": 1880,
+   "size": "Large",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.02
+    },
+    {
+     "qty": 40,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6836-C",
@@ -943,7 +1345,19 @@
     "s20",
     "s21"
    ],
-   "unit": 1440
+   "unit": 1440,
+   "size": "Large",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-5534-B",
@@ -958,7 +1372,19 @@
     "s20",
     "s21"
    ],
-   "unit": 935
+   "unit": 935,
+   "size": "Large",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.05
+    },
+    {
+     "qty": 100,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-2030-A",
@@ -973,7 +1399,19 @@
     "s20",
     "s21"
    ],
-   "unit": 27.64
+   "unit": 5.51,
+   "size": "Large",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.02
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1938-B",
@@ -988,7 +1426,19 @@
     "s20",
     "s21"
    ],
-   "unit": 7.16
+   "unit": 1.15,
+   "size": "Large",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6739-F",
@@ -1003,7 +1453,19 @@
     "s20",
     "s21"
    ],
-   "unit": 17.77
+   "unit": 2.59,
+   "size": "Large",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-1622-G",
@@ -1018,7 +1480,19 @@
     "s20",
     "s21"
    ],
-   "unit": 16.97
+   "unit": 2.44,
+   "size": "Large",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7981-B",
@@ -1033,7 +1507,19 @@
     "s20",
     "s21"
    ],
-   "unit": 19.24
+   "unit": 2.9,
+   "size": "Large",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-5121-G",
@@ -1048,7 +1534,19 @@
     "s20",
     "s21"
    ],
-   "unit": 20.72
+   "unit": 3.25,
+   "size": "Large",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8155-A",
@@ -1063,7 +1561,19 @@
     "s20",
     "s21"
    ],
-   "unit": 10.15
+   "unit": 1.45,
+   "size": "Large",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-3004-E",
@@ -1078,7 +1588,19 @@
     "s20",
     "s21"
    ],
-   "unit": 16.75
+   "unit": 2.4,
+   "size": "Large",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1332-F",
@@ -1092,7 +1614,19 @@
     "s22",
     "s23"
    ],
-   "unit": 1975
+   "unit": 1975,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.05
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-2844-C",
@@ -1106,7 +1640,19 @@
     "s22",
     "s23"
    ],
-   "unit": 565
+   "unit": 565,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9562-F",
@@ -1120,7 +1666,19 @@
     "s22",
     "s23"
    ],
-   "unit": 555
+   "unit": 555,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.05
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-3069-F",
@@ -1134,7 +1692,19 @@
     "s22",
     "s23"
    ],
-   "unit": 895
+   "unit": 895,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7897-D",
@@ -1148,7 +1718,19 @@
     "s22",
     "s23"
    ],
-   "unit": 1525
+   "unit": 1525,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9869-G",
@@ -1162,7 +1744,19 @@
     "s22",
     "s23"
    ],
-   "unit": 545
+   "unit": 545,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.03
+    },
+    {
+     "qty": 80,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-5535-H",
@@ -1176,7 +1770,19 @@
     "s22",
     "s23"
    ],
-   "unit": 7.42
+   "unit": 0.96,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-2465-C",
@@ -1190,7 +1796,19 @@
     "s22",
     "s23"
    ],
-   "unit": 23.14
+   "unit": 3.71,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6582-F",
@@ -1204,7 +1822,19 @@
     "s22",
     "s23"
    ],
-   "unit": 17.83
+   "unit": 2.35,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-4978-H",
@@ -1218,7 +1848,19 @@
     "s22",
     "s23"
    ],
-   "unit": 24.41
+   "unit": 4.13,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-7538-F",
@@ -1232,7 +1874,19 @@
     "s22",
     "s23"
    ],
-   "unit": 23.42
+   "unit": 3.79,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6630-D",
@@ -1246,7 +1900,19 @@
     "s22",
     "s23"
    ],
-   "unit": 18.07
+   "unit": 2.4,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8767-E",
@@ -1260,7 +1926,19 @@
     "s22",
     "s23"
    ],
-   "unit": 7.67
+   "unit": 0.98,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-1087-F",
@@ -1274,7 +1952,19 @@
     "s22",
     "s23"
    ],
-   "unit": 22.43
+   "unit": 3.48,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-3827-B",
@@ -1288,7 +1978,19 @@
     "s22",
     "s23"
    ],
-   "unit": 20.6
+   "unit": 2.98,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-3260-B",
@@ -1302,7 +2004,19 @@
     "s22",
     "s23"
    ],
-   "unit": 24.04
+   "unit": 4.0,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-6025-A",
@@ -1317,7 +2031,19 @@
     "s27",
     "s28"
    ],
-   "unit": 2680.0
+   "unit": 2680.0,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.02
+    },
+    {
+     "qty": 100,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9463-C",
@@ -1332,7 +2058,19 @@
     "s27",
     "s28"
    ],
-   "unit": 725
+   "unit": 725,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-7376-F",
@@ -1347,7 +2085,19 @@
     "s27",
     "s28"
    ],
-   "unit": 570
+   "unit": 570,
+   "size": "Small",
+   "moq": 10,
+   "breaks": [
+    {
+     "qty": 20,
+     "discount": 0.05
+    },
+    {
+     "qty": 40,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-4109-C",
@@ -1362,7 +2112,19 @@
     "s27",
     "s28"
    ],
-   "unit": 10.07
+   "unit": 2.11,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-3195-G",
@@ -1377,7 +2139,19 @@
     "s27",
     "s28"
    ],
-   "unit": 23.96
+   "unit": 5.68,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.05
+    },
+    {
+     "qty": 8000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-8864-G",
@@ -1392,7 +2166,19 @@
     "s27",
     "s28"
    ],
-   "unit": 20.35
+   "unit": 4.39,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-1483-C",
@@ -1407,7 +2193,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.84
+   "unit": 1.8,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-2911-A",
@@ -1422,7 +2220,19 @@
     "s27",
     "s28"
    ],
-   "unit": 11.74
+   "unit": 2.38,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4542-C",
@@ -1437,7 +2247,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.22
+   "unit": 1.72,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6345-H",
@@ -1452,7 +2274,19 @@
     "s27",
     "s28"
    ],
-   "unit": 9.63
+   "unit": 2.04,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-5939-B",
@@ -1467,7 +2301,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.12
+   "unit": 1.71,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-9502-D",
@@ -1482,7 +2328,19 @@
     "s27",
     "s28"
    ],
-   "unit": 26.12
+   "unit": 6.63,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6654-B",
@@ -1497,7 +2355,19 @@
     "s27",
     "s28"
    ],
-   "unit": 21.93
+   "unit": 4.91,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-5346-D",
@@ -1512,7 +2382,19 @@
     "s27",
     "s28"
    ],
-   "unit": 14.82
+   "unit": 2.96,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-6434-F",
@@ -1527,7 +2409,19 @@
     "s27",
     "s28"
    ],
-   "unit": 12.49
+   "unit": 2.51,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3895-D",
@@ -1542,7 +2436,19 @@
     "s27",
     "s28"
    ],
-   "unit": 24.51
+   "unit": 5.91,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6710-F",
@@ -1557,7 +2463,19 @@
     "s27",
     "s28"
    ],
-   "unit": 8.71
+   "unit": 1.91,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.02
+    },
+    {
+     "qty": 2000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-8236-C",
@@ -1572,7 +2490,19 @@
     "s27",
     "s28"
    ],
-   "unit": 23.61
+   "unit": 5.54,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6243-E",
@@ -1587,7 +2517,19 @@
     "s27",
     "s28"
    ],
-   "unit": 7.53
+   "unit": 1.76,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-5393-D",
@@ -1602,7 +2544,19 @@
     "s27",
     "s28"
    ],
-   "unit": 21.77
+   "unit": 4.86,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-5389-E",
@@ -1617,7 +2571,19 @@
     "s27",
     "s28"
    ],
-   "unit": 12.41
+   "unit": 2.49,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-6393-G",
@@ -1633,7 +2599,19 @@
     "s33",
     "s34"
    ],
-   "unit": 2510.0
+   "unit": 2510.0,
+   "size": "Small",
+   "moq": 20,
+   "breaks": [
+    {
+     "qty": 40,
+     "discount": 0.02
+    },
+    {
+     "qty": 80,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-9465-D",
@@ -1649,7 +2627,19 @@
     "s33",
     "s34"
    ],
-   "unit": 600
+   "unit": 600,
+   "size": "Small",
+   "moq": 25,
+   "breaks": [
+    {
+     "qty": 50,
+     "discount": 0.03
+    },
+    {
+     "qty": 100,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7549-C",
@@ -1665,7 +2655,19 @@
     "s33",
     "s34"
    ],
-   "unit": 19.79
+   "unit": 0.23,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3139-F",
@@ -1681,7 +2683,19 @@
     "s33",
     "s34"
    ],
-   "unit": 12.74
+   "unit": 0.11,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-8797-H",
@@ -1697,7 +2711,19 @@
     "s33",
     "s34"
    ],
-   "unit": 21.34
+   "unit": 0.27,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-2979-E",
@@ -1713,7 +2739,19 @@
     "s33",
     "s34"
    ],
-   "unit": 22.29
+   "unit": 0.3,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9436-E",
@@ -1729,7 +2767,19 @@
     "s33",
     "s34"
    ],
-   "unit": 6.45
+   "unit": 0.06,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4074-A",
@@ -1745,7 +2795,19 @@
     "s33",
     "s34"
    ],
-   "unit": 27.86
+   "unit": 0.55,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-8593-D",
@@ -1761,7 +2823,19 @@
     "s33",
     "s34"
    ],
-   "unit": 19.9
+   "unit": 0.23,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-2380-G",
@@ -1777,7 +2851,19 @@
     "s33",
     "s34"
    ],
-   "unit": 16.1
+   "unit": 0.16,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-2770-A",
@@ -1793,7 +2879,19 @@
     "s33",
     "s34"
    ],
-   "unit": 8.21
+   "unit": 0.07,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.03
+    },
+    {
+     "qty": 8000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9411-D",
@@ -1809,7 +2907,19 @@
     "s33",
     "s34"
    ],
-   "unit": 11.23
+   "unit": 0.09,
+   "size": "Small",
+   "moq": 2000,
+   "breaks": [
+    {
+     "qty": 4000,
+     "discount": 0.05
+    },
+    {
+     "qty": 8000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-6207-H",
@@ -1825,7 +2935,19 @@
     "s33",
     "s34"
    ],
-   "unit": 23.71
+   "unit": 0.35,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-1601-H",
@@ -1841,7 +2963,19 @@
     "s33",
     "s34"
    ],
-   "unit": 22.82
+   "unit": 0.32,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.05
+    },
+    {
+     "qty": 2000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-5159-H",
@@ -1857,7 +2991,19 @@
     "s33",
     "s34"
    ],
-   "unit": 14.96
+   "unit": 0.14,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-7552-E",
@@ -1873,7 +3019,19 @@
     "s33",
     "s34"
    ],
-   "unit": 23.0
+   "unit": 0.33,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-2057-E",
@@ -1889,7 +3047,19 @@
     "s33",
     "s34"
    ],
-   "unit": 24.13
+   "unit": 0.37,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.05
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9559-F",
@@ -1905,7 +3075,19 @@
     "s33",
     "s34"
    ],
-   "unit": 11.57
+   "unit": 0.1,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-2279-C",
@@ -1921,7 +3103,19 @@
     "s33",
     "s34"
    ],
-   "unit": 15.16
+   "unit": 0.14,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-7272-B",
@@ -1937,7 +3131,19 @@
     "s33",
     "s34"
    ],
-   "unit": 13.84
+   "unit": 0.12,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.05
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-4435-G",
@@ -1953,7 +3159,19 @@
     "s33",
     "s34"
    ],
-   "unit": 15.0
+   "unit": 0.14,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.03
+    },
+    {
+     "qty": 4000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-5434-H",
@@ -1969,7 +3187,19 @@
     "s33",
     "s34"
    ],
-   "unit": 11.65
+   "unit": 0.1,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.02
+    },
+    {
+     "qty": 20000,
+     "discount": 0.08
+    }
+   ]
   },
   {
    "pn": "PN-7422-D",
@@ -1985,7 +3215,19 @@
     "s33",
     "s34"
    ],
-   "unit": 19.88
+   "unit": 0.23,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.02
+    },
+    {
+     "qty": 2000,
+     "discount": 0.06
+    }
+   ]
   },
   {
    "pn": "PN-3508-C",
@@ -2001,7 +3243,19 @@
     "s33",
     "s34"
    ],
-   "unit": 6.18
+   "unit": 0.05,
+   "size": "Small",
+   "moq": 1000,
+   "breaks": [
+    {
+     "qty": 2000,
+     "discount": 0.02
+    },
+    {
+     "qty": 4000,
+     "discount": 0.1
+    }
+   ]
   },
   {
    "pn": "PN-1565-E",
@@ -2017,7 +3271,19 @@
     "s33",
     "s34"
    ],
-   "unit": 7.43
+   "unit": 0.06,
+   "size": "Small",
+   "moq": 5000,
+   "breaks": [
+    {
+     "qty": 10000,
+     "discount": 0.03
+    },
+    {
+     "qty": 20000,
+     "discount": 0.12
+    }
+   ]
   },
   {
    "pn": "PN-9852-F",
@@ -2033,419 +3299,513 @@
     "s33",
     "s34"
    ],
-   "unit": 8.24
+   "unit": 0.07,
+   "size": "Small",
+   "moq": 500,
+   "breaks": [
+    {
+     "qty": 1000,
+     "discount": 0.03
+    },
+    {
+     "qty": 2000,
+     "discount": 0.12
+    }
+   ]
   }
  ],
  "builds": [
   {
    "id": "B-101",
    "kitDate": "2026-06-06",
-   "blocking": "L0001"
+   "blocking": "L0001",
+   "model": "M-300"
   },
   {
    "id": "B-102",
    "kitDate": "2026-06-09",
-   "blocking": "L0019"
+   "blocking": "L0019",
+   "model": "M-200"
   },
   {
    "id": "B-103",
    "kitDate": "2026-06-14",
-   "blocking": "L0037"
+   "blocking": "L0037",
+   "model": "M-200"
   },
   {
    "id": "B-104",
    "kitDate": "2026-06-19",
-   "blocking": "L0049"
+   "blocking": "L0049",
+   "model": "M-450"
   },
   {
    "id": "B-105",
    "kitDate": "2026-06-22",
-   "blocking": "L0072"
+   "blocking": "L0072",
+   "model": "M-200"
   },
   {
    "id": "B-106",
    "kitDate": "2026-06-28",
-   "blocking": "L0079"
+   "blocking": "L0079",
+   "model": "M-300"
   },
   {
    "id": "B-107",
    "kitDate": "2026-07-02",
-   "blocking": "L0101"
+   "blocking": "L0101",
+   "model": "M-300"
   },
   {
    "id": "B-108",
    "kitDate": "2026-07-07",
-   "blocking": "L0112"
+   "blocking": "L0112",
+   "model": "M-300"
   },
   {
    "id": "B-109",
    "kitDate": "2026-07-10",
-   "blocking": "L0132"
+   "blocking": "L0132",
+   "model": "M-200"
   },
   {
    "id": "B-110",
    "kitDate": "2026-07-15",
-   "blocking": "L0148"
+   "blocking": "L0148",
+   "model": "M-300"
   },
   {
    "id": "B-111",
    "kitDate": "2026-07-19",
-   "blocking": "L0152"
+   "blocking": "L0152",
+   "model": "M-300"
   },
   {
    "id": "B-112",
    "kitDate": "2026-07-23",
-   "blocking": "L0179"
+   "blocking": "L0179",
+   "model": "M-450"
   },
   {
    "id": "B-113",
    "kitDate": "2026-07-28",
-   "blocking": "L0184"
+   "blocking": "L0184",
+   "model": "M-200"
   },
   {
    "id": "B-114",
    "kitDate": "2026-08-03",
-   "blocking": "L0209"
+   "blocking": "L0209",
+   "model": "M-450"
   },
   {
    "id": "B-115",
    "kitDate": "2026-08-07",
-   "blocking": "L0218"
+   "blocking": "L0218",
+   "model": "M-200"
   },
   {
    "id": "B-116",
    "kitDate": "2026-08-11",
-   "blocking": "L0232"
+   "blocking": "L0232",
+   "model": "M-450"
   },
   {
    "id": "B-117",
    "kitDate": "2026-08-15",
-   "blocking": "L0255"
+   "blocking": "L0255",
+   "model": "M-300"
   },
   {
    "id": "B-118",
    "kitDate": "2026-08-19",
-   "blocking": "L0260"
+   "blocking": "L0260",
+   "model": "M-450"
   },
   {
    "id": "B-119",
    "kitDate": "2026-08-24",
-   "blocking": "L0277"
+   "blocking": "L0277",
+   "model": "M-200"
   },
   {
    "id": "B-120",
    "kitDate": "2026-08-29",
-   "blocking": "L0300"
+   "blocking": "L0300",
+   "model": "M-200"
   },
   {
    "id": "B-121",
    "kitDate": "2026-09-01",
-   "blocking": "L0310"
+   "blocking": "L0310",
+   "model": "M-200"
   },
   {
    "id": "B-122",
    "kitDate": "2026-09-07",
-   "blocking": "L0324"
+   "blocking": "L0324",
+   "model": "M-300"
   },
   {
    "id": "B-123",
    "kitDate": "2026-09-10",
-   "blocking": "L0345"
+   "blocking": "L0345",
+   "model": "M-300"
   },
   {
    "id": "B-124",
    "kitDate": "2026-09-16",
-   "blocking": "L0351"
+   "blocking": "L0351",
+   "model": "M-200"
   },
   {
    "id": "B-125",
    "kitDate": "2026-09-19",
-   "blocking": "L0368"
+   "blocking": "L0368",
+   "model": "M-200"
   },
   {
    "id": "B-126",
    "kitDate": "2026-09-25",
-   "blocking": "L0378"
+   "blocking": "L0378",
+   "model": "M-200"
   },
   {
    "id": "B-127",
    "kitDate": "2026-09-29",
-   "blocking": "L0399"
+   "blocking": "L0399",
+   "model": "M-200"
   },
   {
    "id": "B-128",
    "kitDate": "2026-10-03",
-   "blocking": "L0415"
+   "blocking": "L0415",
+   "model": "M-300"
   },
   {
    "id": "B-129",
    "kitDate": "2026-10-08",
-   "blocking": "L0428"
+   "blocking": "L0428",
+   "model": "M-200"
   },
   {
    "id": "B-130",
    "kitDate": "2026-10-13",
-   "blocking": "L0449"
+   "blocking": "L0449",
+   "model": "M-300"
   },
   {
    "id": "B-131",
    "kitDate": "2026-10-17",
-   "blocking": "L0454"
+   "blocking": "L0454",
+   "model": "M-200"
   },
   {
    "id": "B-132",
    "kitDate": "2026-10-21",
-   "blocking": "L0471"
+   "blocking": "L0471",
+   "model": "M-450"
   },
   {
    "id": "B-133",
    "kitDate": "2026-10-25",
-   "blocking": "L0491"
+   "blocking": "L0491",
+   "model": "M-450"
   },
   {
    "id": "B-134",
    "kitDate": "2026-10-29",
-   "blocking": "L0504"
+   "blocking": "L0504",
+   "model": "M-300"
   },
   {
    "id": "B-135",
    "kitDate": "2026-11-03",
-   "blocking": "L0521"
+   "blocking": "L0521",
+   "model": "M-300"
   },
   {
    "id": "B-136",
    "kitDate": "2026-11-08",
-   "blocking": "L0531"
+   "blocking": "L0531",
+   "model": "M-450"
   },
   {
    "id": "B-137",
    "kitDate": "2026-11-13",
-   "blocking": "L0541"
+   "blocking": "L0541",
+   "model": "M-200"
   },
   {
    "id": "B-138",
    "kitDate": "2026-11-17",
-   "blocking": "L0564"
+   "blocking": "L0564",
+   "model": "M-300"
   },
   {
    "id": "B-139",
    "kitDate": "2026-11-21",
-   "blocking": "L0573"
+   "blocking": "L0573",
+   "model": "M-200"
   },
   {
    "id": "B-140",
    "kitDate": "2026-11-26",
-   "blocking": "L0589"
+   "blocking": "L0589",
+   "model": "M-300"
   },
   {
    "id": "B-141",
    "kitDate": "2026-11-29",
-   "blocking": "L0609"
+   "blocking": "L0609",
+   "model": "M-300"
   },
   {
    "id": "B-142",
    "kitDate": "2026-12-04",
-   "blocking": "L0620"
+   "blocking": "L0620",
+   "model": "M-200"
   },
   {
    "id": "B-143",
    "kitDate": "2026-12-14",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-144",
    "kitDate": "2026-12-19",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-145",
    "kitDate": "2026-12-22",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-146",
    "kitDate": "2026-12-28",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-147",
    "kitDate": "2027-01-01",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-148",
    "kitDate": "2027-01-07",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-149",
    "kitDate": "2027-01-10",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-150",
    "kitDate": "2027-01-16",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-151",
    "kitDate": "2027-01-20",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-152",
    "kitDate": "2027-01-25",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-153",
    "kitDate": "2027-01-29",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-154",
    "kitDate": "2027-02-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-155",
    "kitDate": "2027-02-07",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-156",
    "kitDate": "2027-02-11",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-157",
    "kitDate": "2027-02-17",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-158",
    "kitDate": "2027-02-22",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-159",
    "kitDate": "2027-02-25",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-160",
    "kitDate": "2027-03-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-161",
    "kitDate": "2027-03-07",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-162",
    "kitDate": "2027-03-11",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-163",
    "kitDate": "2027-03-17",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-164",
    "kitDate": "2027-03-21",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-165",
    "kitDate": "2027-03-26",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-166",
    "kitDate": "2027-03-30",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-167",
    "kitDate": "2027-04-03",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-168",
    "kitDate": "2027-04-08",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-169",
    "kitDate": "2027-04-13",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-170",
    "kitDate": "2027-04-17",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-171",
    "kitDate": "2027-04-21",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-172",
    "kitDate": "2027-04-27",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-173",
    "kitDate": "2027-05-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-174",
    "kitDate": "2027-05-06",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-175",
    "kitDate": "2027-05-10",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-176",
    "kitDate": "2027-05-14",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-177",
    "kitDate": "2027-05-19",
-   "blocking": null
+   "blocking": null,
+   "model": "M-450"
   },
   {
    "id": "B-178",
    "kitDate": "2027-05-24",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-179",
    "kitDate": "2027-05-28",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-180",
    "kitDate": "2027-06-02",
-   "blocking": null
+   "blocking": null,
+   "model": "M-200"
   },
   {
    "id": "B-181",
    "kitDate": "2027-06-06",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   },
   {
    "id": "B-182",
    "kitDate": "2027-06-12",
-   "blocking": null
+   "blocking": null,
+   "model": "M-300"
   }
  ],
  "lines": [
@@ -2686,8 +4046,8 @@
    "buyerId": "b2",
    "buildId": "B-101",
    "qty": 64,
-   "unit": 9.37,
-   "value": 599.68,
+   "unit": 1.98,
+   "value": 126.72,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -2718,8 +4078,8 @@
    "buyerId": "b2",
    "buildId": "B-101",
    "qty": 41,
-   "unit": 8.81,
-   "value": 361.21,
+   "unit": 1.93,
+   "value": 79.13,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -2750,8 +4110,8 @@
    "buyerId": "b2",
    "buildId": "B-101",
    "qty": 164,
-   "unit": 9.4,
-   "value": 1541.6,
+   "unit": 1.99,
+   "value": 326.36,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -2782,8 +4142,8 @@
    "buyerId": "b2",
    "buildId": "B-101",
    "qty": 593,
-   "unit": 22.53,
-   "value": 13360.29,
+   "unit": 0.32,
+   "value": 189.76,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 4,
@@ -2814,8 +4174,8 @@
    "buyerId": "b3",
    "buildId": "B-101",
    "qty": 241,
-   "unit": 19.3,
-   "value": 4651.3,
+   "unit": 0.22,
+   "value": 53.02,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -2846,8 +4206,8 @@
    "buyerId": "b2",
    "buildId": "B-101",
    "qty": 398,
-   "unit": 13.99,
-   "value": 5568.02,
+   "unit": 0.12,
+   "value": 47.76,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -2878,8 +4238,8 @@
    "buyerId": "b4",
    "buildId": "B-101",
    "qty": 622,
-   "unit": 17.38,
-   "value": 10810.36,
+   "unit": 2.53,
+   "value": 1573.66,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -2910,8 +4270,8 @@
    "buyerId": "b4",
    "buildId": "B-101",
    "qty": 60,
-   "unit": 23.19,
-   "value": 1391.4,
+   "unit": 3.75,
+   "value": 225.0,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -3198,8 +4558,8 @@
    "buyerId": "b2",
    "buildId": "B-102",
    "qty": 46,
-   "unit": 12.38,
-   "value": 569.48,
+   "unit": 2.49,
+   "value": 114.54,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -3230,8 +4590,8 @@
    "buyerId": "b2",
    "buildId": "B-102",
    "qty": 118,
-   "unit": 7.74,
-   "value": 913.32,
+   "unit": 1.81,
+   "value": 213.58,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -3262,8 +4622,8 @@
    "buyerId": "b2",
    "buildId": "B-102",
    "qty": 652,
-   "unit": 11.5,
-   "value": 7498.0,
+   "unit": 2.33,
+   "value": 1519.16,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 3,
@@ -3294,8 +4654,8 @@
    "buyerId": "b2",
    "buildId": "B-102",
    "qty": 62,
-   "unit": 22.17,
-   "value": 1374.54,
+   "unit": 0.3,
+   "value": 18.6,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -3326,8 +4686,8 @@
    "buyerId": "b2",
    "buildId": "B-102",
    "qty": 461,
-   "unit": 6.4,
-   "value": 2950.4,
+   "unit": 0.06,
+   "value": 27.66,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -3358,8 +4718,8 @@
    "buyerId": "b4",
    "buildId": "B-102",
    "qty": 74,
-   "unit": 17.15,
-   "value": 1269.1,
+   "unit": 2.47,
+   "value": 182.78,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -3390,8 +4750,8 @@
    "buyerId": "b1",
    "buildId": "B-102",
    "qty": 452,
-   "unit": 18.3,
-   "value": 8271.6,
+   "unit": 2.43,
+   "value": 1098.36,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -3646,8 +5006,8 @@
    "buyerId": "b2",
    "buildId": "B-103",
    "qty": 241,
-   "unit": 20.46,
-   "value": 4930.86,
+   "unit": 4.41,
+   "value": 1062.81,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -3678,8 +5038,8 @@
    "buyerId": "b2",
    "buildId": "B-103",
    "qty": 55,
-   "unit": 23.94,
-   "value": 1316.7,
+   "unit": 5.62,
+   "value": 309.1,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -3710,8 +5070,8 @@
    "buyerId": "b2",
    "buildId": "B-103",
    "qty": 295,
-   "unit": 24.28,
-   "value": 7162.6,
+   "unit": 5.7,
+   "value": 1681.5,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -3742,8 +5102,8 @@
    "buyerId": "b3",
    "buildId": "B-103",
    "qty": 530,
-   "unit": 22.75,
-   "value": 12057.5,
+   "unit": 0.32,
+   "value": 169.6,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -3774,8 +5134,8 @@
    "buyerId": "b2",
    "buildId": "B-103",
    "qty": 144,
-   "unit": 13.46,
-   "value": 1938.24,
+   "unit": 0.12,
+   "value": 17.28,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -3806,8 +5166,8 @@
    "buyerId": "b3",
    "buildId": "B-103",
    "qty": 62,
-   "unit": 14.79,
-   "value": 916.98,
+   "unit": 0.14,
+   "value": 8.68,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -3838,8 +5198,8 @@
    "buyerId": "b3",
    "buildId": "B-103",
    "qty": 90,
-   "unit": 7.35,
-   "value": 661.5,
+   "unit": 1.18,
+   "value": 106.2,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -3870,8 +5230,8 @@
    "buyerId": "b4",
    "buildId": "B-103",
    "qty": 295,
-   "unit": 23.35,
-   "value": 6888.25,
+   "unit": 3.78,
+   "value": 1115.1,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -4158,8 +5518,8 @@
    "buyerId": "b2",
    "buildId": "B-104",
    "qty": 471,
-   "unit": 25.11,
-   "value": 11826.81,
+   "unit": 6.05,
+   "value": 2849.55,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -4190,8 +5550,8 @@
    "buyerId": "b2",
    "buildId": "B-104",
    "qty": 47,
-   "unit": 24.21,
-   "value": 1137.87,
+   "unit": 5.68,
+   "value": 266.96,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -4222,8 +5582,8 @@
    "buyerId": "b2",
    "buildId": "B-104",
    "qty": 557,
-   "unit": 7.57,
-   "value": 4216.49,
+   "unit": 1.77,
+   "value": 985.89,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -4254,8 +5614,8 @@
    "buyerId": "b2",
    "buildId": "B-104",
    "qty": 207,
-   "unit": 14.2,
-   "value": 2939.4,
+   "unit": 0.12,
+   "value": 24.84,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 6,
@@ -4286,8 +5646,8 @@
    "buyerId": "b2",
    "buildId": "B-104",
    "qty": 392,
-   "unit": 19.48,
-   "value": 7636.16,
+   "unit": 0.23,
+   "value": 90.16,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -4318,8 +5678,8 @@
    "buyerId": "b3",
    "buildId": "B-104",
    "qty": 74,
-   "unit": 17.7,
-   "value": 1309.8,
+   "unit": 2.58,
+   "value": 190.92,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -4350,8 +5710,8 @@
    "buyerId": "b1",
    "buildId": "B-104",
    "qty": 49,
-   "unit": 18.16,
-   "value": 889.84,
+   "unit": 2.41,
+   "value": 118.09,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 5,
@@ -4606,8 +5966,8 @@
    "buyerId": "b2",
    "buildId": "B-105",
    "qty": 62,
-   "unit": 12.13,
-   "value": 752.06,
+   "unit": 2.43,
+   "value": 150.66,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -4638,8 +5998,8 @@
    "buyerId": "b2",
    "buildId": "B-105",
    "qty": 493,
-   "unit": 25.95,
-   "value": 12793.35,
+   "unit": 6.59,
+   "value": 3248.87,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -4670,8 +6030,8 @@
    "buyerId": "b2",
    "buildId": "B-105",
    "qty": 151,
-   "unit": 10.36,
-   "value": 1564.36,
+   "unit": 2.17,
+   "value": 327.67,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 7,
@@ -4702,8 +6062,8 @@
    "buyerId": "b2",
    "buildId": "B-105",
    "qty": 51,
-   "unit": 12.8,
-   "value": 652.8,
+   "unit": 0.11,
+   "value": 5.61,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -4734,8 +6094,8 @@
    "buyerId": "b2",
    "buildId": "B-105",
    "qty": 180,
-   "unit": 8.47,
-   "value": 1524.6,
+   "unit": 0.07,
+   "value": 12.6,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -4766,8 +6126,8 @@
    "buyerId": "b2",
    "buildId": "B-105",
    "qty": 628,
-   "unit": 21.18,
-   "value": 13301.04,
+   "unit": 0.27,
+   "value": 169.56,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -4798,8 +6158,8 @@
    "buyerId": "b3",
    "buildId": "B-105",
    "qty": 56,
-   "unit": 7.02,
-   "value": 393.12,
+   "unit": 1.13,
+   "value": 63.28,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -4830,8 +6190,8 @@
    "buyerId": "b4",
    "buildId": "B-105",
    "qty": 493,
-   "unit": 18.26,
-   "value": 9002.18,
+   "unit": 2.42,
+   "value": 1193.06,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 7,
@@ -5118,8 +6478,8 @@
    "buyerId": "b2",
    "buildId": "B-106",
    "qty": 61,
-   "unit": 24.1,
-   "value": 1470.1,
+   "unit": 5.81,
+   "value": 354.41,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -5150,8 +6510,8 @@
    "buyerId": "b2",
    "buildId": "B-106",
    "qty": 67,
-   "unit": 6.99,
-   "value": 468.33,
+   "unit": 1.68,
+   "value": 112.56,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -5182,8 +6542,8 @@
    "buyerId": "b2",
    "buildId": "B-106",
    "qty": 163,
-   "unit": 21.49,
-   "value": 3502.87,
+   "unit": 4.8,
+   "value": 782.4,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 8,
@@ -5214,8 +6574,8 @@
    "buyerId": "b3",
    "buildId": "B-106",
    "qty": 65,
-   "unit": 23.95,
-   "value": 1556.75,
+   "unit": 0.35,
+   "value": 22.75,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -5246,8 +6606,8 @@
    "buyerId": "b3",
    "buildId": "B-106",
    "qty": 120,
-   "unit": 22.63,
-   "value": 2715.6,
+   "unit": 0.32,
+   "value": 38.4,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 6,
@@ -5278,8 +6638,8 @@
    "buyerId": "b3",
    "buildId": "B-106",
    "qty": 100,
-   "unit": 28.39,
-   "value": 2839.0,
+   "unit": 5.66,
+   "value": 566.0,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -5310,8 +6670,8 @@
    "buyerId": "b4",
    "buildId": "B-106",
    "qty": 203,
-   "unit": 22.28,
-   "value": 4522.84,
+   "unit": 3.46,
+   "value": 702.38,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -5566,8 +6926,8 @@
    "buyerId": "b2",
    "buildId": "B-107",
    "qty": 101,
-   "unit": 7.68,
-   "value": 775.68,
+   "unit": 1.79,
+   "value": 180.79,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -5598,8 +6958,8 @@
    "buyerId": "b2",
    "buildId": "B-107",
    "qty": 136,
-   "unit": 24.98,
-   "value": 3397.28,
+   "unit": 6.02,
+   "value": 818.72,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -5630,8 +6990,8 @@
    "buyerId": "b2",
    "buildId": "B-107",
    "qty": 391,
-   "unit": 7.41,
-   "value": 2897.31,
+   "unit": 1.73,
+   "value": 676.43,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -5662,8 +7022,8 @@
    "buyerId": "b3",
    "buildId": "B-107",
    "qty": 303,
-   "unit": 14.79,
-   "value": 4481.37,
+   "unit": 0.14,
+   "value": 42.42,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -5694,8 +7054,8 @@
    "buyerId": "b3",
    "buildId": "B-107",
    "qty": 517,
-   "unit": 19.83,
-   "value": 10252.11,
+   "unit": 0.23,
+   "value": 118.91,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -5726,8 +7086,8 @@
    "buyerId": "b2",
    "buildId": "B-107",
    "qty": 83,
-   "unit": 11.85,
-   "value": 983.55,
+   "unit": 0.1,
+   "value": 8.3,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -5758,8 +7118,8 @@
    "buyerId": "b3",
    "buildId": "B-107",
    "qty": 40,
-   "unit": 16.79,
-   "value": 671.6,
+   "unit": 2.41,
+   "value": 96.4,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -5790,8 +7150,8 @@
    "buyerId": "b1",
    "buildId": "B-107",
    "qty": 466,
-   "unit": 7.44,
-   "value": 3467.04,
+   "unit": 0.95,
+   "value": 442.7,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -6078,8 +7438,8 @@
    "buyerId": "b2",
    "buildId": "B-108",
    "qty": 622,
-   "unit": 8.71,
-   "value": 5417.62,
+   "unit": 1.91,
+   "value": 1188.02,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -6110,8 +7470,8 @@
    "buyerId": "b2",
    "buildId": "B-108",
    "qty": 441,
-   "unit": 10.22,
-   "value": 4507.02,
+   "unit": 2.14,
+   "value": 943.74,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 6,
@@ -6142,8 +7502,8 @@
    "buyerId": "b2",
    "buildId": "B-108",
    "qty": 183,
-   "unit": 12.31,
-   "value": 2252.73,
+   "unit": 2.47,
+   "value": 452.01,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -6174,8 +7534,8 @@
    "buyerId": "b2",
    "buildId": "B-108",
    "qty": 102,
-   "unit": 11.97,
-   "value": 1220.94,
+   "unit": 0.1,
+   "value": 10.2,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -6206,8 +7566,8 @@
    "buyerId": "b2",
    "buildId": "B-108",
    "qty": 354,
-   "unit": 14.89,
-   "value": 5271.06,
+   "unit": 0.14,
+   "value": 49.56,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -6238,8 +7598,8 @@
    "buyerId": "b3",
    "buildId": "B-108",
    "qty": 45,
-   "unit": 18.11,
-   "value": 814.95,
+   "unit": 2.64,
+   "value": 118.8,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -6270,8 +7630,8 @@
    "buyerId": "b1",
    "buildId": "B-108",
    "qty": 148,
-   "unit": 20.89,
-   "value": 3091.72,
+   "unit": 3.02,
+   "value": 446.96,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -6526,8 +7886,8 @@
    "buyerId": "b2",
    "buildId": "B-109",
    "qty": 55,
-   "unit": 23.13,
-   "value": 1272.15,
+   "unit": 5.43,
+   "value": 298.65,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -6558,8 +7918,8 @@
    "buyerId": "b2",
    "buildId": "B-109",
    "qty": 40,
-   "unit": 24.29,
-   "value": 971.6,
+   "unit": 5.86,
+   "value": 234.4,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -6590,8 +7950,8 @@
    "buyerId": "b2",
    "buildId": "B-109",
    "qty": 72,
-   "unit": 7.76,
-   "value": 558.72,
+   "unit": 1.78,
+   "value": 128.16,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -6622,8 +7982,8 @@
    "buyerId": "b2",
    "buildId": "B-109",
    "qty": 79,
-   "unit": 22.93,
-   "value": 1811.47,
+   "unit": 0.31,
+   "value": 24.49,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -6654,8 +8014,8 @@
    "buyerId": "b2",
    "buildId": "B-109",
    "qty": 394,
-   "unit": 22.9,
-   "value": 9022.6,
+   "unit": 0.33,
+   "value": 130.02,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 8,
@@ -6686,8 +8046,8 @@
    "buyerId": "b2",
    "buildId": "B-109",
    "qty": 116,
-   "unit": 14.61,
-   "value": 1694.76,
+   "unit": 0.14,
+   "value": 16.24,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -6718,8 +8078,8 @@
    "buyerId": "b3",
    "buildId": "B-109",
    "qty": 45,
-   "unit": 27.32,
-   "value": 1229.4,
+   "unit": 5.45,
+   "value": 245.25,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -6750,8 +8110,8 @@
    "buyerId": "b4",
    "buildId": "B-109",
    "qty": 357,
-   "unit": 24.41,
-   "value": 8714.37,
+   "unit": 4.13,
+   "value": 1474.41,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 3,
@@ -7038,8 +8398,8 @@
    "buyerId": "b2",
    "buildId": "B-110",
    "qty": 428,
-   "unit": 7.2,
-   "value": 3081.6,
+   "unit": 1.71,
+   "value": 731.88,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -7070,8 +8430,8 @@
    "buyerId": "b2",
    "buildId": "B-110",
    "qty": 371,
-   "unit": 23.91,
-   "value": 8870.61,
+   "unit": 5.67,
+   "value": 2103.57,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -7102,8 +8462,8 @@
    "buyerId": "b2",
    "buildId": "B-110",
    "qty": 572,
-   "unit": 9.58,
-   "value": 5479.76,
+   "unit": 2.03,
+   "value": 1161.16,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -7134,8 +8494,8 @@
    "buyerId": "b3",
    "buildId": "B-110",
    "qty": 133,
-   "unit": 7.5,
-   "value": 997.5,
+   "unit": 0.06,
+   "value": 7.98,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -7166,8 +8526,8 @@
    "buyerId": "b3",
    "buildId": "B-110",
    "qty": 555,
-   "unit": 19.75,
-   "value": 10961.25,
+   "unit": 0.23,
+   "value": 127.65,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -7198,8 +8558,8 @@
    "buyerId": "b3",
    "buildId": "B-110",
    "qty": 41,
-   "unit": 7.13,
-   "value": 292.33,
+   "unit": 1.14,
+   "value": 46.74,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -7230,8 +8590,8 @@
    "buyerId": "b4",
    "buildId": "B-110",
    "qty": 47,
-   "unit": 22.4,
-   "value": 1052.8,
+   "unit": 3.48,
+   "value": 163.56,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 4,
@@ -7486,8 +8846,8 @@
    "buyerId": "b2",
    "buildId": "B-111",
    "qty": 48,
-   "unit": 24.06,
-   "value": 1154.88,
+   "unit": 5.7,
+   "value": 273.6,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -7518,8 +8878,8 @@
    "buyerId": "b2",
    "buildId": "B-111",
    "qty": 53,
-   "unit": 9.73,
-   "value": 515.69,
+   "unit": 2.06,
+   "value": 109.18,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -7550,8 +8910,8 @@
    "buyerId": "b2",
    "buildId": "B-111",
    "qty": 110,
-   "unit": 7.75,
-   "value": 852.5,
+   "unit": 1.81,
+   "value": 199.1,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -7582,8 +8942,8 @@
    "buyerId": "b3",
    "buildId": "B-111",
    "qty": 161,
-   "unit": 12.38,
-   "value": 1993.18,
+   "unit": 0.11,
+   "value": 17.71,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -7614,8 +8974,8 @@
    "buyerId": "b2",
    "buildId": "B-111",
    "qty": 334,
-   "unit": 11.46,
-   "value": 3827.64,
+   "unit": 0.09,
+   "value": 30.06,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -7646,8 +9006,8 @@
    "buyerId": "b2",
    "buildId": "B-111",
    "qty": 81,
-   "unit": 20.97,
-   "value": 1698.57,
+   "unit": 0.27,
+   "value": 21.87,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 6,
@@ -7678,8 +9038,8 @@
    "buyerId": "b3",
    "buildId": "B-111",
    "qty": 244,
-   "unit": 18.03,
-   "value": 4399.32,
+   "unit": 2.63,
+   "value": 641.72,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -7710,8 +9070,8 @@
    "buyerId": "b4",
    "buildId": "B-111",
    "qty": 58,
-   "unit": 23.52,
-   "value": 1364.16,
+   "unit": 3.77,
+   "value": 218.66,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 8,
@@ -7998,8 +9358,8 @@
    "buyerId": "b2",
    "buildId": "B-112",
    "qty": 460,
-   "unit": 12.5,
-   "value": 5750.0,
+   "unit": 2.51,
+   "value": 1154.6,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -8030,8 +9390,8 @@
    "buyerId": "b2",
    "buildId": "B-112",
    "qty": 229,
-   "unit": 7.02,
-   "value": 1607.58,
+   "unit": 1.67,
+   "value": 382.43,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -8062,8 +9422,8 @@
    "buyerId": "b2",
    "buildId": "B-112",
    "qty": 438,
-   "unit": 12.37,
-   "value": 5418.06,
+   "unit": 2.48,
+   "value": 1086.24,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -8094,8 +9454,8 @@
    "buyerId": "b3",
    "buildId": "B-112",
    "qty": 602,
-   "unit": 20.43,
-   "value": 12298.86,
+   "unit": 0.24,
+   "value": 144.48,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -8126,8 +9486,8 @@
    "buyerId": "b3",
    "buildId": "B-112",
    "qty": 445,
-   "unit": 15.21,
-   "value": 6768.45,
+   "unit": 0.14,
+   "value": 62.3,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -8158,8 +9518,8 @@
    "buyerId": "b3",
    "buildId": "B-112",
    "qty": 193,
-   "unit": 17.12,
-   "value": 3304.16,
+   "unit": 2.46,
+   "value": 474.78,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -8190,8 +9550,8 @@
    "buyerId": "b4",
    "buildId": "B-112",
    "qty": 169,
-   "unit": 22.76,
-   "value": 3846.44,
+   "unit": 3.53,
+   "value": 596.57,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 3,
@@ -8446,8 +9806,8 @@
    "buyerId": "b2",
    "buildId": "B-113",
    "qty": 383,
-   "unit": 6.92,
-   "value": 2650.36,
+   "unit": 1.66,
+   "value": 635.78,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -8478,8 +9838,8 @@
    "buyerId": "b2",
    "buildId": "B-113",
    "qty": 66,
-   "unit": 23.55,
-   "value": 1554.3,
+   "unit": 5.58,
+   "value": 368.28,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -8510,8 +9870,8 @@
    "buyerId": "b2",
    "buildId": "B-113",
    "qty": 160,
-   "unit": 10.24,
-   "value": 1638.4,
+   "unit": 2.15,
+   "value": 344.0,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -8542,8 +9902,8 @@
    "buyerId": "b2",
    "buildId": "B-113",
    "qty": 77,
-   "unit": 22.99,
-   "value": 1770.23,
+   "unit": 0.33,
+   "value": 25.41,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 8,
@@ -8574,8 +9934,8 @@
    "buyerId": "b3",
    "buildId": "B-113",
    "qty": 251,
-   "unit": 15.31,
-   "value": 3842.81,
+   "unit": 0.14,
+   "value": 35.14,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -8606,8 +9966,8 @@
    "buyerId": "b2",
    "buildId": "B-113",
    "qty": 253,
-   "unit": 13.63,
-   "value": 3448.39,
+   "unit": 0.12,
+   "value": 30.36,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -8638,8 +9998,8 @@
    "buyerId": "b4",
    "buildId": "B-113",
    "qty": 349,
-   "unit": 6.95,
-   "value": 2425.55,
+   "unit": 1.12,
+   "value": 390.88,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -8670,8 +10030,8 @@
    "buyerId": "b4",
    "buildId": "B-113",
    "qty": 202,
-   "unit": 21.96,
-   "value": 4435.92,
+   "unit": 3.41,
+   "value": 688.82,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 4,
@@ -8958,8 +10318,8 @@
    "buyerId": "b2",
    "buildId": "B-114",
    "qty": 95,
-   "unit": 14.99,
-   "value": 1424.05,
+   "unit": 2.99,
+   "value": 284.05,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -8990,8 +10350,8 @@
    "buyerId": "b2",
    "buildId": "B-114",
    "qty": 527,
-   "unit": 25.06,
-   "value": 13206.62,
+   "unit": 6.04,
+   "value": 3183.08,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -9022,8 +10382,8 @@
    "buyerId": "b2",
    "buildId": "B-114",
    "qty": 171,
-   "unit": 25.79,
-   "value": 4410.09,
+   "unit": 6.55,
+   "value": 1120.05,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -9054,8 +10414,8 @@
    "buyerId": "b2",
    "buildId": "B-114",
    "qty": 103,
-   "unit": 19.34,
-   "value": 1992.02,
+   "unit": 0.22,
+   "value": 22.66,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -9086,8 +10446,8 @@
    "buyerId": "b2",
    "buildId": "B-114",
    "qty": 85,
-   "unit": 20.23,
-   "value": 1719.55,
+   "unit": 0.23,
+   "value": 19.55,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -9118,8 +10478,8 @@
    "buyerId": "b3",
    "buildId": "B-114",
    "qty": 226,
-   "unit": 17.72,
-   "value": 4004.72,
+   "unit": 2.58,
+   "value": 583.08,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -9150,8 +10510,8 @@
    "buyerId": "b1",
    "buildId": "B-114",
    "qty": 45,
-   "unit": 22.31,
-   "value": 1003.95,
+   "unit": 3.46,
+   "value": 155.7,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 5,
@@ -9406,8 +10766,8 @@
    "buyerId": "b2",
    "buildId": "B-115",
    "qty": 347,
-   "unit": 7.26,
-   "value": 2519.22,
+   "unit": 1.74,
+   "value": 603.78,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -9438,8 +10798,8 @@
    "buyerId": "b2",
    "buildId": "B-115",
    "qty": 67,
-   "unit": 7.35,
-   "value": 492.45,
+   "unit": 1.72,
+   "value": 115.24,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -9470,8 +10830,8 @@
    "buyerId": "b2",
    "buildId": "B-115",
    "qty": 87,
-   "unit": 11.51,
-   "value": 1001.37,
+   "unit": 2.33,
+   "value": 202.71,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -9502,8 +10862,8 @@
    "buyerId": "b3",
    "buildId": "B-115",
    "qty": 663,
-   "unit": 6.24,
-   "value": 4137.12,
+   "unit": 0.05,
+   "value": 33.15,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -9534,8 +10894,8 @@
    "buyerId": "b2",
    "buildId": "B-115",
    "qty": 138,
-   "unit": 24.37,
-   "value": 3363.06,
+   "unit": 0.36,
+   "value": 49.68,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -9566,8 +10926,8 @@
    "buyerId": "b3",
    "buildId": "B-115",
    "qty": 688,
-   "unit": 28.2,
-   "value": 19401.6,
+   "unit": 0.56,
+   "value": 385.28,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -9598,8 +10958,8 @@
    "buyerId": "b3",
    "buildId": "B-115",
    "qty": 399,
-   "unit": 16.54,
-   "value": 6599.46,
+   "unit": 2.37,
+   "value": 945.63,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -9630,8 +10990,8 @@
    "buyerId": "b1",
    "buildId": "B-115",
    "qty": 133,
-   "unit": 20.21,
-   "value": 2687.93,
+   "unit": 2.92,
+   "value": 388.36,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -9918,8 +11278,8 @@
    "buyerId": "b2",
    "buildId": "B-116",
    "qty": 164,
-   "unit": 14.97,
-   "value": 2455.08,
+   "unit": 2.99,
+   "value": 490.36,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -9950,8 +11310,8 @@
    "buyerId": "b2",
    "buildId": "B-116",
    "qty": 112,
-   "unit": 21.29,
-   "value": 2384.48,
+   "unit": 4.75,
+   "value": 532.0,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -9982,8 +11342,8 @@
    "buyerId": "b2",
    "buildId": "B-116",
    "qty": 129,
-   "unit": 12.61,
-   "value": 1626.69,
+   "unit": 2.53,
+   "value": 326.37,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -10014,8 +11374,8 @@
    "buyerId": "b3",
    "buildId": "B-116",
    "qty": 297,
-   "unit": 21.5,
-   "value": 6385.5,
+   "unit": 0.27,
+   "value": 80.19,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -10046,8 +11406,8 @@
    "buyerId": "b2",
    "buildId": "B-116",
    "qty": 62,
-   "unit": 8.43,
-   "value": 522.66,
+   "unit": 0.07,
+   "value": 4.34,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -10078,8 +11438,8 @@
    "buyerId": "b4",
    "buildId": "B-116",
    "qty": 255,
-   "unit": 28.26,
-   "value": 7206.3,
+   "unit": 5.63,
+   "value": 1435.65,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -10110,8 +11470,8 @@
    "buyerId": "b1",
    "buildId": "B-116",
    "qty": 253,
-   "unit": 23.69,
-   "value": 5993.57,
+   "unit": 3.83,
+   "value": 968.99,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -10366,8 +11726,8 @@
    "buyerId": "b2",
    "buildId": "B-117",
    "qty": 151,
-   "unit": 7.04,
-   "value": 1063.04,
+   "unit": 1.68,
+   "value": 253.68,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -10398,8 +11758,8 @@
    "buyerId": "b2",
    "buildId": "B-117",
    "qty": 609,
-   "unit": 22.44,
-   "value": 13665.96,
+   "unit": 5.02,
+   "value": 3057.18,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -10430,8 +11790,8 @@
    "buyerId": "b2",
    "buildId": "B-117",
    "qty": 50,
-   "unit": 12.36,
-   "value": 618.0,
+   "unit": 2.48,
+   "value": 124.0,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -10462,8 +11822,8 @@
    "buyerId": "b3",
    "buildId": "B-117",
    "qty": 87,
-   "unit": 20.16,
-   "value": 1753.92,
+   "unit": 0.23,
+   "value": 20.01,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -10494,8 +11854,8 @@
    "buyerId": "b3",
    "buildId": "B-117",
    "qty": 290,
-   "unit": 19.52,
-   "value": 5660.8,
+   "unit": 0.23,
+   "value": 66.7,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -10526,8 +11886,8 @@
    "buyerId": "b3",
    "buildId": "B-117",
    "qty": 163,
-   "unit": 23.41,
-   "value": 3815.83,
+   "unit": 0.35,
+   "value": 57.05,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -10558,8 +11918,8 @@
    "buyerId": "b3",
    "buildId": "B-117",
    "qty": 149,
-   "unit": 17.83,
-   "value": 2656.67,
+   "unit": 2.6,
+   "value": 387.4,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -10590,8 +11950,8 @@
    "buyerId": "b1",
    "buildId": "B-117",
    "qty": 142,
-   "unit": 22.85,
-   "value": 3244.7,
+   "unit": 3.55,
+   "value": 504.1,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -10878,8 +12238,8 @@
    "buyerId": "b2",
    "buildId": "B-118",
    "qty": 41,
-   "unit": 20.66,
-   "value": 847.06,
+   "unit": 4.46,
+   "value": 182.86,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -10910,8 +12270,8 @@
    "buyerId": "b2",
    "buildId": "B-118",
    "qty": 333,
-   "unit": 12.09,
-   "value": 4025.97,
+   "unit": 2.45,
+   "value": 815.85,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -10942,8 +12302,8 @@
    "buyerId": "b2",
    "buildId": "B-118",
    "qty": 467,
-   "unit": 10.36,
-   "value": 4838.12,
+   "unit": 2.17,
+   "value": 1013.39,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 3,
@@ -10974,8 +12334,8 @@
    "buyerId": "b2",
    "buildId": "B-118",
    "qty": 87,
-   "unit": 11.35,
-   "value": 987.45,
+   "unit": 0.1,
+   "value": 8.7,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -11006,8 +12366,8 @@
    "buyerId": "b2",
    "buildId": "B-118",
    "qty": 177,
-   "unit": 14.72,
-   "value": 2605.44,
+   "unit": 0.14,
+   "value": 24.78,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -11038,8 +12398,8 @@
    "buyerId": "b3",
    "buildId": "B-118",
    "qty": 425,
-   "unit": 19.25,
-   "value": 8181.25,
+   "unit": 2.9,
+   "value": 1232.5,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -11070,8 +12430,8 @@
    "buyerId": "b4",
    "buildId": "B-118",
    "qty": 537,
-   "unit": 17.35,
-   "value": 9316.95,
+   "unit": 2.29,
+   "value": 1229.73,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -11326,8 +12686,8 @@
    "buyerId": "b2",
    "buildId": "B-119",
    "qty": 134,
-   "unit": 9.88,
-   "value": 1323.92,
+   "unit": 2.07,
+   "value": 277.38,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -11358,8 +12718,8 @@
    "buyerId": "b2",
    "buildId": "B-119",
    "qty": 76,
-   "unit": 23.9,
-   "value": 1816.4,
+   "unit": 5.61,
+   "value": 426.36,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -11390,8 +12750,8 @@
    "buyerId": "b2",
    "buildId": "B-119",
    "qty": 651,
-   "unit": 7.84,
-   "value": 5103.84,
+   "unit": 1.8,
+   "value": 1171.8,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -11422,8 +12782,8 @@
    "buyerId": "b3",
    "buildId": "B-119",
    "qty": 68,
-   "unit": 22.46,
-   "value": 1527.28,
+   "unit": 0.3,
+   "value": 20.4,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -11454,8 +12814,8 @@
    "buyerId": "b2",
    "buildId": "B-119",
    "qty": 212,
-   "unit": 16.41,
-   "value": 3478.92,
+   "unit": 0.16,
+   "value": 33.92,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -11486,8 +12846,8 @@
    "buyerId": "b2",
    "buildId": "B-119",
    "qty": 463,
-   "unit": 23.64,
-   "value": 10945.32,
+   "unit": 0.35,
+   "value": 162.05,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -11518,8 +12878,8 @@
    "buyerId": "b3",
    "buildId": "B-119",
    "qty": 112,
-   "unit": 17.18,
-   "value": 1924.16,
+   "unit": 2.46,
+   "value": 275.52,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -11550,8 +12910,8 @@
    "buyerId": "b1",
    "buildId": "B-119",
    "qty": 88,
-   "unit": 23.07,
-   "value": 2030.16,
+   "unit": 3.7,
+   "value": 325.6,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 6,
@@ -11838,8 +13198,8 @@
    "buyerId": "b2",
    "buildId": "B-120",
    "qty": 183,
-   "unit": 8.47,
-   "value": 1550.01,
+   "unit": 1.86,
+   "value": 340.38,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -11870,8 +13230,8 @@
    "buyerId": "b2",
    "buildId": "B-120",
    "qty": 554,
-   "unit": 7.73,
-   "value": 4282.42,
+   "unit": 1.81,
+   "value": 1002.74,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -11902,8 +13262,8 @@
    "buyerId": "b2",
    "buildId": "B-120",
    "qty": 60,
-   "unit": 21.54,
-   "value": 1292.4,
+   "unit": 4.82,
+   "value": 289.2,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -11934,8 +13294,8 @@
    "buyerId": "b3",
    "buildId": "B-120",
    "qty": 288,
-   "unit": 23.61,
-   "value": 6799.68,
+   "unit": 0.35,
+   "value": 100.8,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -11966,8 +13326,8 @@
    "buyerId": "b3",
    "buildId": "B-120",
    "qty": 294,
-   "unit": 28.35,
-   "value": 8334.9,
+   "unit": 0.56,
+   "value": 164.64,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -11998,8 +13358,8 @@
    "buyerId": "b3",
    "buildId": "B-120",
    "qty": 125,
-   "unit": 7.37,
-   "value": 921.25,
+   "unit": 1.18,
+   "value": 147.5,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -12030,8 +13390,8 @@
    "buyerId": "b4",
    "buildId": "B-120",
    "qty": 49,
-   "unit": 24.04,
-   "value": 1177.96,
+   "unit": 4.0,
+   "value": 196.0,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 8,
@@ -12286,8 +13646,8 @@
    "buyerId": "b2",
    "buildId": "B-121",
    "qty": 57,
-   "unit": 24.82,
-   "value": 1414.74,
+   "unit": 5.98,
+   "value": 340.86,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -12318,8 +13678,8 @@
    "buyerId": "b2",
    "buildId": "B-121",
    "qty": 669,
-   "unit": 7.26,
-   "value": 4856.94,
+   "unit": 1.74,
+   "value": 1164.06,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -12350,8 +13710,8 @@
    "buyerId": "b2",
    "buildId": "B-121",
    "qty": 420,
-   "unit": 15.2,
-   "value": 6384.0,
+   "unit": 3.04,
+   "value": 1276.8,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -12382,8 +13742,8 @@
    "buyerId": "b2",
    "buildId": "B-121",
    "qty": 42,
-   "unit": 27.31,
-   "value": 1147.02,
+   "unit": 0.54,
+   "value": 22.68,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -12414,8 +13774,8 @@
    "buyerId": "b3",
    "buildId": "B-121",
    "qty": 62,
-   "unit": 22.54,
-   "value": 1397.48,
+   "unit": 0.3,
+   "value": 18.6,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -12446,8 +13806,8 @@
    "buyerId": "b3",
    "buildId": "B-121",
    "qty": 114,
-   "unit": 15.96,
-   "value": 1819.44,
+   "unit": 0.16,
+   "value": 18.24,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -12478,8 +13838,8 @@
    "buyerId": "b3",
    "buildId": "B-121",
    "qty": 239,
-   "unit": 10.35,
-   "value": 2473.65,
+   "unit": 1.48,
+   "value": 353.72,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -12510,8 +13870,8 @@
    "buyerId": "b4",
    "buildId": "B-121",
    "qty": 355,
-   "unit": 17.51,
-   "value": 6216.05,
+   "unit": 2.31,
+   "value": 820.05,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -12798,8 +14158,8 @@
    "buyerId": "b2",
    "buildId": "B-122",
    "qty": 164,
-   "unit": 26.6,
-   "value": 4362.4,
+   "unit": 6.75,
+   "value": 1107.0,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -12830,8 +14190,8 @@
    "buyerId": "b2",
    "buildId": "B-122",
    "qty": 82,
-   "unit": 12.13,
-   "value": 994.66,
+   "unit": 2.44,
+   "value": 200.08,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -12862,8 +14222,8 @@
    "buyerId": "b2",
    "buildId": "B-122",
    "qty": 207,
-   "unit": 24.3,
-   "value": 5030.1,
+   "unit": 5.7,
+   "value": 1179.9,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -12894,8 +14254,8 @@
    "buyerId": "b2",
    "buildId": "B-122",
    "qty": 627,
-   "unit": 16.49,
-   "value": 10339.23,
+   "unit": 0.16,
+   "value": 100.32,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -12926,8 +14286,8 @@
    "buyerId": "b2",
    "buildId": "B-122",
    "qty": 365,
-   "unit": 27.16,
-   "value": 9913.4,
+   "unit": 0.54,
+   "value": 197.1,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -12958,8 +14318,8 @@
    "buyerId": "b3",
    "buildId": "B-122",
    "qty": 56,
-   "unit": 19.76,
-   "value": 1106.56,
+   "unit": 2.98,
+   "value": 166.88,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -12990,8 +14350,8 @@
    "buyerId": "b4",
    "buildId": "B-122",
    "qty": 218,
-   "unit": 7.22,
-   "value": 1573.96,
+   "unit": 0.93,
+   "value": 202.74,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 6,
@@ -13246,8 +14606,8 @@
    "buyerId": "b2",
    "buildId": "B-123",
    "qty": 136,
-   "unit": 11.83,
-   "value": 1608.88,
+   "unit": 2.4,
+   "value": 326.4,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -13278,8 +14638,8 @@
    "buyerId": "b2",
    "buildId": "B-123",
    "qty": 340,
-   "unit": 24.08,
-   "value": 8187.2,
+   "unit": 5.65,
+   "value": 1921.0,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -13310,8 +14670,8 @@
    "buyerId": "b2",
    "buildId": "B-123",
    "qty": 111,
-   "unit": 24.81,
-   "value": 2753.91,
+   "unit": 5.98,
+   "value": 663.78,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -13342,8 +14702,8 @@
    "buyerId": "b2",
    "buildId": "B-123",
    "qty": 354,
-   "unit": 19.94,
-   "value": 7058.76,
+   "unit": 0.23,
+   "value": 81.42,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -13374,8 +14734,8 @@
    "buyerId": "b2",
    "buildId": "B-123",
    "qty": 250,
-   "unit": 11.45,
-   "value": 2862.5,
+   "unit": 0.1,
+   "value": 25.0,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -13406,8 +14766,8 @@
    "buyerId": "b3",
    "buildId": "B-123",
    "qty": 69,
-   "unit": 6.3,
-   "value": 434.7,
+   "unit": 0.05,
+   "value": 3.45,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -13438,8 +14798,8 @@
    "buyerId": "b3",
    "buildId": "B-123",
    "qty": 448,
-   "unit": 27.63,
-   "value": 12378.24,
+   "unit": 5.51,
+   "value": 2468.48,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -13470,8 +14830,8 @@
    "buyerId": "b1",
    "buildId": "B-123",
    "qty": 509,
-   "unit": 24.4,
-   "value": 12419.6,
+   "unit": 4.06,
+   "value": 2066.54,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 7,
@@ -13758,8 +15118,8 @@
    "buyerId": "b2",
    "buildId": "B-124",
    "qty": 317,
-   "unit": 7.15,
-   "value": 2266.55,
+   "unit": 1.72,
+   "value": 545.24,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -13790,8 +15150,8 @@
    "buyerId": "b2",
    "buildId": "B-124",
    "qty": 168,
-   "unit": 12.19,
-   "value": 2047.92,
+   "unit": 2.45,
+   "value": 411.6,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -13822,8 +15182,8 @@
    "buyerId": "b2",
    "buildId": "B-124",
    "qty": 68,
-   "unit": 21.97,
-   "value": 1493.96,
+   "unit": 4.9,
+   "value": 333.2,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -13854,8 +15214,8 @@
    "buyerId": "b2",
    "buildId": "B-124",
    "qty": 122,
-   "unit": 10.96,
-   "value": 1337.12,
+   "unit": 0.09,
+   "value": 10.98,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -13886,8 +15246,8 @@
    "buyerId": "b3",
    "buildId": "B-124",
    "qty": 68,
-   "unit": 6.1,
-   "value": 414.8,
+   "unit": 0.05,
+   "value": 3.4,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -13918,8 +15278,8 @@
    "buyerId": "b4",
    "buildId": "B-124",
    "qty": 370,
-   "unit": 21.33,
-   "value": 7892.1,
+   "unit": 3.35,
+   "value": 1239.5,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -13950,8 +15310,8 @@
    "buyerId": "b1",
    "buildId": "B-124",
    "qty": 495,
-   "unit": 17.94,
-   "value": 8880.3,
+   "unit": 2.38,
+   "value": 1178.1,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 3,
@@ -14218,8 +15578,8 @@
    "buyerId": "b2",
    "buildId": "B-125",
    "qty": 128,
-   "unit": 24.88,
-   "value": 3184.64,
+   "unit": 6.0,
+   "value": 768.0,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -14250,8 +15610,8 @@
    "buyerId": "b2",
    "buildId": "B-125",
    "qty": 88,
-   "unit": 12.3,
-   "value": 1082.4,
+   "unit": 2.47,
+   "value": 217.36,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -14282,8 +15642,8 @@
    "buyerId": "b2",
    "buildId": "B-125",
    "qty": 419,
-   "unit": 6.96,
-   "value": 2916.24,
+   "unit": 1.67,
+   "value": 699.73,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -14314,8 +15674,8 @@
    "buyerId": "b3",
    "buildId": "B-125",
    "qty": 59,
-   "unit": 13.51,
-   "value": 797.09,
+   "unit": 0.12,
+   "value": 7.08,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 6,
@@ -14346,8 +15706,8 @@
    "buyerId": "b2",
    "buildId": "B-125",
    "qty": 49,
-   "unit": 15.44,
-   "value": 756.56,
+   "unit": 0.14,
+   "value": 6.86,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -14378,8 +15738,8 @@
    "buyerId": "b3",
    "buildId": "B-125",
    "qty": 51,
-   "unit": 15.18,
-   "value": 774.18,
+   "unit": 0.14,
+   "value": 7.14,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -14410,8 +15770,8 @@
    "buyerId": "b4",
    "buildId": "B-125",
    "qty": 65,
-   "unit": 20.33,
-   "value": 1321.45,
+   "unit": 3.19,
+   "value": 207.35,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -14442,8 +15802,8 @@
    "buyerId": "b4",
    "buildId": "B-125",
    "qty": 59,
-   "unit": 7.58,
-   "value": 447.22,
+   "unit": 0.98,
+   "value": 57.82,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 7,
@@ -14730,8 +16090,8 @@
    "buyerId": "b2",
    "buildId": "B-126",
    "qty": 45,
-   "unit": 7.07,
-   "value": 318.15,
+   "unit": 1.68,
+   "value": 75.6,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -14762,8 +16122,8 @@
    "buyerId": "b2",
    "buildId": "B-126",
    "qty": 412,
-   "unit": 8.51,
-   "value": 3506.12,
+   "unit": 1.87,
+   "value": 770.44,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -14794,8 +16154,8 @@
    "buyerId": "b2",
    "buildId": "B-126",
    "qty": 152,
-   "unit": 21.48,
-   "value": 3264.96,
+   "unit": 4.8,
+   "value": 729.6,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -14826,8 +16186,8 @@
    "buyerId": "b2",
    "buildId": "B-126",
    "qty": 654,
-   "unit": 19.45,
-   "value": 12720.3,
+   "unit": 0.22,
+   "value": 143.88,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -14858,8 +16218,8 @@
    "buyerId": "b3",
    "buildId": "B-126",
    "qty": 393,
-   "unit": 22.45,
-   "value": 8822.85,
+   "unit": 0.31,
+   "value": 121.83,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 3,
@@ -14890,8 +16250,8 @@
    "buyerId": "b3",
    "buildId": "B-126",
    "qty": 291,
-   "unit": 28.37,
-   "value": 8255.67,
+   "unit": 5.66,
+   "value": 1647.06,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -14922,8 +16282,8 @@
    "buyerId": "b1",
    "buildId": "B-126",
    "qty": 109,
-   "unit": 20.88,
-   "value": 2275.92,
+   "unit": 3.02,
+   "value": 329.18,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -15178,8 +16538,8 @@
    "buyerId": "b2",
    "buildId": "B-127",
    "qty": 66,
-   "unit": 12.67,
-   "value": 836.22,
+   "unit": 2.55,
+   "value": 168.3,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -15210,8 +16570,8 @@
    "buyerId": "b2",
    "buildId": "B-127",
    "qty": 230,
-   "unit": 21.85,
-   "value": 5025.5,
+   "unit": 4.88,
+   "value": 1122.4,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -15242,8 +16602,8 @@
    "buyerId": "b2",
    "buildId": "B-127",
    "qty": 332,
-   "unit": 7.88,
-   "value": 2616.16,
+   "unit": 1.81,
+   "value": 600.92,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -15274,8 +16634,8 @@
    "buyerId": "b3",
    "buildId": "B-127",
    "qty": 697,
-   "unit": 23.57,
-   "value": 16428.29,
+   "unit": 0.34,
+   "value": 236.98,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -15306,8 +16666,8 @@
    "buyerId": "b2",
    "buildId": "B-127",
    "qty": 69,
-   "unit": 16.0,
-   "value": 1104.0,
+   "unit": 0.16,
+   "value": 11.04,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -15338,8 +16698,8 @@
    "buyerId": "b3",
    "buildId": "B-127",
    "qty": 143,
-   "unit": 24.38,
-   "value": 3486.34,
+   "unit": 0.36,
+   "value": 51.48,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -15370,8 +16730,8 @@
    "buyerId": "b3",
    "buildId": "B-127",
    "qty": 614,
-   "unit": 19.64,
-   "value": 12058.96,
+   "unit": 2.96,
+   "value": 1817.44,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -15402,8 +16762,8 @@
    "buyerId": "b1",
    "buildId": "B-127",
    "qty": 485,
-   "unit": 7.34,
-   "value": 3559.9,
+   "unit": 0.95,
+   "value": 460.75,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 4,
@@ -15690,8 +17050,8 @@
    "buyerId": "b2",
    "buildId": "B-128",
    "qty": 101,
-   "unit": 7.84,
-   "value": 791.84,
+   "unit": 1.8,
+   "value": 181.8,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -15722,8 +17082,8 @@
    "buyerId": "b2",
    "buildId": "B-128",
    "qty": 72,
-   "unit": 9.74,
-   "value": 701.28,
+   "unit": 2.06,
+   "value": 148.32,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -15754,8 +17114,8 @@
    "buyerId": "b2",
    "buildId": "B-128",
    "qty": 246,
-   "unit": 12.45,
-   "value": 3062.7,
+   "unit": 2.5,
+   "value": 615.0,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -15786,8 +17146,8 @@
    "buyerId": "b2",
    "buildId": "B-128",
    "qty": 146,
-   "unit": 11.45,
-   "value": 1671.7,
+   "unit": 0.1,
+   "value": 14.6,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -15818,8 +17178,8 @@
    "buyerId": "b3",
    "buildId": "B-128",
    "qty": 127,
-   "unit": 23.05,
-   "value": 2927.35,
+   "unit": 0.34,
+   "value": 43.18,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -15850,8 +17210,8 @@
    "buyerId": "b3",
    "buildId": "B-128",
    "qty": 158,
-   "unit": 17.99,
-   "value": 2842.42,
+   "unit": 2.62,
+   "value": 413.96,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -15886,8 +17246,8 @@
    "buyerId": "b4",
    "buildId": "B-128",
    "qty": 396,
-   "unit": 23.69,
-   "value": 9381.24,
+   "unit": 3.8,
+   "value": 1504.8,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 8,
@@ -16142,8 +17502,8 @@
    "buyerId": "b2",
    "buildId": "B-129",
    "qty": 59,
-   "unit": 7.97,
-   "value": 470.23,
+   "unit": 1.83,
+   "value": 107.97,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -16174,8 +17534,8 @@
    "buyerId": "b2",
    "buildId": "B-129",
    "qty": 51,
-   "unit": 12.12,
-   "value": 618.12,
+   "unit": 2.43,
+   "value": 123.93,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -16206,8 +17566,8 @@
    "buyerId": "b2",
    "buildId": "B-129",
    "qty": 640,
-   "unit": 8.93,
-   "value": 5715.2,
+   "unit": 1.96,
+   "value": 1254.4,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -16238,8 +17598,8 @@
    "buyerId": "b2",
    "buildId": "B-129",
    "qty": 86,
-   "unit": 6.41,
-   "value": 551.26,
+   "unit": 0.06,
+   "value": 5.16,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -16270,8 +17630,8 @@
    "buyerId": "b2",
    "buildId": "B-129",
    "qty": 59,
-   "unit": 21.04,
-   "value": 1241.36,
+   "unit": 0.27,
+   "value": 15.93,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -16302,8 +17662,8 @@
    "buyerId": "b2",
    "buildId": "B-129",
    "qty": 672,
-   "unit": 19.61,
-   "value": 13177.92,
+   "unit": 0.23,
+   "value": 154.56,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -16334,8 +17694,8 @@
    "buyerId": "b3",
    "buildId": "B-129",
    "qty": 359,
-   "unit": 16.8,
-   "value": 6031.2,
+   "unit": 2.41,
+   "value": 865.19,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 3,
@@ -16366,8 +17726,8 @@
    "buyerId": "b4",
    "buildId": "B-129",
    "qty": 193,
-   "unit": 7.87,
-   "value": 1518.91,
+   "unit": 1.01,
+   "value": 194.93,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 8,
@@ -16654,8 +18014,8 @@
    "buyerId": "b2",
    "buildId": "B-130",
    "qty": 488,
-   "unit": 23.56,
-   "value": 11497.28,
+   "unit": 5.58,
+   "value": 2723.04,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -16686,8 +18046,8 @@
    "buyerId": "b2",
    "buildId": "B-130",
    "qty": 388,
-   "unit": 8.93,
-   "value": 3464.84,
+   "unit": 1.96,
+   "value": 760.48,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -16718,8 +18078,8 @@
    "buyerId": "b2",
    "buildId": "B-130",
    "qty": 93,
-   "unit": 7.38,
-   "value": 686.34,
+   "unit": 1.76,
+   "value": 163.68,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -16750,8 +18110,8 @@
    "buyerId": "b3",
    "buildId": "B-130",
    "qty": 423,
-   "unit": 23.66,
-   "value": 10008.18,
+   "unit": 0.34,
+   "value": 143.82,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -16782,8 +18142,8 @@
    "buyerId": "b3",
    "buildId": "B-130",
    "qty": 205,
-   "unit": 19.55,
-   "value": 4007.75,
+   "unit": 0.23,
+   "value": 47.15,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -16814,8 +18174,8 @@
    "buyerId": "b3",
    "buildId": "B-130",
    "qty": 131,
-   "unit": 7.37,
-   "value": 965.47,
+   "unit": 1.18,
+   "value": 154.58,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -16850,8 +18210,8 @@
    "buyerId": "b4",
    "buildId": "B-130",
    "qty": 65,
-   "unit": 23.15,
-   "value": 1504.75,
+   "unit": 3.75,
+   "value": 243.75,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -17110,8 +18470,8 @@
    "buyerId": "b2",
    "buildId": "B-131",
    "qty": 104,
-   "unit": 10.1,
-   "value": 1050.4,
+   "unit": 2.12,
+   "value": 220.48,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 8,
@@ -17142,8 +18502,8 @@
    "buyerId": "b2",
    "buildId": "B-131",
    "qty": 52,
-   "unit": 11.8,
-   "value": 613.6,
+   "unit": 2.39,
+   "value": 124.28,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -17174,8 +18534,8 @@
    "buyerId": "b2",
    "buildId": "B-131",
    "qty": 384,
-   "unit": 22.03,
-   "value": 8459.52,
+   "unit": 4.93,
+   "value": 1893.12,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -17206,8 +18566,8 @@
    "buyerId": "b3",
    "buildId": "B-131",
    "qty": 526,
-   "unit": 8.03,
-   "value": 4223.78,
+   "unit": 0.07,
+   "value": 36.82,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 8,
@@ -17238,8 +18598,8 @@
    "buyerId": "b2",
    "buildId": "B-131",
    "qty": 72,
-   "unit": 23.61,
-   "value": 1699.92,
+   "unit": 0.34,
+   "value": 24.48,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 4,
@@ -17270,8 +18630,8 @@
    "buyerId": "b2",
    "buildId": "B-131",
    "qty": 171,
-   "unit": 22.01,
-   "value": 3763.71,
+   "unit": 0.3,
+   "value": 51.3,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -17302,8 +18662,8 @@
    "buyerId": "b3",
    "buildId": "B-131",
    "qty": 247,
-   "unit": 16.49,
-   "value": 4073.03,
+   "unit": 2.37,
+   "value": 585.39,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -17334,8 +18694,8 @@
    "buyerId": "b4",
    "buildId": "B-131",
    "qty": 293,
-   "unit": 18.55,
-   "value": 5435.15,
+   "unit": 2.46,
+   "value": 720.78,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 5,
@@ -17626,8 +18986,8 @@
    "buyerId": "b2",
    "buildId": "B-132",
    "qty": 123,
-   "unit": 22.02,
-   "value": 2708.46,
+   "unit": 4.93,
+   "value": 606.39,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -17658,8 +19018,8 @@
    "buyerId": "b2",
    "buildId": "B-132",
    "qty": 456,
-   "unit": 7.26,
-   "value": 3310.56,
+   "unit": 1.74,
+   "value": 793.44,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -17690,8 +19050,8 @@
    "buyerId": "b2",
    "buildId": "B-132",
    "qty": 154,
-   "unit": 22.14,
-   "value": 3409.56,
+   "unit": 4.94,
+   "value": 760.76,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -17722,8 +19082,8 @@
    "buyerId": "b2",
    "buildId": "B-132",
    "qty": 655,
-   "unit": 27.55,
-   "value": 18045.25,
+   "unit": 0.54,
+   "value": 353.7,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -17754,8 +19114,8 @@
    "buyerId": "b2",
    "buildId": "B-132",
    "qty": 113,
-   "unit": 14.76,
-   "value": 1667.88,
+   "unit": 0.14,
+   "value": 15.82,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -17786,8 +19146,8 @@
    "buyerId": "b3",
    "buildId": "B-132",
    "qty": 609,
-   "unit": 10.0,
-   "value": 6090.0,
+   "unit": 1.43,
+   "value": 870.87,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -17818,8 +19178,8 @@
    "buyerId": "b1",
    "buildId": "B-132",
    "qty": 42,
-   "unit": 23.13,
-   "value": 971.46,
+   "unit": 3.74,
+   "value": 157.08,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -18082,8 +19442,8 @@
    "buyerId": "b2",
    "buildId": "B-133",
    "qty": 50,
-   "unit": 25.54,
-   "value": 1277.0,
+   "unit": 6.48,
+   "value": 324.0,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -18114,8 +19474,8 @@
    "buyerId": "b2",
    "buildId": "B-133",
    "qty": 278,
-   "unit": 9.68,
-   "value": 2691.04,
+   "unit": 2.05,
+   "value": 569.9,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -18146,8 +19506,8 @@
    "buyerId": "b2",
    "buildId": "B-133",
    "qty": 382,
-   "unit": 24.09,
-   "value": 9202.38,
+   "unit": 5.65,
+   "value": 2158.3,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -18178,8 +19538,8 @@
    "buyerId": "b3",
    "buildId": "B-133",
    "qty": 308,
-   "unit": 27.06,
-   "value": 8334.48,
+   "unit": 0.53,
+   "value": 163.24,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -18214,8 +19574,8 @@
    "buyerId": "b3",
    "buildId": "B-133",
    "qty": 66,
-   "unit": 22.45,
-   "value": 1481.7,
+   "unit": 0.31,
+   "value": 20.46,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -18246,8 +19606,8 @@
    "buyerId": "b2",
    "buildId": "B-133",
    "qty": 533,
-   "unit": 15.05,
-   "value": 8021.65,
+   "unit": 0.14,
+   "value": 74.62,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -18278,8 +19638,8 @@
    "buyerId": "b3",
    "buildId": "B-133",
    "qty": 238,
-   "unit": 19.1,
-   "value": 4545.8,
+   "unit": 2.88,
+   "value": 685.44,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -18314,8 +19674,8 @@
    "buyerId": "b1",
    "buildId": "B-133",
    "qty": 698,
-   "unit": 24.07,
-   "value": 16800.86,
+   "unit": 3.9,
+   "value": 2722.2,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -18602,8 +19962,8 @@
    "buyerId": "b2",
    "buildId": "B-134",
    "qty": 692,
-   "unit": 8.05,
-   "value": 5570.6,
+   "unit": 1.85,
+   "value": 1280.2,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -18634,8 +19994,8 @@
    "buyerId": "b2",
    "buildId": "B-134",
    "qty": 112,
-   "unit": 15.05,
-   "value": 1685.6,
+   "unit": 3.01,
+   "value": 337.12,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -18666,8 +20026,8 @@
    "buyerId": "b2",
    "buildId": "B-134",
    "qty": 187,
-   "unit": 24.93,
-   "value": 4661.91,
+   "unit": 6.01,
+   "value": 1123.87,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -18698,8 +20058,8 @@
    "buyerId": "b3",
    "buildId": "B-134",
    "qty": 367,
-   "unit": 20.14,
-   "value": 7391.38,
+   "unit": 0.23,
+   "value": 84.41,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -18730,8 +20090,8 @@
    "buyerId": "b2",
    "buildId": "B-134",
    "qty": 110,
-   "unit": 23.2,
-   "value": 2552.0,
+   "unit": 0.33,
+   "value": 36.3,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -18762,8 +20122,8 @@
    "buyerId": "b4",
    "buildId": "B-134",
    "qty": 210,
-   "unit": 16.59,
-   "value": 3483.9,
+   "unit": 2.38,
+   "value": 499.8,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -18794,8 +20154,8 @@
    "buyerId": "b1",
    "buildId": "B-134",
    "qty": 136,
-   "unit": 23.63,
-   "value": 3213.68,
+   "unit": 3.93,
+   "value": 534.48,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 7,
@@ -19054,8 +20414,8 @@
    "buyerId": "b2",
    "buildId": "B-135",
    "qty": 658,
-   "unit": 14.53,
-   "value": 9560.74,
+   "unit": 2.9,
+   "value": 1908.2,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -19086,8 +20446,8 @@
    "buyerId": "b2",
    "buildId": "B-135",
    "qty": 241,
-   "unit": 24.22,
-   "value": 5837.02,
+   "unit": 5.84,
+   "value": 1407.44,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -19118,8 +20478,8 @@
    "buyerId": "b2",
    "buildId": "B-135",
    "qty": 146,
-   "unit": 12.35,
-   "value": 1803.1,
+   "unit": 2.48,
+   "value": 362.08,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -19150,8 +20510,8 @@
    "buyerId": "b2",
    "buildId": "B-135",
    "qty": 97,
-   "unit": 19.89,
-   "value": 1929.33,
+   "unit": 0.23,
+   "value": 22.31,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -19182,8 +20542,8 @@
    "buyerId": "b2",
    "buildId": "B-135",
    "qty": 120,
-   "unit": 22.92,
-   "value": 2750.4,
+   "unit": 0.32,
+   "value": 38.4,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -19214,8 +20574,8 @@
    "buyerId": "b2",
    "buildId": "B-135",
    "qty": 480,
-   "unit": 15.02,
-   "value": 7209.6,
+   "unit": 0.14,
+   "value": 67.2,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -19246,8 +20606,8 @@
    "buyerId": "b3",
    "buildId": "B-135",
    "qty": 629,
-   "unit": 21.04,
-   "value": 13234.16,
+   "unit": 3.3,
+   "value": 2075.7,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -19278,8 +20638,8 @@
    "buyerId": "b4",
    "buildId": "B-135",
    "qty": 144,
-   "unit": 23.11,
-   "value": 3327.84,
+   "unit": 3.74,
+   "value": 538.56,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -19570,8 +20930,8 @@
    "buyerId": "b2",
    "buildId": "B-136",
    "qty": 583,
-   "unit": 22.22,
-   "value": 12954.26,
+   "unit": 4.97,
+   "value": 2897.51,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -19602,8 +20962,8 @@
    "buyerId": "b2",
    "buildId": "B-136",
    "qty": 45,
-   "unit": 12.36,
-   "value": 556.2,
+   "unit": 2.48,
+   "value": 111.6,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -19634,8 +20994,8 @@
    "buyerId": "b2",
    "buildId": "B-136",
    "qty": 347,
-   "unit": 12.58,
-   "value": 4365.26,
+   "unit": 2.52,
+   "value": 874.44,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -19666,8 +21026,8 @@
    "buyerId": "b2",
    "buildId": "B-136",
    "qty": 61,
-   "unit": 12.39,
-   "value": 755.79,
+   "unit": 0.11,
+   "value": 6.71,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -19698,8 +21058,8 @@
    "buyerId": "b2",
    "buildId": "B-136",
    "qty": 312,
-   "unit": 22.37,
-   "value": 6979.44,
+   "unit": 0.3,
+   "value": 93.6,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -19730,8 +21090,8 @@
    "buyerId": "b3",
    "buildId": "B-136",
    "qty": 83,
-   "unit": 20.75,
-   "value": 1722.25,
+   "unit": 3.25,
+   "value": 269.75,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -19762,8 +21122,8 @@
    "buyerId": "b4",
    "buildId": "B-136",
    "qty": 400,
-   "unit": 7.72,
-   "value": 3088.0,
+   "unit": 0.99,
+   "value": 396.0,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 5,
@@ -20022,8 +21382,8 @@
    "buyerId": "b2",
    "buildId": "B-137",
    "qty": 398,
-   "unit": 9.49,
-   "value": 3777.02,
+   "unit": 2.01,
+   "value": 799.98,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -20054,8 +21414,8 @@
    "buyerId": "b2",
    "buildId": "B-137",
    "qty": 72,
-   "unit": 24.28,
-   "value": 1748.16,
+   "unit": 5.76,
+   "value": 414.72,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -20086,8 +21446,8 @@
    "buyerId": "b2",
    "buildId": "B-137",
    "qty": 386,
-   "unit": 20.7,
-   "value": 7990.2,
+   "unit": 4.46,
+   "value": 1721.56,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -20118,8 +21478,8 @@
    "buyerId": "b3",
    "buildId": "B-137",
    "qty": 105,
-   "unit": 16.23,
-   "value": 1704.15,
+   "unit": 0.16,
+   "value": 16.8,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -20150,8 +21510,8 @@
    "buyerId": "b2",
    "buildId": "B-137",
    "qty": 406,
-   "unit": 28.52,
-   "value": 11579.12,
+   "unit": 0.56,
+   "value": 227.36,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -20182,8 +21542,8 @@
    "buyerId": "b3",
    "buildId": "B-137",
    "qty": 312,
-   "unit": 12.98,
-   "value": 4049.76,
+   "unit": 0.11,
+   "value": 34.32,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -20214,8 +21574,8 @@
    "buyerId": "b3",
    "buildId": "B-137",
    "qty": 40,
-   "unit": 20.93,
-   "value": 837.2,
+   "unit": 3.28,
+   "value": 131.2,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -20246,8 +21606,8 @@
    "buyerId": "b4",
    "buildId": "B-137",
    "qty": 134,
-   "unit": 24.33,
-   "value": 3260.22,
+   "unit": 4.05,
+   "value": 542.7,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 6,
@@ -20534,8 +21894,8 @@
    "buyerId": "b2",
    "buildId": "B-138",
    "qty": 97,
-   "unit": 8.71,
-   "value": 844.87,
+   "unit": 1.91,
+   "value": 185.27,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -20566,8 +21926,8 @@
    "buyerId": "b2",
    "buildId": "B-138",
    "qty": 436,
-   "unit": 7.11,
-   "value": 3099.96,
+   "unit": 1.71,
+   "value": 745.56,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -20598,8 +21958,8 @@
    "buyerId": "b2",
    "buildId": "B-138",
    "qty": 388,
-   "unit": 8.07,
-   "value": 3131.16,
+   "unit": 1.85,
+   "value": 717.8,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -20630,8 +21990,8 @@
    "buyerId": "b3",
    "buildId": "B-138",
    "qty": 90,
-   "unit": 7.52,
-   "value": 676.8,
+   "unit": 0.06,
+   "value": 5.4,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -20662,8 +22022,8 @@
    "buyerId": "b2",
    "buildId": "B-138",
    "qty": 86,
-   "unit": 21.11,
-   "value": 1815.46,
+   "unit": 0.27,
+   "value": 23.22,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 4,
@@ -20694,8 +22054,8 @@
    "buyerId": "b4",
    "buildId": "B-138",
    "qty": 265,
-   "unit": 7.15,
-   "value": 1894.75,
+   "unit": 1.15,
+   "value": 304.75,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -20726,8 +22086,8 @@
    "buyerId": "b1",
    "buildId": "B-138",
    "qty": 50,
-   "unit": 23.55,
-   "value": 1177.5,
+   "unit": 3.78,
+   "value": 189.0,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -20982,8 +22342,8 @@
    "buyerId": "b2",
    "buildId": "B-139",
    "qty": 51,
-   "unit": 9.99,
-   "value": 509.49,
+   "unit": 2.09,
+   "value": 106.59,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 6,
@@ -21014,8 +22374,8 @@
    "buyerId": "b2",
    "buildId": "B-139",
    "qty": 45,
-   "unit": 22.03,
-   "value": 991.35,
+   "unit": 4.93,
+   "value": 221.85,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -21046,8 +22406,8 @@
    "buyerId": "b2",
    "buildId": "B-139",
    "qty": 333,
-   "unit": 8.62,
-   "value": 2870.46,
+   "unit": 1.89,
+   "value": 629.37,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -21078,8 +22438,8 @@
    "buyerId": "b2",
    "buildId": "B-139",
    "qty": 306,
-   "unit": 22.98,
-   "value": 7031.88,
+   "unit": 0.32,
+   "value": 97.92,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -21110,8 +22470,8 @@
    "buyerId": "b2",
    "buildId": "B-139",
    "qty": 51,
-   "unit": 14.23,
-   "value": 725.73,
+   "unit": 0.12,
+   "value": 6.12,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -21142,8 +22502,8 @@
    "buyerId": "b2",
    "buildId": "B-139",
    "qty": 69,
-   "unit": 6.36,
-   "value": 438.84,
+   "unit": 0.05,
+   "value": 3.45,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -21174,8 +22534,8 @@
    "buyerId": "b3",
    "buildId": "B-139",
    "qty": 196,
-   "unit": 16.29,
-   "value": 3192.84,
+   "unit": 2.33,
+   "value": 456.68,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -21206,8 +22566,8 @@
    "buyerId": "b4",
    "buildId": "B-139",
    "qty": 73,
-   "unit": 24.36,
-   "value": 1778.28,
+   "unit": 4.12,
+   "value": 300.76,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -21498,8 +22858,8 @@
    "buyerId": "b2",
    "buildId": "B-140",
    "qty": 98,
-   "unit": 23.82,
-   "value": 2334.36,
+   "unit": 5.65,
+   "value": 553.7,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -21530,8 +22890,8 @@
    "buyerId": "b2",
    "buildId": "B-140",
    "qty": 178,
-   "unit": 20.9,
-   "value": 3720.2,
+   "unit": 4.51,
+   "value": 802.78,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -21562,8 +22922,8 @@
    "buyerId": "b2",
    "buildId": "B-140",
    "qty": 128,
-   "unit": 23.95,
-   "value": 3065.6,
+   "unit": 5.62,
+   "value": 719.36,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -21594,8 +22954,8 @@
    "buyerId": "b3",
    "buildId": "B-140",
    "qty": 102,
-   "unit": 14.58,
-   "value": 1487.16,
+   "unit": 0.14,
+   "value": 14.28,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -21626,8 +22986,8 @@
    "buyerId": "b2",
    "buildId": "B-140",
    "qty": 347,
-   "unit": 23.32,
-   "value": 8092.04,
+   "unit": 0.33,
+   "value": 114.51,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -21658,8 +23018,8 @@
    "buyerId": "b3",
    "buildId": "B-140",
    "qty": 655,
-   "unit": 17.23,
-   "value": 11285.65,
+   "unit": 2.47,
+   "value": 1617.85,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -21690,8 +23050,8 @@
    "buyerId": "b4",
    "buildId": "B-140",
    "qty": 399,
-   "unit": 21.81,
-   "value": 8702.19,
+   "unit": 3.38,
+   "value": 1348.62,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 5,
@@ -21946,8 +23306,8 @@
    "buyerId": "b2",
    "buildId": "B-141",
    "qty": 106,
-   "unit": 8.67,
-   "value": 919.02,
+   "unit": 1.9,
+   "value": 201.4,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -21978,8 +23338,8 @@
    "buyerId": "b2",
    "buildId": "B-141",
    "qty": 211,
-   "unit": 9.77,
-   "value": 2061.47,
+   "unit": 2.07,
+   "value": 436.77,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -22010,8 +23370,8 @@
    "buyerId": "b2",
    "buildId": "B-141",
    "qty": 197,
-   "unit": 26.67,
-   "value": 5253.99,
+   "unit": 6.77,
+   "value": 1333.69,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -22042,8 +23402,8 @@
    "buyerId": "b2",
    "buildId": "B-141",
    "qty": 585,
-   "unit": 8.11,
-   "value": 4744.35,
+   "unit": 0.07,
+   "value": 40.95,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -22074,8 +23434,8 @@
    "buyerId": "b3",
    "buildId": "B-141",
    "qty": 67,
-   "unit": 23.95,
-   "value": 1604.65,
+   "unit": 0.37,
+   "value": 24.79,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -22106,8 +23466,8 @@
    "buyerId": "b2",
    "buildId": "B-141",
    "qty": 106,
-   "unit": 14.92,
-   "value": 1581.52,
+   "unit": 0.14,
+   "value": 14.84,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -22138,8 +23498,8 @@
    "buyerId": "b3",
    "buildId": "B-141",
    "qty": 101,
-   "unit": 18.12,
-   "value": 1830.12,
+   "unit": 2.64,
+   "value": 266.64,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -22170,8 +23530,8 @@
    "buyerId": "b4",
    "buildId": "B-141",
    "qty": 78,
-   "unit": 24.1,
-   "value": 1879.8,
+   "unit": 4.08,
+   "value": 318.24,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 3,
@@ -22462,8 +23822,8 @@
    "buyerId": "b2",
    "buildId": "B-142",
    "qty": 203,
-   "unit": 23.85,
-   "value": 4841.55,
+   "unit": 5.75,
+   "value": 1167.25,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -22494,8 +23854,8 @@
    "buyerId": "b2",
    "buildId": "B-142",
    "qty": 186,
-   "unit": 19.87,
-   "value": 3695.82,
+   "unit": 4.29,
+   "value": 797.94,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -22526,8 +23886,8 @@
    "buyerId": "b2",
    "buildId": "B-142",
    "qty": 626,
-   "unit": 12.71,
-   "value": 7956.46,
+   "unit": 2.55,
+   "value": 1596.3,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -22558,8 +23918,8 @@
    "buyerId": "b2",
    "buildId": "B-142",
    "qty": 143,
-   "unit": 15.09,
-   "value": 2157.87,
+   "unit": 0.14,
+   "value": 20.02,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -22590,8 +23950,8 @@
    "buyerId": "b3",
    "buildId": "B-142",
    "qty": 76,
-   "unit": 20.84,
-   "value": 1583.84,
+   "unit": 0.26,
+   "value": 19.76,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -22622,8 +23982,8 @@
    "buyerId": "b3",
    "buildId": "B-142",
    "qty": 133,
-   "unit": 27.57,
-   "value": 3666.81,
+   "unit": 5.5,
+   "value": 731.5,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -22654,8 +24014,8 @@
    "buyerId": "b4",
    "buildId": "B-142",
    "qty": 418,
-   "unit": 18.41,
-   "value": 7695.38,
+   "unit": 2.45,
+   "value": 1024.1,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -22910,8 +24270,8 @@
    "buyerId": "b2",
    "buildId": "B-143",
    "qty": 397,
-   "unit": 9.52,
-   "value": 3779.44,
+   "unit": 2.02,
+   "value": 801.94,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -22942,8 +24302,8 @@
    "buyerId": "b2",
    "buildId": "B-143",
    "qty": 192,
-   "unit": 9.71,
-   "value": 1864.32,
+   "unit": 2.06,
+   "value": 395.52,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -22974,8 +24334,8 @@
    "buyerId": "b2",
    "buildId": "B-143",
    "qty": 57,
-   "unit": 9.76,
-   "value": 556.32,
+   "unit": 2.07,
+   "value": 117.99,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -23006,8 +24366,8 @@
    "buyerId": "b2",
    "buildId": "B-143",
    "qty": 40,
-   "unit": 23.97,
-   "value": 958.8,
+   "unit": 0.37,
+   "value": 14.8,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -23038,8 +24398,8 @@
    "buyerId": "b2",
    "buildId": "B-143",
    "qty": 55,
-   "unit": 11.36,
-   "value": 624.8,
+   "unit": 0.1,
+   "value": 5.5,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -23070,8 +24430,8 @@
    "buyerId": "b2",
    "buildId": "B-143",
    "qty": 64,
-   "unit": 19.49,
-   "value": 1247.36,
+   "unit": 0.23,
+   "value": 14.72,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -23102,8 +24462,8 @@
    "buyerId": "b3",
    "buildId": "B-143",
    "qty": 62,
-   "unit": 10.38,
-   "value": 643.56,
+   "unit": 1.48,
+   "value": 91.76,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -23134,8 +24494,8 @@
    "buyerId": "b4",
    "buildId": "B-143",
    "qty": 64,
-   "unit": 7.79,
-   "value": 498.56,
+   "unit": 1.0,
+   "value": 64.0,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 4,
@@ -23422,8 +24782,8 @@
    "buyerId": "b2",
    "buildId": "B-144",
    "qty": 411,
-   "unit": 21.95,
-   "value": 9021.45,
+   "unit": 4.9,
+   "value": 2013.9,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 7,
@@ -23454,8 +24814,8 @@
    "buyerId": "b2",
    "buildId": "B-144",
    "qty": 75,
-   "unit": 22.44,
-   "value": 1683.0,
+   "unit": 5.02,
+   "value": 376.5,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -23486,8 +24846,8 @@
    "buyerId": "b2",
    "buildId": "B-144",
    "qty": 314,
-   "unit": 9.78,
-   "value": 3070.92,
+   "unit": 2.07,
+   "value": 649.98,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -23518,8 +24878,8 @@
    "buyerId": "b2",
    "buildId": "B-144",
    "qty": 82,
-   "unit": 8.3,
-   "value": 680.6,
+   "unit": 0.07,
+   "value": 5.74,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -23550,8 +24910,8 @@
    "buyerId": "b2",
    "buildId": "B-144",
    "qty": 110,
-   "unit": 6.3,
-   "value": 693.0,
+   "unit": 0.05,
+   "value": 5.5,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -23582,8 +24942,8 @@
    "buyerId": "b4",
    "buildId": "B-144",
    "qty": 242,
-   "unit": 27.51,
-   "value": 6657.42,
+   "unit": 5.48,
+   "value": 1326.16,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -23614,8 +24974,8 @@
    "buyerId": "b4",
    "buildId": "B-144",
    "qty": 332,
-   "unit": 7.48,
-   "value": 2483.36,
+   "unit": 0.96,
+   "value": 318.72,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 3,
@@ -23870,8 +25230,8 @@
    "buyerId": "b2",
    "buildId": "B-145",
    "qty": 275,
-   "unit": 7.75,
-   "value": 2131.25,
+   "unit": 1.81,
+   "value": 497.75,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -23902,8 +25262,8 @@
    "buyerId": "b2",
    "buildId": "B-145",
    "qty": 166,
-   "unit": 20.03,
-   "value": 3324.98,
+   "unit": 4.32,
+   "value": 717.12,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -23934,8 +25294,8 @@
    "buyerId": "b2",
    "buildId": "B-145",
    "qty": 635,
-   "unit": 12.66,
-   "value": 8039.1,
+   "unit": 2.55,
+   "value": 1619.25,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -23966,8 +25326,8 @@
    "buyerId": "b3",
    "buildId": "B-145",
    "qty": 218,
-   "unit": 22.46,
-   "value": 4896.28,
+   "unit": 0.3,
+   "value": 65.4,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -23998,8 +25358,8 @@
    "buyerId": "b2",
    "buildId": "B-145",
    "qty": 81,
-   "unit": 13.07,
-   "value": 1058.67,
+   "unit": 0.11,
+   "value": 8.91,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -24030,8 +25390,8 @@
    "buyerId": "b2",
    "buildId": "B-145",
    "qty": 124,
-   "unit": 14.81,
-   "value": 1836.44,
+   "unit": 0.14,
+   "value": 17.36,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -24062,8 +25422,8 @@
    "buyerId": "b3",
    "buildId": "B-145",
    "qty": 280,
-   "unit": 10.22,
-   "value": 2861.6,
+   "unit": 1.46,
+   "value": 408.8,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -24094,8 +25454,8 @@
    "buyerId": "b1",
    "buildId": "B-145",
    "qty": 146,
-   "unit": 22.87,
-   "value": 3339.02,
+   "unit": 3.7,
+   "value": 540.2,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -24382,8 +25742,8 @@
    "buyerId": "b2",
    "buildId": "B-146",
    "qty": 99,
-   "unit": 9.9,
-   "value": 980.1,
+   "unit": 2.07,
+   "value": 204.93,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 7,
@@ -24414,8 +25774,8 @@
    "buyerId": "b2",
    "buildId": "B-146",
    "qty": 214,
-   "unit": 23.53,
-   "value": 5035.42,
+   "unit": 5.52,
+   "value": 1181.28,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -24446,8 +25806,8 @@
    "buyerId": "b2",
    "buildId": "B-146",
    "qty": 277,
-   "unit": 7.2,
-   "value": 1994.4,
+   "unit": 1.73,
+   "value": 479.21,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -24478,8 +25838,8 @@
    "buyerId": "b3",
    "buildId": "B-146",
    "qty": 266,
-   "unit": 24.02,
-   "value": 6389.32,
+   "unit": 0.37,
+   "value": 98.42,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 4,
@@ -24510,8 +25870,8 @@
    "buyerId": "b2",
    "buildId": "B-146",
    "qty": 370,
-   "unit": 6.5,
-   "value": 2405.0,
+   "unit": 0.06,
+   "value": 22.2,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -24542,8 +25902,8 @@
    "buyerId": "b4",
    "buildId": "B-146",
    "qty": 164,
-   "unit": 16.57,
-   "value": 2717.48,
+   "unit": 2.37,
+   "value": 388.68,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -24574,8 +25934,8 @@
    "buyerId": "b4",
    "buildId": "B-146",
    "qty": 45,
-   "unit": 23.44,
-   "value": 1054.8,
+   "unit": 3.9,
+   "value": 175.5,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 4,
@@ -24830,8 +26190,8 @@
    "buyerId": "b2",
    "buildId": "B-147",
    "qty": 370,
-   "unit": 10.01,
-   "value": 3703.7,
+   "unit": 2.1,
+   "value": 777.0,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 6,
@@ -24862,8 +26222,8 @@
    "buyerId": "b2",
    "buildId": "B-147",
    "qty": 120,
-   "unit": 25.72,
-   "value": 3086.4,
+   "unit": 6.53,
+   "value": 783.6,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -24894,8 +26254,8 @@
    "buyerId": "b2",
    "buildId": "B-147",
    "qty": 335,
-   "unit": 12.25,
-   "value": 4103.75,
+   "unit": 2.46,
+   "value": 824.1,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -24926,8 +26286,8 @@
    "buyerId": "b2",
    "buildId": "B-147",
    "qty": 553,
-   "unit": 7.5,
-   "value": 4147.5,
+   "unit": 0.06,
+   "value": 33.18,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -24958,8 +26318,8 @@
    "buyerId": "b3",
    "buildId": "B-147",
    "qty": 621,
-   "unit": 22.46,
-   "value": 13947.66,
+   "unit": 0.31,
+   "value": 192.51,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -24990,8 +26350,8 @@
    "buyerId": "b3",
    "buildId": "B-147",
    "qty": 210,
-   "unit": 21.88,
-   "value": 4594.8,
+   "unit": 0.28,
+   "value": 58.8,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 8,
@@ -25022,8 +26382,8 @@
    "buyerId": "b3",
    "buildId": "B-147",
    "qty": 156,
-   "unit": 18.99,
-   "value": 2962.44,
+   "unit": 2.86,
+   "value": 446.16,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -25054,8 +26414,8 @@
    "buyerId": "b1",
    "buildId": "B-147",
    "qty": 375,
-   "unit": 23.88,
-   "value": 8955.0,
+   "unit": 3.86,
+   "value": 1447.5,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 8,
@@ -25342,8 +26702,8 @@
    "buyerId": "b2",
    "buildId": "B-148",
    "qty": 484,
-   "unit": 21.16,
-   "value": 10241.44,
+   "unit": 4.72,
+   "value": 2284.48,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 6,
@@ -25374,8 +26734,8 @@
    "buyerId": "b2",
    "buildId": "B-148",
    "qty": 108,
-   "unit": 22.14,
-   "value": 2391.12,
+   "unit": 4.94,
+   "value": 533.52,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 5,
@@ -25406,8 +26766,8 @@
    "buyerId": "b2",
    "buildId": "B-148",
    "qty": 263,
-   "unit": 22.08,
-   "value": 5807.04,
+   "unit": 4.94,
+   "value": 1299.22,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -25438,8 +26798,8 @@
    "buyerId": "b3",
    "buildId": "B-148",
    "qty": 483,
-   "unit": 22.54,
-   "value": 10886.82,
+   "unit": 0.32,
+   "value": 154.56,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -25470,8 +26830,8 @@
    "buyerId": "b2",
    "buildId": "B-148",
    "qty": 548,
-   "unit": 11.07,
-   "value": 6066.36,
+   "unit": 0.09,
+   "value": 49.32,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -25502,8 +26862,8 @@
    "buyerId": "b3",
    "buildId": "B-148",
    "qty": 56,
-   "unit": 21.3,
-   "value": 1192.8,
+   "unit": 3.34,
+   "value": 187.04,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -25534,8 +26894,8 @@
    "buyerId": "b4",
    "buildId": "B-148",
    "qty": 478,
-   "unit": 22.55,
-   "value": 10778.9,
+   "unit": 3.5,
+   "value": 1673.0,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -25790,8 +27150,8 @@
    "buyerId": "b2",
    "buildId": "B-149",
    "qty": 541,
-   "unit": 9.88,
-   "value": 5345.08,
+   "unit": 2.09,
+   "value": 1130.69,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -25822,8 +27182,8 @@
    "buyerId": "b2",
    "buildId": "B-149",
    "qty": 53,
-   "unit": 21.34,
-   "value": 1131.02,
+   "unit": 4.78,
+   "value": 253.34,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -25854,8 +27214,8 @@
    "buyerId": "b2",
    "buildId": "B-149",
    "qty": 177,
-   "unit": 12.02,
-   "value": 2127.54,
+   "unit": 2.44,
+   "value": 431.88,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -25886,8 +27246,8 @@
    "buyerId": "b2",
    "buildId": "B-149",
    "qty": 50,
-   "unit": 11.36,
-   "value": 568.0,
+   "unit": 0.1,
+   "value": 5.0,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -25918,8 +27278,8 @@
    "buyerId": "b3",
    "buildId": "B-149",
    "qty": 302,
-   "unit": 11.21,
-   "value": 3385.42,
+   "unit": 0.09,
+   "value": 27.18,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -25950,8 +27310,8 @@
    "buyerId": "b3",
    "buildId": "B-149",
    "qty": 483,
-   "unit": 6.35,
-   "value": 3067.05,
+   "unit": 0.05,
+   "value": 24.15,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -25982,8 +27342,8 @@
    "buyerId": "b4",
    "buildId": "B-149",
    "qty": 48,
-   "unit": 21.17,
-   "value": 1016.16,
+   "unit": 3.32,
+   "value": 159.36,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -26014,8 +27374,8 @@
    "buyerId": "b1",
    "buildId": "B-149",
    "qty": 441,
-   "unit": 22.99,
-   "value": 10138.59,
+   "unit": 3.69,
+   "value": 1627.29,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 8,
@@ -26302,8 +27662,8 @@
    "buyerId": "b2",
    "buildId": "B-150",
    "qty": 41,
-   "unit": 10.24,
-   "value": 419.84,
+   "unit": 2.15,
+   "value": 88.15,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 6,
@@ -26334,8 +27694,8 @@
    "buyerId": "b2",
    "buildId": "B-150",
    "qty": 111,
-   "unit": 26.11,
-   "value": 2898.21,
+   "unit": 6.63,
+   "value": 735.93,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -26366,8 +27726,8 @@
    "buyerId": "b2",
    "buildId": "B-150",
    "qty": 230,
-   "unit": 8.8,
-   "value": 2024.0,
+   "unit": 1.93,
+   "value": 443.9,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -26398,8 +27758,8 @@
    "buyerId": "b3",
    "buildId": "B-150",
    "qty": 117,
-   "unit": 6.63,
-   "value": 775.71,
+   "unit": 0.06,
+   "value": 7.02,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -26430,8 +27790,8 @@
    "buyerId": "b2",
    "buildId": "B-150",
    "qty": 79,
-   "unit": 24.19,
-   "value": 1911.01,
+   "unit": 0.37,
+   "value": 29.23,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -26462,8 +27822,8 @@
    "buyerId": "b4",
    "buildId": "B-150",
    "qty": 115,
-   "unit": 7.23,
-   "value": 831.45,
+   "unit": 1.16,
+   "value": 133.4,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -26494,8 +27854,8 @@
    "buyerId": "b4",
    "buildId": "B-150",
    "qty": 317,
-   "unit": 18.03,
-   "value": 5715.51,
+   "unit": 2.38,
+   "value": 754.46,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 5,
@@ -26750,8 +28110,8 @@
    "buyerId": "b2",
    "buildId": "B-151",
    "qty": 604,
-   "unit": 11.63,
-   "value": 7024.52,
+   "unit": 2.36,
+   "value": 1425.44,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -26782,8 +28142,8 @@
    "buyerId": "b2",
    "buildId": "B-151",
    "qty": 83,
-   "unit": 23.74,
-   "value": 1970.42,
+   "unit": 5.57,
+   "value": 462.31,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -26814,8 +28174,8 @@
    "buyerId": "b2",
    "buildId": "B-151",
    "qty": 166,
-   "unit": 12.31,
-   "value": 2043.46,
+   "unit": 2.47,
+   "value": 410.02,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -26846,8 +28206,8 @@
    "buyerId": "b2",
    "buildId": "B-151",
    "qty": 86,
-   "unit": 22.29,
-   "value": 1916.94,
+   "unit": 0.3,
+   "value": 25.8,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -26878,8 +28238,8 @@
    "buyerId": "b2",
    "buildId": "B-151",
    "qty": 77,
-   "unit": 20.44,
-   "value": 1573.88,
+   "unit": 0.24,
+   "value": 18.48,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -26910,8 +28270,8 @@
    "buyerId": "b3",
    "buildId": "B-151",
    "qty": 163,
-   "unit": 15.13,
-   "value": 2466.19,
+   "unit": 0.14,
+   "value": 22.82,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -26942,8 +28302,8 @@
    "buyerId": "b4",
    "buildId": "B-151",
    "qty": 419,
-   "unit": 20.65,
-   "value": 8652.35,
+   "unit": 3.24,
+   "value": 1357.56,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -26974,8 +28334,8 @@
    "buyerId": "b1",
    "buildId": "B-151",
    "qty": 45,
-   "unit": 7.5,
-   "value": 337.5,
+   "unit": 0.97,
+   "value": 43.65,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 7,
@@ -27262,8 +28622,8 @@
    "buyerId": "b2",
    "buildId": "B-152",
    "qty": 41,
-   "unit": 14.45,
-   "value": 592.45,
+   "unit": 2.89,
+   "value": 118.49,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -27294,8 +28654,8 @@
    "buyerId": "b2",
    "buildId": "B-152",
    "qty": 286,
-   "unit": 25.84,
-   "value": 7390.24,
+   "unit": 6.56,
+   "value": 1876.16,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -27326,8 +28686,8 @@
    "buyerId": "b2",
    "buildId": "B-152",
    "qty": 446,
-   "unit": 8.72,
-   "value": 3889.12,
+   "unit": 1.91,
+   "value": 851.86,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -27358,8 +28718,8 @@
    "buyerId": "b3",
    "buildId": "B-152",
    "qty": 118,
-   "unit": 11.37,
-   "value": 1341.66,
+   "unit": 0.1,
+   "value": 11.8,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -27390,8 +28750,8 @@
    "buyerId": "b2",
    "buildId": "B-152",
    "qty": 520,
-   "unit": 11.61,
-   "value": 6037.2,
+   "unit": 0.1,
+   "value": 52.0,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -27422,8 +28782,8 @@
    "buyerId": "b4",
    "buildId": "B-152",
    "qty": 240,
-   "unit": 9.92,
-   "value": 2380.8,
+   "unit": 1.42,
+   "value": 340.8,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -27454,8 +28814,8 @@
    "buyerId": "b4",
    "buildId": "B-152",
    "qty": 53,
-   "unit": 20.57,
-   "value": 1090.21,
+   "unit": 2.98,
+   "value": 157.94,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -27710,8 +29070,8 @@
    "buyerId": "b2",
    "buildId": "B-153",
    "qty": 73,
-   "unit": 12.1,
-   "value": 883.3,
+   "unit": 2.43,
+   "value": 177.39,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -27742,8 +29102,8 @@
    "buyerId": "b2",
    "buildId": "B-153",
    "qty": 333,
-   "unit": 20.16,
-   "value": 6713.28,
+   "unit": 4.35,
+   "value": 1448.55,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -27774,8 +29134,8 @@
    "buyerId": "b2",
    "buildId": "B-153",
    "qty": 104,
-   "unit": 7.66,
-   "value": 796.64,
+   "unit": 1.76,
+   "value": 183.04,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -27806,8 +29166,8 @@
    "buyerId": "b3",
    "buildId": "B-153",
    "qty": 376,
-   "unit": 15.74,
-   "value": 5918.24,
+   "unit": 0.16,
+   "value": 60.16,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -27838,8 +29198,8 @@
    "buyerId": "b2",
    "buildId": "B-153",
    "qty": 453,
-   "unit": 20.3,
-   "value": 9195.9,
+   "unit": 0.23,
+   "value": 104.19,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -27870,8 +29230,8 @@
    "buyerId": "b2",
    "buildId": "B-153",
    "qty": 178,
-   "unit": 23.01,
-   "value": 4095.78,
+   "unit": 0.32,
+   "value": 56.96,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 3,
@@ -27902,8 +29262,8 @@
    "buyerId": "b4",
    "buildId": "B-153",
    "qty": 49,
-   "unit": 9.92,
-   "value": 486.08,
+   "unit": 1.42,
+   "value": 69.58,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -27934,8 +29294,8 @@
    "buyerId": "b4",
    "buildId": "B-153",
    "qty": 193,
-   "unit": 22.82,
-   "value": 4404.26,
+   "unit": 3.69,
+   "value": 712.17,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -28222,8 +29582,8 @@
    "buyerId": "b2",
    "buildId": "B-154",
    "qty": 149,
-   "unit": 20.48,
-   "value": 3051.52,
+   "unit": 4.42,
+   "value": 658.58,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -28254,8 +29614,8 @@
    "buyerId": "b2",
    "buildId": "B-154",
    "qty": 376,
-   "unit": 12.06,
-   "value": 4534.56,
+   "unit": 2.44,
+   "value": 917.44,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -28286,8 +29646,8 @@
    "buyerId": "b2",
    "buildId": "B-154",
    "qty": 103,
-   "unit": 19.79,
-   "value": 2038.37,
+   "unit": 4.27,
+   "value": 439.81,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -28318,8 +29678,8 @@
    "buyerId": "b3",
    "buildId": "B-154",
    "qty": 105,
-   "unit": 22.62,
-   "value": 2375.1,
+   "unit": 0.3,
+   "value": 31.5,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -28350,8 +29710,8 @@
    "buyerId": "b3",
    "buildId": "B-154",
    "qty": 49,
-   "unit": 22.86,
-   "value": 1120.14,
+   "unit": 0.31,
+   "value": 15.19,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -28382,8 +29742,8 @@
    "buyerId": "b4",
    "buildId": "B-154",
    "qty": 410,
-   "unit": 7.06,
-   "value": 2894.6,
+   "unit": 1.13,
+   "value": 463.3,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -28414,8 +29774,8 @@
    "buyerId": "b4",
    "buildId": "B-154",
    "qty": 216,
-   "unit": 23.51,
-   "value": 5078.16,
+   "unit": 3.91,
+   "value": 844.56,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 5,
@@ -28670,8 +30030,8 @@
    "buyerId": "b2",
    "buildId": "B-155",
    "qty": 44,
-   "unit": 7.53,
-   "value": 331.32,
+   "unit": 1.76,
+   "value": 77.44,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -28702,8 +30062,8 @@
    "buyerId": "b2",
    "buildId": "B-155",
    "qty": 94,
-   "unit": 20.63,
-   "value": 1939.22,
+   "unit": 4.45,
+   "value": 418.3,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -28734,8 +30094,8 @@
    "buyerId": "b2",
    "buildId": "B-155",
    "qty": 116,
-   "unit": 20.12,
-   "value": 2333.92,
+   "unit": 4.34,
+   "value": 503.44,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -28766,8 +30126,8 @@
    "buyerId": "b3",
    "buildId": "B-155",
    "qty": 352,
-   "unit": 15.22,
-   "value": 5357.44,
+   "unit": 0.14,
+   "value": 49.28,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -28798,8 +30158,8 @@
    "buyerId": "b3",
    "buildId": "B-155",
    "qty": 481,
-   "unit": 15.92,
-   "value": 7657.52,
+   "unit": 0.16,
+   "value": 76.96,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -28830,8 +30190,8 @@
    "buyerId": "b3",
    "buildId": "B-155",
    "qty": 115,
-   "unit": 22.52,
-   "value": 2589.8,
+   "unit": 0.32,
+   "value": 36.8,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -28862,8 +30222,8 @@
    "buyerId": "b3",
    "buildId": "B-155",
    "qty": 301,
-   "unit": 19.17,
-   "value": 5770.17,
+   "unit": 2.89,
+   "value": 869.89,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -28894,8 +30254,8 @@
    "buyerId": "b4",
    "buildId": "B-155",
    "qty": 57,
-   "unit": 7.82,
-   "value": 445.74,
+   "unit": 1.0,
+   "value": 57.0,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 4,
@@ -29182,8 +30542,8 @@
    "buyerId": "b2",
    "buildId": "B-156",
    "qty": 602,
-   "unit": 21.47,
-   "value": 12924.94,
+   "unit": 4.79,
+   "value": 2883.58,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 3,
@@ -29214,8 +30574,8 @@
    "buyerId": "b2",
    "buildId": "B-156",
    "qty": 92,
-   "unit": 23.66,
-   "value": 2176.72,
+   "unit": 5.55,
+   "value": 510.6,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -29246,8 +30606,8 @@
    "buyerId": "b2",
    "buildId": "B-156",
    "qty": 82,
-   "unit": 21.32,
-   "value": 1748.24,
+   "unit": 4.76,
+   "value": 390.32,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 5,
@@ -29278,8 +30638,8 @@
    "buyerId": "b3",
    "buildId": "B-156",
    "qty": 51,
-   "unit": 11.33,
-   "value": 577.83,
+   "unit": 0.09,
+   "value": 4.59,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -29310,8 +30670,8 @@
    "buyerId": "b3",
    "buildId": "B-156",
    "qty": 239,
-   "unit": 13.46,
-   "value": 3216.94,
+   "unit": 0.12,
+   "value": 28.68,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 8,
@@ -29342,8 +30702,8 @@
    "buyerId": "b3",
    "buildId": "B-156",
    "qty": 444,
-   "unit": 17.31,
-   "value": 7685.64,
+   "unit": 2.52,
+   "value": 1118.88,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -29374,8 +30734,8 @@
    "buyerId": "b4",
    "buildId": "B-156",
    "qty": 172,
-   "unit": 23.36,
-   "value": 4017.92,
+   "unit": 3.89,
+   "value": 669.08,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 4,
@@ -29630,8 +30990,8 @@
    "buyerId": "b2",
    "buildId": "B-157",
    "qty": 56,
-   "unit": 11.5,
-   "value": 644.0,
+   "unit": 2.33,
+   "value": 130.48,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -29662,8 +31022,8 @@
    "buyerId": "b2",
    "buildId": "B-157",
    "qty": 73,
-   "unit": 7.92,
-   "value": 578.16,
+   "unit": 1.82,
+   "value": 132.86,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -29694,8 +31054,8 @@
    "buyerId": "b2",
    "buildId": "B-157",
    "qty": 433,
-   "unit": 21.89,
-   "value": 9478.37,
+   "unit": 4.9,
+   "value": 2121.7,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -29726,8 +31086,8 @@
    "buyerId": "b3",
    "buildId": "B-157",
    "qty": 248,
-   "unit": 11.54,
-   "value": 2861.92,
+   "unit": 0.1,
+   "value": 24.8,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -29758,8 +31118,8 @@
    "buyerId": "b2",
    "buildId": "B-157",
    "qty": 391,
-   "unit": 7.45,
-   "value": 2912.95,
+   "unit": 0.06,
+   "value": 23.46,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -29790,8 +31150,8 @@
    "buyerId": "b3",
    "buildId": "B-157",
    "qty": 111,
-   "unit": 27.66,
-   "value": 3070.26,
+   "unit": 0.55,
+   "value": 61.05,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -29822,8 +31182,8 @@
    "buyerId": "b3",
    "buildId": "B-157",
    "qty": 182,
-   "unit": 16.79,
-   "value": 3055.78,
+   "unit": 2.41,
+   "value": 438.62,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -29854,8 +31214,8 @@
    "buyerId": "b4",
    "buildId": "B-157",
    "qty": 130,
-   "unit": 7.57,
-   "value": 984.1,
+   "unit": 0.98,
+   "value": 127.4,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 8,
@@ -30142,8 +31502,8 @@
    "buyerId": "b2",
    "buildId": "B-158",
    "qty": 365,
-   "unit": 12.15,
-   "value": 4434.75,
+   "unit": 2.44,
+   "value": 890.6,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -30174,8 +31534,8 @@
    "buyerId": "b2",
    "buildId": "B-158",
    "qty": 81,
-   "unit": 7.08,
-   "value": 573.48,
+   "unit": 1.69,
+   "value": 136.89,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -30206,8 +31566,8 @@
    "buyerId": "b2",
    "buildId": "B-158",
    "qty": 180,
-   "unit": 12.47,
-   "value": 2244.6,
+   "unit": 2.51,
+   "value": 451.8,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -30238,8 +31598,8 @@
    "buyerId": "b3",
    "buildId": "B-158",
    "qty": 263,
-   "unit": 22.39,
-   "value": 5888.57,
+   "unit": 0.32,
+   "value": 84.16,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -30270,8 +31630,8 @@
    "buyerId": "b2",
    "buildId": "B-158",
    "qty": 110,
-   "unit": 28.13,
-   "value": 3094.3,
+   "unit": 0.56,
+   "value": 61.6,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -30302,8 +31662,8 @@
    "buyerId": "b4",
    "buildId": "B-158",
    "qty": 284,
-   "unit": 20.53,
-   "value": 5830.52,
+   "unit": 3.22,
+   "value": 914.48,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -30334,8 +31694,8 @@
    "buyerId": "b1",
    "buildId": "B-158",
    "qty": 126,
-   "unit": 24.94,
-   "value": 3142.44,
+   "unit": 4.22,
+   "value": 531.72,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -30590,8 +31950,8 @@
    "buyerId": "b2",
    "buildId": "B-159",
    "qty": 266,
-   "unit": 8.87,
-   "value": 2359.42,
+   "unit": 1.94,
+   "value": 516.04,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -30622,8 +31982,8 @@
    "buyerId": "b2",
    "buildId": "B-159",
    "qty": 607,
-   "unit": 12.2,
-   "value": 7405.4,
+   "unit": 2.45,
+   "value": 1487.15,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -30654,8 +32014,8 @@
    "buyerId": "b2",
    "buildId": "B-159",
    "qty": 153,
-   "unit": 9.76,
-   "value": 1493.28,
+   "unit": 2.07,
+   "value": 316.71,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -30686,8 +32046,8 @@
    "buyerId": "b3",
    "buildId": "B-159",
    "qty": 267,
-   "unit": 23.26,
-   "value": 6210.42,
+   "unit": 0.34,
+   "value": 90.78,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -30718,8 +32078,8 @@
    "buyerId": "b2",
    "buildId": "B-159",
    "qty": 245,
-   "unit": 8.07,
-   "value": 1977.15,
+   "unit": 0.07,
+   "value": 17.15,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -30750,8 +32110,8 @@
    "buyerId": "b2",
    "buildId": "B-159",
    "qty": 271,
-   "unit": 22.39,
-   "value": 6067.69,
+   "unit": 0.32,
+   "value": 86.72,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -30782,8 +32142,8 @@
    "buyerId": "b4",
    "buildId": "B-159",
    "qty": 94,
-   "unit": 7.05,
-   "value": 662.7,
+   "unit": 1.13,
+   "value": 106.22,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 3,
@@ -30814,8 +32174,8 @@
    "buyerId": "b4",
    "buildId": "B-159",
    "qty": 583,
-   "unit": 23.03,
-   "value": 13426.49,
+   "unit": 3.69,
+   "value": 2151.27,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -31102,8 +32462,8 @@
    "buyerId": "b2",
    "buildId": "B-160",
    "qty": 234,
-   "unit": 22.17,
-   "value": 5187.78,
+   "unit": 4.95,
+   "value": 1158.3,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -31134,8 +32494,8 @@
    "buyerId": "b2",
    "buildId": "B-160",
    "qty": 43,
-   "unit": 9.4,
-   "value": 404.2,
+   "unit": 1.99,
+   "value": 85.57,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -31166,8 +32526,8 @@
    "buyerId": "b2",
    "buildId": "B-160",
    "qty": 107,
-   "unit": 20.8,
-   "value": 2225.6,
+   "unit": 4.49,
+   "value": 480.43,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -31198,8 +32558,8 @@
    "buyerId": "b2",
    "buildId": "B-160",
    "qty": 203,
-   "unit": 27.64,
-   "value": 5610.92,
+   "unit": 0.55,
+   "value": 111.65,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -31230,8 +32590,8 @@
    "buyerId": "b2",
    "buildId": "B-160",
    "qty": 260,
-   "unit": 11.9,
-   "value": 3094.0,
+   "unit": 0.1,
+   "value": 26.0,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -31262,8 +32622,8 @@
    "buyerId": "b4",
    "buildId": "B-160",
    "qty": 248,
-   "unit": 17.74,
-   "value": 4399.52,
+   "unit": 2.59,
+   "value": 642.32,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -31294,8 +32654,8 @@
    "buyerId": "b4",
    "buildId": "B-160",
    "qty": 499,
-   "unit": 20.2,
-   "value": 10079.8,
+   "unit": 2.92,
+   "value": 1457.08,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 3,
@@ -31550,8 +32910,8 @@
    "buyerId": "b2",
    "buildId": "B-161",
    "qty": 457,
-   "unit": 8.07,
-   "value": 3687.99,
+   "unit": 1.85,
+   "value": 845.45,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -31582,8 +32942,8 @@
    "buyerId": "b2",
    "buildId": "B-161",
    "qty": 462,
-   "unit": 7.92,
-   "value": 3659.04,
+   "unit": 1.82,
+   "value": 840.84,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -31614,8 +32974,8 @@
    "buyerId": "b2",
    "buildId": "B-161",
    "qty": 63,
-   "unit": 21.56,
-   "value": 1358.28,
+   "unit": 4.83,
+   "value": 304.29,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -31646,8 +33006,8 @@
    "buyerId": "b3",
    "buildId": "B-161",
    "qty": 234,
-   "unit": 11.96,
-   "value": 2798.64,
+   "unit": 0.1,
+   "value": 23.4,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -31678,8 +33038,8 @@
    "buyerId": "b3",
    "buildId": "B-161",
    "qty": 72,
-   "unit": 23.01,
-   "value": 1656.72,
+   "unit": 0.33,
+   "value": 23.76,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 4,
@@ -31710,8 +33070,8 @@
    "buyerId": "b3",
    "buildId": "B-161",
    "qty": 229,
-   "unit": 28.46,
-   "value": 6517.34,
+   "unit": 0.56,
+   "value": 128.24,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -31742,8 +33102,8 @@
    "buyerId": "b3",
    "buildId": "B-161",
    "qty": 228,
-   "unit": 16.83,
-   "value": 3837.24,
+   "unit": 2.42,
+   "value": 551.76,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -31774,8 +33134,8 @@
    "buyerId": "b1",
    "buildId": "B-161",
    "qty": 168,
-   "unit": 17.79,
-   "value": 2988.72,
+   "unit": 2.36,
+   "value": 396.48,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -32062,8 +33422,8 @@
    "buyerId": "b2",
    "buildId": "B-162",
    "qty": 147,
-   "unit": 11.43,
-   "value": 1680.21,
+   "unit": 2.32,
+   "value": 341.04,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -32094,8 +33454,8 @@
    "buyerId": "b2",
    "buildId": "B-162",
    "qty": 164,
-   "unit": 7.93,
-   "value": 1300.52,
+   "unit": 1.82,
+   "value": 298.48,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -32126,8 +33486,8 @@
    "buyerId": "b2",
    "buildId": "B-162",
    "qty": 296,
-   "unit": 7.28,
-   "value": 2154.88,
+   "unit": 1.73,
+   "value": 512.08,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -32158,8 +33518,8 @@
    "buyerId": "b2",
    "buildId": "B-162",
    "qty": 226,
-   "unit": 23.44,
-   "value": 5297.44,
+   "unit": 0.36,
+   "value": 81.36,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -32190,8 +33550,8 @@
    "buyerId": "b2",
    "buildId": "B-162",
    "qty": 91,
-   "unit": 11.87,
-   "value": 1080.17,
+   "unit": 0.1,
+   "value": 9.1,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -32222,8 +33582,8 @@
    "buyerId": "b3",
    "buildId": "B-162",
    "qty": 129,
-   "unit": 16.99,
-   "value": 2191.71,
+   "unit": 2.44,
+   "value": 314.76,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -32254,8 +33614,8 @@
    "buyerId": "b1",
    "buildId": "B-162",
    "qty": 141,
-   "unit": 7.76,
-   "value": 1094.16,
+   "unit": 0.99,
+   "value": 139.59,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 4,
@@ -32510,8 +33870,8 @@
    "buyerId": "b2",
    "buildId": "B-163",
    "qty": 49,
-   "unit": 20.15,
-   "value": 987.35,
+   "unit": 4.35,
+   "value": 213.15,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -32542,8 +33902,8 @@
    "buyerId": "b2",
    "buildId": "B-163",
    "qty": 609,
-   "unit": 11.55,
-   "value": 7033.95,
+   "unit": 2.34,
+   "value": 1425.06,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -32574,8 +33934,8 @@
    "buyerId": "b2",
    "buildId": "B-163",
    "qty": 120,
-   "unit": 12.51,
-   "value": 1501.2,
+   "unit": 2.51,
+   "value": 301.2,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -32606,8 +33966,8 @@
    "buyerId": "b2",
    "buildId": "B-163",
    "qty": 598,
-   "unit": 11.18,
-   "value": 6685.64,
+   "unit": 0.09,
+   "value": 53.82,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -32638,8 +33998,8 @@
    "buyerId": "b2",
    "buildId": "B-163",
    "qty": 256,
-   "unit": 7.42,
-   "value": 1899.52,
+   "unit": 0.06,
+   "value": 15.36,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -32670,8 +34030,8 @@
    "buyerId": "b2",
    "buildId": "B-163",
    "qty": 140,
-   "unit": 15.53,
-   "value": 2174.2,
+   "unit": 0.14,
+   "value": 19.6,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -32702,8 +34062,8 @@
    "buyerId": "b4",
    "buildId": "B-163",
    "qty": 605,
-   "unit": 20.33,
-   "value": 12299.65,
+   "unit": 3.19,
+   "value": 1929.95,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -32734,8 +34094,8 @@
    "buyerId": "b1",
    "buildId": "B-163",
    "qty": 101,
-   "unit": 7.27,
-   "value": 734.27,
+   "unit": 0.94,
+   "value": 94.94,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 4,
@@ -33022,8 +34382,8 @@
    "buyerId": "b2",
    "buildId": "B-164",
    "qty": 68,
-   "unit": 21.42,
-   "value": 1456.56,
+   "unit": 4.8,
+   "value": 326.4,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -33054,8 +34414,8 @@
    "buyerId": "b2",
    "buildId": "B-164",
    "qty": 354,
-   "unit": 7.4,
-   "value": 2619.6,
+   "unit": 1.73,
+   "value": 612.42,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -33086,8 +34446,8 @@
    "buyerId": "b2",
    "buildId": "B-164",
    "qty": 297,
-   "unit": 8.52,
-   "value": 2530.44,
+   "unit": 1.87,
+   "value": 555.39,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -33118,8 +34478,8 @@
    "buyerId": "b2",
    "buildId": "B-164",
    "qty": 63,
-   "unit": 16.05,
-   "value": 1011.15,
+   "unit": 0.16,
+   "value": 10.08,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -33150,8 +34510,8 @@
    "buyerId": "b3",
    "buildId": "B-164",
    "qty": 406,
-   "unit": 6.16,
-   "value": 2500.96,
+   "unit": 0.05,
+   "value": 20.3,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -33182,8 +34542,8 @@
    "buyerId": "b3",
    "buildId": "B-164",
    "qty": 309,
-   "unit": 10.21,
-   "value": 3154.89,
+   "unit": 1.46,
+   "value": 451.14,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -33214,8 +34574,8 @@
    "buyerId": "b1",
    "buildId": "B-164",
    "qty": 81,
-   "unit": 7.47,
-   "value": 605.07,
+   "unit": 0.95,
+   "value": 76.95,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 8,
@@ -33470,8 +34830,8 @@
    "buyerId": "b2",
    "buildId": "B-165",
    "qty": 509,
-   "unit": 26.7,
-   "value": 13590.3,
+   "unit": 6.78,
+   "value": 3451.02,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -33502,8 +34862,8 @@
    "buyerId": "b2",
    "buildId": "B-165",
    "qty": 386,
-   "unit": 26.68,
-   "value": 10298.48,
+   "unit": 6.77,
+   "value": 2613.22,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -33534,8 +34894,8 @@
    "buyerId": "b2",
    "buildId": "B-165",
    "qty": 480,
-   "unit": 24.7,
-   "value": 11856.0,
+   "unit": 5.96,
+   "value": 2860.8,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -33566,8 +34926,8 @@
    "buyerId": "b2",
    "buildId": "B-165",
    "qty": 568,
-   "unit": 11.21,
-   "value": 6367.28,
+   "unit": 0.09,
+   "value": 51.12,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -33598,8 +34958,8 @@
    "buyerId": "b3",
    "buildId": "B-165",
    "qty": 650,
-   "unit": 22.55,
-   "value": 14657.5,
+   "unit": 0.3,
+   "value": 195.0,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -33630,8 +34990,8 @@
    "buyerId": "b3",
    "buildId": "B-165",
    "qty": 341,
-   "unit": 21.51,
-   "value": 7334.91,
+   "unit": 0.27,
+   "value": 92.07,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -33662,8 +35022,8 @@
    "buyerId": "b3",
    "buildId": "B-165",
    "qty": 42,
-   "unit": 27.3,
-   "value": 1146.6,
+   "unit": 5.44,
+   "value": 228.48,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -33694,8 +35054,8 @@
    "buyerId": "b1",
    "buildId": "B-165",
    "qty": 53,
-   "unit": 23.83,
-   "value": 1262.99,
+   "unit": 3.86,
+   "value": 204.58,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 5,
@@ -33982,8 +35342,8 @@
    "buyerId": "b2",
    "buildId": "B-166",
    "qty": 360,
-   "unit": 24.32,
-   "value": 8755.2,
+   "unit": 5.86,
+   "value": 2109.6,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -34014,8 +35374,8 @@
    "buyerId": "b2",
    "buildId": "B-166",
    "qty": 45,
-   "unit": 12.62,
-   "value": 567.9,
+   "unit": 2.53,
+   "value": 113.85,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -34046,8 +35406,8 @@
    "buyerId": "b2",
    "buildId": "B-166",
    "qty": 40,
-   "unit": 12.58,
-   "value": 503.2,
+   "unit": 2.52,
+   "value": 100.8,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -34078,8 +35438,8 @@
    "buyerId": "b2",
    "buildId": "B-166",
    "qty": 100,
-   "unit": 22.75,
-   "value": 2275.0,
+   "unit": 0.31,
+   "value": 31.0,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -34110,8 +35470,8 @@
    "buyerId": "b3",
    "buildId": "B-166",
    "qty": 93,
-   "unit": 20.16,
-   "value": 1874.88,
+   "unit": 0.23,
+   "value": 21.39,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -34142,8 +35502,8 @@
    "buyerId": "b3",
    "buildId": "B-166",
    "qty": 73,
-   "unit": 7.37,
-   "value": 538.01,
+   "unit": 1.18,
+   "value": 86.14,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -34174,8 +35534,8 @@
    "buyerId": "b1",
    "buildId": "B-166",
    "qty": 399,
-   "unit": 7.76,
-   "value": 3096.24,
+   "unit": 0.99,
+   "value": 395.01,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -34430,8 +35790,8 @@
    "buyerId": "b2",
    "buildId": "B-167",
    "qty": 49,
-   "unit": 19.95,
-   "value": 977.55,
+   "unit": 4.3,
+   "value": 210.7,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -34462,8 +35822,8 @@
    "buyerId": "b2",
    "buildId": "B-167",
    "qty": 100,
-   "unit": 6.93,
-   "value": 693.0,
+   "unit": 1.66,
+   "value": 166.0,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -34494,8 +35854,8 @@
    "buyerId": "b2",
    "buildId": "B-167",
    "qty": 239,
-   "unit": 12.26,
-   "value": 2930.14,
+   "unit": 2.46,
+   "value": 587.94,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -34526,8 +35886,8 @@
    "buyerId": "b2",
    "buildId": "B-167",
    "qty": 54,
-   "unit": 28.15,
-   "value": 1520.1,
+   "unit": 0.56,
+   "value": 30.24,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -34558,8 +35918,8 @@
    "buyerId": "b3",
    "buildId": "B-167",
    "qty": 79,
-   "unit": 15.06,
-   "value": 1189.74,
+   "unit": 0.14,
+   "value": 11.06,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -34590,8 +35950,8 @@
    "buyerId": "b2",
    "buildId": "B-167",
    "qty": 406,
-   "unit": 23.5,
-   "value": 9541.0,
+   "unit": 0.33,
+   "value": 133.98,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -34622,8 +35982,8 @@
    "buyerId": "b3",
    "buildId": "B-167",
    "qty": 52,
-   "unit": 10.21,
-   "value": 530.92,
+   "unit": 1.46,
+   "value": 75.92,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -34654,8 +36014,8 @@
    "buyerId": "b1",
    "buildId": "B-167",
    "qty": 295,
-   "unit": 7.87,
-   "value": 2321.65,
+   "unit": 1.01,
+   "value": 297.95,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 6,
@@ -34942,8 +36302,8 @@
    "buyerId": "b2",
    "buildId": "B-168",
    "qty": 247,
-   "unit": 7.27,
-   "value": 1795.69,
+   "unit": 1.73,
+   "value": 427.31,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -34974,8 +36334,8 @@
    "buyerId": "b2",
    "buildId": "B-168",
    "qty": 55,
-   "unit": 22.16,
-   "value": 1218.8,
+   "unit": 4.96,
+   "value": 272.8,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -35006,8 +36366,8 @@
    "buyerId": "b2",
    "buildId": "B-168",
    "qty": 516,
-   "unit": 9.7,
-   "value": 5005.2,
+   "unit": 2.06,
+   "value": 1062.96,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -35038,8 +36398,8 @@
    "buyerId": "b3",
    "buildId": "B-168",
    "qty": 290,
-   "unit": 13.02,
-   "value": 3775.8,
+   "unit": 0.11,
+   "value": 31.9,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -35070,8 +36430,8 @@
    "buyerId": "b2",
    "buildId": "B-168",
    "qty": 368,
-   "unit": 8.32,
-   "value": 3061.76,
+   "unit": 0.07,
+   "value": 25.76,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -35102,8 +36462,8 @@
    "buyerId": "b4",
    "buildId": "B-168",
    "qty": 285,
-   "unit": 10.28,
-   "value": 2929.8,
+   "unit": 1.47,
+   "value": 418.95,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 4,
@@ -35134,8 +36494,8 @@
    "buyerId": "b4",
    "buildId": "B-168",
    "qty": 593,
-   "unit": 23.64,
-   "value": 14018.52,
+   "unit": 3.82,
+   "value": 2265.26,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -35390,8 +36750,8 @@
    "buyerId": "b2",
    "buildId": "B-169",
    "qty": 139,
-   "unit": 7.68,
-   "value": 1067.52,
+   "unit": 1.79,
+   "value": 248.81,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -35422,8 +36782,8 @@
    "buyerId": "b2",
    "buildId": "B-169",
    "qty": 57,
-   "unit": 21.13,
-   "value": 1204.41,
+   "unit": 4.72,
+   "value": 269.04,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 6,
@@ -35454,8 +36814,8 @@
    "buyerId": "b2",
    "buildId": "B-169",
    "qty": 312,
-   "unit": 24.19,
-   "value": 7547.28,
+   "unit": 5.83,
+   "value": 1818.96,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -35486,8 +36846,8 @@
    "buyerId": "b2",
    "buildId": "B-169",
    "qty": 436,
-   "unit": 27.3,
-   "value": 11902.8,
+   "unit": 0.54,
+   "value": 235.44,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -35518,8 +36878,8 @@
    "buyerId": "b3",
    "buildId": "B-169",
    "qty": 130,
-   "unit": 24.18,
-   "value": 3143.4,
+   "unit": 0.37,
+   "value": 48.1,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -35550,8 +36910,8 @@
    "buyerId": "b2",
    "buildId": "B-169",
    "qty": 59,
-   "unit": 16.36,
-   "value": 965.24,
+   "unit": 0.16,
+   "value": 9.44,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -35582,8 +36942,8 @@
    "buyerId": "b4",
    "buildId": "B-169",
    "qty": 199,
-   "unit": 17.65,
-   "value": 3512.35,
+   "unit": 2.57,
+   "value": 511.43,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -35614,8 +36974,8 @@
    "buyerId": "b4",
    "buildId": "B-169",
    "qty": 140,
-   "unit": 22.55,
-   "value": 3157.0,
+   "unit": 3.62,
+   "value": 506.8,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 6,
@@ -35902,8 +37262,8 @@
    "buyerId": "b2",
    "buildId": "B-170",
    "qty": 66,
-   "unit": 7.55,
-   "value": 498.3,
+   "unit": 1.76,
+   "value": 116.16,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -35934,8 +37294,8 @@
    "buyerId": "b2",
    "buildId": "B-170",
    "qty": 47,
-   "unit": 7.09,
-   "value": 333.23,
+   "unit": 1.7,
+   "value": 79.9,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -35966,8 +37326,8 @@
    "buyerId": "b2",
    "buildId": "B-170",
    "qty": 45,
-   "unit": 11.88,
-   "value": 534.6,
+   "unit": 2.41,
+   "value": 108.45,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -35998,8 +37358,8 @@
    "buyerId": "b3",
    "buildId": "B-170",
    "qty": 651,
-   "unit": 23.7,
-   "value": 15428.7,
+   "unit": 0.36,
+   "value": 234.36,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -36030,8 +37390,8 @@
    "buyerId": "b2",
    "buildId": "B-170",
    "qty": 107,
-   "unit": 23.88,
-   "value": 2555.16,
+   "unit": 0.35,
+   "value": 37.45,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -36062,8 +37422,8 @@
    "buyerId": "b4",
    "buildId": "B-170",
    "qty": 71,
-   "unit": 7.19,
-   "value": 510.49,
+   "unit": 1.15,
+   "value": 81.65,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -36094,8 +37454,8 @@
    "buyerId": "b4",
    "buildId": "B-170",
    "qty": 523,
-   "unit": 22.92,
-   "value": 11987.16,
+   "unit": 3.71,
+   "value": 1940.33,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -36350,8 +37710,8 @@
    "buyerId": "b2",
    "buildId": "B-171",
    "qty": 118,
-   "unit": 7.12,
-   "value": 840.16,
+   "unit": 1.71,
+   "value": 201.78,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -36382,8 +37742,8 @@
    "buyerId": "b2",
    "buildId": "B-171",
    "qty": 55,
-   "unit": 11.5,
-   "value": 632.5,
+   "unit": 2.33,
+   "value": 128.15,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -36414,8 +37774,8 @@
    "buyerId": "b2",
    "buildId": "B-171",
    "qty": 588,
-   "unit": 8.81,
-   "value": 5180.28,
+   "unit": 1.93,
+   "value": 1134.84,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -36446,8 +37806,8 @@
    "buyerId": "b2",
    "buildId": "B-171",
    "qty": 368,
-   "unit": 23.91,
-   "value": 8798.88,
+   "unit": 0.35,
+   "value": 128.8,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -36478,8 +37838,8 @@
    "buyerId": "b3",
    "buildId": "B-171",
    "qty": 71,
-   "unit": 16.55,
-   "value": 1175.05,
+   "unit": 0.16,
+   "value": 11.36,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -36510,8 +37870,8 @@
    "buyerId": "b3",
    "buildId": "B-171",
    "qty": 212,
-   "unit": 19.88,
-   "value": 4214.56,
+   "unit": 0.23,
+   "value": 48.76,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -36542,8 +37902,8 @@
    "buyerId": "b3",
    "buildId": "B-171",
    "qty": 595,
-   "unit": 18.84,
-   "value": 11209.8,
+   "unit": 2.84,
+   "value": 1689.8,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -36574,8 +37934,8 @@
    "buyerId": "b1",
    "buildId": "B-171",
    "qty": 212,
-   "unit": 18.42,
-   "value": 3905.04,
+   "unit": 2.45,
+   "value": 519.4,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 7,
@@ -36862,8 +38222,8 @@
    "buyerId": "b2",
    "buildId": "B-172",
    "qty": 559,
-   "unit": 11.72,
-   "value": 6551.48,
+   "unit": 2.38,
+   "value": 1330.42,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -36894,8 +38254,8 @@
    "buyerId": "b2",
    "buildId": "B-172",
    "qty": 205,
-   "unit": 12.12,
-   "value": 2484.6,
+   "unit": 2.43,
+   "value": 498.15,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -36926,8 +38286,8 @@
    "buyerId": "b2",
    "buildId": "B-172",
    "qty": 236,
-   "unit": 10.03,
-   "value": 2367.08,
+   "unit": 2.1,
+   "value": 495.6,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 4,
@@ -36958,8 +38318,8 @@
    "buyerId": "b3",
    "buildId": "B-172",
    "qty": 212,
-   "unit": 14.89,
-   "value": 3156.68,
+   "unit": 0.14,
+   "value": 29.68,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -36990,8 +38350,8 @@
    "buyerId": "b3",
    "buildId": "B-172",
    "qty": 52,
-   "unit": 6.56,
-   "value": 341.12,
+   "unit": 0.06,
+   "value": 3.12,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -37022,8 +38382,8 @@
    "buyerId": "b3",
    "buildId": "B-172",
    "qty": 93,
-   "unit": 28.23,
-   "value": 2625.39,
+   "unit": 5.63,
+   "value": 523.59,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -37054,8 +38414,8 @@
    "buyerId": "b4",
    "buildId": "B-172",
    "qty": 138,
-   "unit": 24.81,
-   "value": 3423.78,
+   "unit": 4.2,
+   "value": 579.6,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -37310,8 +38670,8 @@
    "buyerId": "b2",
    "buildId": "B-173",
    "qty": 56,
-   "unit": 10.33,
-   "value": 578.48,
+   "unit": 2.16,
+   "value": 120.96,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 5,
@@ -37342,8 +38702,8 @@
    "buyerId": "b2",
    "buildId": "B-173",
    "qty": 404,
-   "unit": 12.24,
-   "value": 4944.96,
+   "unit": 2.46,
+   "value": 993.84,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -37374,8 +38734,8 @@
    "buyerId": "b2",
    "buildId": "B-173",
    "qty": 141,
-   "unit": 24.21,
-   "value": 3413.61,
+   "unit": 5.74,
+   "value": 809.34,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -37406,8 +38766,8 @@
    "buyerId": "b3",
    "buildId": "B-173",
    "qty": 199,
-   "unit": 13.78,
-   "value": 2742.22,
+   "unit": 0.12,
+   "value": 23.88,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 8,
@@ -37438,8 +38798,8 @@
    "buyerId": "b2",
    "buildId": "B-173",
    "qty": 305,
-   "unit": 28.03,
-   "value": 8549.15,
+   "unit": 0.55,
+   "value": 167.75,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -37470,8 +38830,8 @@
    "buyerId": "b2",
    "buildId": "B-173",
    "qty": 89,
-   "unit": 13.03,
-   "value": 1159.67,
+   "unit": 0.11,
+   "value": 9.79,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -37502,8 +38862,8 @@
    "buyerId": "b3",
    "buildId": "B-173",
    "qty": 125,
-   "unit": 21.21,
-   "value": 2651.25,
+   "unit": 3.33,
+   "value": 416.25,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 5,
@@ -37534,8 +38894,8 @@
    "buyerId": "b4",
    "buildId": "B-173",
    "qty": 202,
-   "unit": 23.96,
-   "value": 4839.92,
+   "unit": 3.99,
+   "value": 805.98,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 8,
@@ -37822,8 +39182,8 @@
    "buyerId": "b2",
    "buildId": "B-174",
    "qty": 79,
-   "unit": 7.44,
-   "value": 587.76,
+   "unit": 1.74,
+   "value": 137.46,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -37854,8 +39214,8 @@
    "buyerId": "b2",
    "buildId": "B-174",
    "qty": 67,
-   "unit": 12.74,
-   "value": 853.58,
+   "unit": 2.56,
+   "value": 171.52,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -37886,8 +39246,8 @@
    "buyerId": "b2",
    "buildId": "B-174",
    "qty": 152,
-   "unit": 8.54,
-   "value": 1298.08,
+   "unit": 1.87,
+   "value": 284.24,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -37918,8 +39278,8 @@
    "buyerId": "b3",
    "buildId": "B-174",
    "qty": 66,
-   "unit": 10.99,
-   "value": 725.34,
+   "unit": 0.09,
+   "value": 5.94,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -37950,8 +39310,8 @@
    "buyerId": "b3",
    "buildId": "B-174",
    "qty": 241,
-   "unit": 8.13,
-   "value": 1959.33,
+   "unit": 0.07,
+   "value": 16.87,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -37982,8 +39342,8 @@
    "buyerId": "b3",
    "buildId": "B-174",
    "qty": 269,
-   "unit": 7.21,
-   "value": 1939.49,
+   "unit": 1.16,
+   "value": 312.04,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 8,
@@ -38014,8 +39374,8 @@
    "buyerId": "b4",
    "buildId": "B-174",
    "qty": 308,
-   "unit": 21.98,
-   "value": 6769.84,
+   "unit": 3.41,
+   "value": 1050.28,
    "poType": "BPA release",
    "leadDays": 63,
    "transitDays": 8,
@@ -38270,8 +39630,8 @@
    "buyerId": "b2",
    "buildId": "B-175",
    "qty": 41,
-   "unit": 21.44,
-   "value": 879.04,
+   "unit": 4.79,
+   "value": 196.39,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 5,
@@ -38302,8 +39662,8 @@
    "buyerId": "b2",
    "buildId": "B-175",
    "qty": 115,
-   "unit": 12.46,
-   "value": 1432.9,
+   "unit": 2.5,
+   "value": 287.5,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -38334,8 +39694,8 @@
    "buyerId": "b2",
    "buildId": "B-175",
    "qty": 84,
-   "unit": 9.54,
-   "value": 801.36,
+   "unit": 2.02,
+   "value": 169.68,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -38366,8 +39726,8 @@
    "buyerId": "b3",
    "buildId": "B-175",
    "qty": 81,
-   "unit": 8.02,
-   "value": 649.62,
+   "unit": 0.07,
+   "value": 5.67,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -38398,8 +39758,8 @@
    "buyerId": "b3",
    "buildId": "B-175",
    "qty": 317,
-   "unit": 28.18,
-   "value": 8933.06,
+   "unit": 0.56,
+   "value": 177.52,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 6,
@@ -38430,8 +39790,8 @@
    "buyerId": "b2",
    "buildId": "B-175",
    "qty": 195,
-   "unit": 8.27,
-   "value": 1612.65,
+   "unit": 0.07,
+   "value": 13.65,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 6,
@@ -38462,8 +39822,8 @@
    "buyerId": "b4",
    "buildId": "B-175",
    "qty": 525,
-   "unit": 19.11,
-   "value": 10032.75,
+   "unit": 2.88,
+   "value": 1512.0,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 7,
@@ -38494,8 +39854,8 @@
    "buyerId": "b4",
    "buildId": "B-175",
    "qty": 349,
-   "unit": 24.24,
-   "value": 8459.76,
+   "unit": 4.1,
+   "value": 1430.9,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 3,
@@ -38782,8 +40142,8 @@
    "buyerId": "b2",
    "buildId": "B-176",
    "qty": 558,
-   "unit": 7.25,
-   "value": 4045.5,
+   "unit": 1.73,
+   "value": 965.34,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -38814,8 +40174,8 @@
    "buyerId": "b2",
    "buildId": "B-176",
    "qty": 44,
-   "unit": 20.0,
-   "value": 880.0,
+   "unit": 4.31,
+   "value": 189.64,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -38846,8 +40206,8 @@
    "buyerId": "b2",
    "buildId": "B-176",
    "qty": 153,
-   "unit": 20.33,
-   "value": 3110.49,
+   "unit": 4.39,
+   "value": 671.67,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -38878,8 +40238,8 @@
    "buyerId": "b2",
    "buildId": "B-176",
    "qty": 45,
-   "unit": 13.78,
-   "value": 620.1,
+   "unit": 0.12,
+   "value": 5.4,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 5,
@@ -38910,8 +40270,8 @@
    "buyerId": "b3",
    "buildId": "B-176",
    "qty": 224,
-   "unit": 11.3,
-   "value": 2531.2,
+   "unit": 0.09,
+   "value": 20.16,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -38942,8 +40302,8 @@
    "buyerId": "b4",
    "buildId": "B-176",
    "qty": 146,
-   "unit": 20.93,
-   "value": 3055.78,
+   "unit": 3.28,
+   "value": 478.88,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -38974,8 +40334,8 @@
    "buyerId": "b4",
    "buildId": "B-176",
    "qty": 143,
-   "unit": 20.73,
-   "value": 2964.39,
+   "unit": 3.0,
+   "value": 429.0,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -39230,8 +40590,8 @@
    "buyerId": "b2",
    "buildId": "B-177",
    "qty": 158,
-   "unit": 26.59,
-   "value": 4201.22,
+   "unit": 6.75,
+   "value": 1066.5,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 3,
@@ -39262,8 +40622,8 @@
    "buyerId": "b2",
    "buildId": "B-177",
    "qty": 129,
-   "unit": 24.55,
-   "value": 3166.95,
+   "unit": 5.92,
+   "value": 763.68,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -39294,8 +40654,8 @@
    "buyerId": "b2",
    "buildId": "B-177",
    "qty": 91,
-   "unit": 12.77,
-   "value": 1162.07,
+   "unit": 2.57,
+   "value": 233.87,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -39326,8 +40686,8 @@
    "buyerId": "b3",
    "buildId": "B-177",
    "qty": 158,
-   "unit": 12.8,
-   "value": 2022.4,
+   "unit": 0.11,
+   "value": 17.38,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 6,
@@ -39358,8 +40718,8 @@
    "buyerId": "b3",
    "buildId": "B-177",
    "qty": 162,
-   "unit": 11.67,
-   "value": 1890.54,
+   "unit": 0.1,
+   "value": 16.2,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -39390,8 +40750,8 @@
    "buyerId": "b3",
    "buildId": "B-177",
    "qty": 448,
-   "unit": 23.41,
-   "value": 10487.68,
+   "unit": 0.34,
+   "value": 152.32,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -39422,8 +40782,8 @@
    "buyerId": "b3",
    "buildId": "B-177",
    "qty": 93,
-   "unit": 10.04,
-   "value": 933.72,
+   "unit": 1.43,
+   "value": 132.99,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -39454,8 +40814,8 @@
    "buyerId": "b1",
    "buildId": "B-177",
    "qty": 613,
-   "unit": 23.72,
-   "value": 14540.36,
+   "unit": 3.95,
+   "value": 2421.35,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 7,
@@ -39742,8 +41102,8 @@
    "buyerId": "b2",
    "buildId": "B-178",
    "qty": 52,
-   "unit": 22.46,
-   "value": 1167.92,
+   "unit": 5.03,
+   "value": 261.56,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -39774,8 +41134,8 @@
    "buyerId": "b2",
    "buildId": "B-178",
    "qty": 112,
-   "unit": 14.61,
-   "value": 1636.32,
+   "unit": 2.92,
+   "value": 327.04,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -39806,8 +41166,8 @@
    "buyerId": "b2",
    "buildId": "B-178",
    "qty": 181,
-   "unit": 12.86,
-   "value": 2327.66,
+   "unit": 2.58,
+   "value": 466.98,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -39838,8 +41198,8 @@
    "buyerId": "b3",
    "buildId": "B-178",
    "qty": 99,
-   "unit": 16.22,
-   "value": 1605.78,
+   "unit": 0.16,
+   "value": 15.84,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -39870,8 +41230,8 @@
    "buyerId": "b3",
    "buildId": "B-178",
    "qty": 130,
-   "unit": 14.75,
-   "value": 1917.5,
+   "unit": 0.14,
+   "value": 18.2,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -39902,8 +41262,8 @@
    "buyerId": "b3",
    "buildId": "B-178",
    "qty": 499,
-   "unit": 17.45,
-   "value": 8707.55,
+   "unit": 2.51,
+   "value": 1252.49,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -39934,8 +41294,8 @@
    "buyerId": "b1",
    "buildId": "B-178",
    "qty": 112,
-   "unit": 23.12,
-   "value": 2589.44,
+   "unit": 3.74,
+   "value": 418.88,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -40190,8 +41550,8 @@
    "buyerId": "b2",
    "buildId": "B-179",
    "qty": 145,
-   "unit": 24.52,
-   "value": 3555.4,
+   "unit": 5.91,
+   "value": 856.95,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -40222,8 +41582,8 @@
    "buyerId": "b2",
    "buildId": "B-179",
    "qty": 88,
-   "unit": 26.4,
-   "value": 2323.2,
+   "unit": 6.7,
+   "value": 589.6,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 4,
@@ -40254,8 +41614,8 @@
    "buyerId": "b2",
    "buildId": "B-179",
    "qty": 484,
-   "unit": 11.54,
-   "value": 5585.36,
+   "unit": 2.34,
+   "value": 1132.56,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -40286,8 +41646,8 @@
    "buyerId": "b3",
    "buildId": "B-179",
    "qty": 371,
-   "unit": 7.29,
-   "value": 2704.59,
+   "unit": 0.06,
+   "value": 22.26,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 7,
@@ -40318,8 +41678,8 @@
    "buyerId": "b3",
    "buildId": "B-179",
    "qty": 74,
-   "unit": 14.07,
-   "value": 1041.18,
+   "unit": 0.12,
+   "value": 8.88,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 3,
@@ -40350,8 +41710,8 @@
    "buyerId": "b3",
    "buildId": "B-179",
    "qty": 57,
-   "unit": 12.9,
-   "value": 735.3,
+   "unit": 0.11,
+   "value": 6.27,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 8,
@@ -40382,8 +41742,8 @@
    "buyerId": "b3",
    "buildId": "B-179",
    "qty": 417,
-   "unit": 17.3,
-   "value": 7214.1,
+   "unit": 2.49,
+   "value": 1038.33,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -40414,8 +41774,8 @@
    "buyerId": "b4",
    "buildId": "B-179",
    "qty": 50,
-   "unit": 23.51,
-   "value": 1175.5,
+   "unit": 3.77,
+   "value": 188.5,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 7,
@@ -40702,8 +42062,8 @@
    "buyerId": "b2",
    "buildId": "B-180",
    "qty": 657,
-   "unit": 22.47,
-   "value": 14762.79,
+   "unit": 5.03,
+   "value": 3304.71,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 6,
@@ -40734,8 +42094,8 @@
    "buyerId": "b2",
    "buildId": "B-180",
    "qty": 354,
-   "unit": 7.68,
-   "value": 2718.72,
+   "unit": 1.76,
+   "value": 623.04,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -40766,8 +42126,8 @@
    "buyerId": "b2",
    "buildId": "B-180",
    "qty": 696,
-   "unit": 21.49,
-   "value": 14957.04,
+   "unit": 4.81,
+   "value": 3347.76,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 8,
@@ -40798,8 +42158,8 @@
    "buyerId": "b2",
    "buildId": "B-180",
    "qty": 327,
-   "unit": 22.66,
-   "value": 7409.82,
+   "unit": 0.33,
+   "value": 107.91,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 6,
@@ -40830,8 +42190,8 @@
    "buyerId": "b3",
    "buildId": "B-180",
    "qty": 409,
-   "unit": 15.16,
-   "value": 6200.44,
+   "unit": 0.14,
+   "value": 57.26,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 5,
@@ -40862,8 +42222,8 @@
    "buyerId": "b4",
    "buildId": "B-180",
    "qty": 488,
-   "unit": 28.06,
-   "value": 13693.28,
+   "unit": 5.59,
+   "value": 2727.92,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 7,
@@ -40894,8 +42254,8 @@
    "buyerId": "b4",
    "buildId": "B-180",
    "qty": 650,
-   "unit": 23.57,
-   "value": 15320.5,
+   "unit": 3.81,
+   "value": 2476.5,
    "poType": "BPA release",
    "leadDays": 70,
    "transitDays": 4,
@@ -41150,8 +42510,8 @@
    "buyerId": "b2",
    "buildId": "B-181",
    "qty": 142,
-   "unit": 11.78,
-   "value": 1672.76,
+   "unit": 2.39,
+   "value": 339.38,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 5,
@@ -41182,8 +42542,8 @@
    "buyerId": "b2",
    "buildId": "B-181",
    "qty": 334,
-   "unit": 10.19,
-   "value": 3403.46,
+   "unit": 2.13,
+   "value": 711.42,
    "poType": "BPA release",
    "leadDays": 49,
    "transitDays": 7,
@@ -41214,8 +42574,8 @@
    "buyerId": "b2",
    "buildId": "B-181",
    "qty": 644,
-   "unit": 7.72,
-   "value": 4971.68,
+   "unit": 1.8,
+   "value": 1159.2,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -41246,8 +42606,8 @@
    "buyerId": "b3",
    "buildId": "B-181",
    "qty": 75,
-   "unit": 11.1,
-   "value": 832.5,
+   "unit": 0.09,
+   "value": 6.75,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -41278,8 +42638,8 @@
    "buyerId": "b3",
    "buildId": "B-181",
    "qty": 489,
-   "unit": 24.06,
-   "value": 11765.34,
+   "unit": 0.36,
+   "value": 176.04,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 3,
@@ -41310,8 +42670,8 @@
    "buyerId": "b2",
    "buildId": "B-181",
    "qty": 115,
-   "unit": 15.99,
-   "value": 1838.85,
+   "unit": 0.16,
+   "value": 18.4,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 4,
@@ -41342,8 +42702,8 @@
    "buyerId": "b4",
    "buildId": "B-181",
    "qty": 649,
-   "unit": 20.52,
-   "value": 13317.48,
+   "unit": 3.22,
+   "value": 2089.78,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 8,
@@ -41374,8 +42734,8 @@
    "buyerId": "b4",
    "buildId": "B-181",
    "qty": 122,
-   "unit": 24.3,
-   "value": 2964.6,
+   "unit": 4.04,
+   "value": 492.88,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 8,
@@ -41662,8 +43022,8 @@
    "buyerId": "b2",
    "buildId": "B-182",
    "qty": 60,
-   "unit": 26.17,
-   "value": 1570.2,
+   "unit": 6.64,
+   "value": 398.4,
    "poType": "BPA release",
    "leadDays": 42,
    "transitDays": 5,
@@ -41694,8 +43054,8 @@
    "buyerId": "b2",
    "buildId": "B-182",
    "qty": 336,
-   "unit": 24.64,
-   "value": 8279.04,
+   "unit": 5.84,
+   "value": 1962.24,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 7,
@@ -41726,8 +43086,8 @@
    "buyerId": "b2",
    "buildId": "B-182",
    "qty": 392,
-   "unit": 20.26,
-   "value": 7941.92,
+   "unit": 4.37,
+   "value": 1713.04,
    "poType": "BPA release",
    "leadDays": 35,
    "transitDays": 3,
@@ -41758,8 +43118,8 @@
    "buyerId": "b3",
    "buildId": "B-182",
    "qty": 154,
-   "unit": 14.59,
-   "value": 2246.86,
+   "unit": 0.14,
+   "value": 21.56,
    "poType": "BPA release",
    "leadDays": 21,
    "transitDays": 4,
@@ -41790,8 +43150,8 @@
    "buyerId": "b2",
    "buildId": "B-182",
    "qty": 383,
-   "unit": 21.97,
-   "value": 8414.51,
+   "unit": 0.28,
+   "value": 107.24,
    "poType": "BPA release",
    "leadDays": 14,
    "transitDays": 7,
@@ -41822,8 +43182,8 @@
    "buyerId": "b4",
    "buildId": "B-182",
    "qty": 63,
-   "unit": 17.02,
-   "value": 1072.26,
+   "unit": 2.45,
+   "value": 154.35,
    "poType": "BPA release",
    "leadDays": 28,
    "transitDays": 6,
@@ -41854,8 +43214,8 @@
    "buyerId": "b4",
    "buildId": "B-182",
    "qty": 269,
-   "unit": 7.29,
-   "value": 1961.01,
+   "unit": 0.94,
+   "value": 252.86,
    "poType": "BPA release",
    "leadDays": 56,
    "transitDays": 3,

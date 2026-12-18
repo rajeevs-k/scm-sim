@@ -2,7 +2,7 @@
 
 This file is the running memory of the project. Read it first, whether you are a person, Claude or another AI. Update it when a decision is made. Keep it short: decisions and pointers, not discussion.
 
-Last updated: 17 Dec 2026
+Last updated: 18 Dec 2026
 
 ## Name
 
@@ -24,8 +24,8 @@ Raj (GitHub `rajeevs-k`). Former buyer and supply chain professional, GE Healthc
 | --- | --- |
 | Live mockup (static) | https://rajeevs-k.github.io/scm-sim/ (served from `main`) |
 | Repo | https://github.com/rajeevs-k/scm-sim |
-| Current spec | `specs/spec-v2.md` |
-| Earlier specs | `specs/spec-v1.md` |
+| Current spec | `specs/spec-v3.md` (user segments) |
+| Earlier specs | `specs/spec-v1.md`, `specs/spec-v2.md` |
 | Synthetic data and how it is made | `data/mock.json`, `tools/generate_data.py` |
 | Automatic checks on every push | `.github/workflows/check.yml`, `tools/check.py` |
 | Source paper | Swaminathan, Smith, Sadeh (1998), "Modeling Supply Chain Dynamics: A Multiagent Approach" |
@@ -53,6 +53,7 @@ Raj (GitHub `rajeevs-k`). Former buyer and supply chain professional, GE Healthc
 11. The build doubles as a learning track for agents (see below).
 12. Agents are defined as below. MOQ and stock policy use the quantity discount model with a global inventory budget (see below).
 13. Models and cost: see that section. Agreed 12 Dec 2026.
+14. User segments: buyers, team lead, finance, strategic sourcing, demand planners. A title and an access right are separate; a person can hold several rights. Details in `specs/spec-v3.md`.
 
 ## Agents
 
@@ -162,6 +163,12 @@ Rules:
 
 The agent layer stays independent of one AI vendor (see Models and cost).
 
+## Next tasks (for the next Claude Code session)
+
+1. Fix class C unit prices: set price ranges per part family (fasteners cents, connectors a few dollars). Some class C parts cost $20 or more today.
+2. Decide with Raj: does Finance also see the buyer screens, read only? Add a materials planner or inventory controller role?
+3. Step 1 of the learning track: a simulator with a clock and events. Write `specs/spec-v4.md` first, agree it with Raj, then build on a `feature/` branch.
+
 ## Open questions
 
 - Is on-time delivery the right headline figure for a buyer?
@@ -185,3 +192,5 @@ The agent layer stays independent of one AI vendor (see Models and cost).
 - 12 Dec 2026: branches set up (`archive/v2-static`, `spec/v3`). This context file created.
 - 12 Dec 2026: model and cost plan added (Claude builds, Ollama cloud runs agents, code does the math, balance caps spend).
 - 17 Dec 2026: name Carnot. Agent definitions, MOQ model, learning track and next build decided. Automatic checks added on every push.
+- 18 Dec 2026: spec v3. Persons with access rights. Finance, Sourcing (MOQ what-if with global budget) and Demand screens.
+- 18 Dec 2026: work moves to Claude Code. Chat stays for decisions.

@@ -168,3 +168,10 @@ footer { max-width: 1100px; margin: 0 auto; padding: 8px 16px 32px; color: var(-
 .clock { font-size: 14px; }
 .periodbar { margin: 8px 0 12px; font-size: 14px; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+
+.rights { font-size: 13px; color: var(--muted); }
+.fld { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.fld select, .fld input { color: var(--ink); max-width: 100%; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 4px 12px; }
+.inputs input { width: 110px; }
+input[type=number] { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }

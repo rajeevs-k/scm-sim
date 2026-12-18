@@ -17,7 +17,7 @@ Start with `CONTEXT.md`: the goal, decisions and open questions.
 - `index.html`, `style.css`, `app.js`: the site
 - `data/mock.json`: the sample data (`data/mock.js` is the same data as a script)
 - `tools/generate_data.py`: makes the sample data. Run `python3 tools/generate_data.py` from the repo root.
-- `specs/`: the spec. Each new version is a new file (`spec-v1.md`, `spec-v2.md`). The latest is `spec-v2.md`.
+- `specs/`: the spec. Each new version is a new file (`spec-v1.md`, `spec-v2.md`). The latest is `spec-v3.md`.
 
 ## Feedback
 
