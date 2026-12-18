@@ -1,6 +1,4 @@
-# Carnot
-
-The Carnot engine is the ideal that every real engine is measured against and none reaches. A supply chain is the same. Carnot is a simulator for buyers and supply chain teams. This repo is `scm-sim`.
+#This repo is `scm-sim`.
 
 A clickable mockup for buyers. It shows how digital and AI tools, including agentic AI, can help with the work of late parts, kits and line stops.
 
