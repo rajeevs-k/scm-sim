@@ -10,7 +10,6 @@ A clickable mockup for buyers. It shows how digital and AI tools, including agen
 
 Open the GitHub Pages site for this repo. To run it on your computer, open `index.html` in a browser. No build step. Add `?today=YYYY-MM-DD` to the address to see another week.
 
-Start with `CONTEXT.md`: the goal, decisions and open questions.
 
 ## What is in the repo
 
