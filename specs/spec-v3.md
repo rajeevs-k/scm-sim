@@ -1,4 +1,4 @@
-# Carnot mockup spec, version 3
+# scm-sim mockup spec, version 3
 
 18 Dec 2026 · Raj
 
@@ -93,4 +93,3 @@ Demand screen:
 - People and access rights replace the buyer list in View as.
 - New screens: Finance, Sourcing, Demand.
 - Period choice adds financial year to date and previous financial year.
-- Name: Carnot.
