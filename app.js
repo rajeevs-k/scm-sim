@@ -175,7 +175,7 @@
   const agentChip = (k, extra) => `<span class="chip ${AGENT[k][1]}">${AGENT[k][0]}${extra ? ' · ' + extra : ''}</span>`;
 
   /* ---------- screens ---------- */
-  const ALL = [['summary', 'Account summary', 'buyer'], ['late', 'Late lines', 'buyer'], ['patterns', 'Patterns', 'buyer'], ['open', 'Open orders', 'buyer'],
+  const ALL = [['summary', 'Account summary', 'buyer'], ['late', 'Past due', 'buyer'], ['patterns', 'Analysis', 'buyer'], ['open', 'Open orders', 'buyer'],
     ['check', 'Data check', 'lead'], ['finance', 'Finance', 'finance'], ['sourcing', 'Sourcing', 'sourcing'], ['demand', 'Demand', 'demand']];
   const screens = () => ALL.filter((s) => has(s[2]));
   let screen = 'summary';
@@ -225,9 +225,9 @@
     ${periodBar()}
     ${out ? `<p class="muted">${out} PO lines in this period are not counted because their data does not join cleanly. ${has('lead') ? 'See Data check.' : 'The Team lead is checking them.'}</p>` : ''}
     <div class="grid tiles">
-      <div class="card tile"><div class="l">POs placed</div><div class="v">${money(sum(placed, (l) => l.value))}</div><div class="s">${poCount} POs, ${placed.length} lines released in the period</div></div>
+      <div class="card tile"><div class="l">Order value placed</div><div class="v">${money(sum(placed, (l) => l.value))}</div><div class="s">${poCount} POs, ${placed.length} lines released in the period</div></div>
       <div class="card tile"><div class="l">On-time delivery</div><div class="v">${pct(onTime, sc.length)}</div><div class="s">${onTime} of ${sc.length} PO lines due were received by the need date</div></div>
-      <div class="card tile"><div class="l">Late lines</div><div class="v">${late.length}</div><div class="s">${money(sum(late, (l) => l.value))} of value · ${late.filter((l) => !l.received).length} still open</div></div>
+      <div class="card tile"><div class="l">Past due lines</div><div class="v">${late.length}</div><div class="s">${money(sum(late, (l) => l.value))} of value · ${late.filter((l) => !l.received).length} still open</div></div>
       <div class="card tile"><div class="l">Line stop hours</div><div class="v">${H} h</div><div class="s">${stops.length} stops</div></div>
       <div class="card tile"><div class="l">Cost of the misses</div><div class="v">${money(total)}</div><div class="s">Line stop, expedite and waiting kits</div></div>
     </div>
@@ -253,13 +253,13 @@
 
     <h2>By value class</h2>
     <div class="tablewrap"><table>
-      <thead><tr><th>Class</th><th class="num">PO lines due</th><th class="num">Value</th><th class="num">Late lines</th><th class="num">Late %</th><th class="num">Late value</th><th class="num">Stop hours</th></tr></thead>
+      <thead><tr><th>Class</th><th class="num">PO lines due</th><th class="num">Value</th><th class="num">Past due lines</th><th class="num">Past due %</th><th class="num">Late value</th><th class="num">Stop hours</th></tr></thead>
       <tbody>${cls.map((r) => `<tr><td>${clsChip(r.c)}</td><td class="num">${r.n}</td><td class="num">${money(r.v)}</td><td class="num">${r.lt}</td><td class="num">${pct(r.lt, r.n)}</td><td class="num">${money(r.lv)}</td><td class="num">${r.h}</td></tr>`).join('')}</tbody>
     </table></div>
     <p class="muted">Class is set by line value. A is the top group of lines, about 65% of the value.</p>`;
   }
 
-  /* ----- Late lines ----- */
+  /* ----- Past due ----- */
   const TAGS = ['Quality hold', 'Demand change', 'Design change', 'Supplier capacity', 'Other'];
 
   function rLate() {
@@ -269,8 +269,8 @@
     ls.sort((a, b) => (S.rankBy === 'stop' ? (b.stopH - a.stopH || b.exp - a.exp) : (b.exp - a.exp || b.stopH - a.stopH)) || b.daysLate - a.daysLate);
     const seg = (key, val, label) => `<button data-act="set" data-k="${key}" data-v="${val}" aria-pressed="${S[key] === val}">${label}</button>`;
     return `
-    <h1>Late lines</h1>
-    <p class="lede">${esc(viewName())}. A line is late if it arrived after the need date, or is still open past it. Select a line to see why, record a cause or report a discrepancy.</p>
+    <h1>Past due</h1>
+    <p class="lede">${esc(viewName())}. A line is past due if it arrived after the need date, or is still open past it. Select a line to see why, record a cause or report a discrepancy.</p>
     ${periodBar()}
     <div class="row" style="margin:10px 0">
       <span class="muted">Rank by</span><span class="seg">${seg('rankBy', 'stop', 'Line stop hours')}${seg('rankBy', 'exp', 'Expedite cost')}</span>
@@ -346,8 +346,8 @@
     const maxv = Math.max(0.0001, ...rows.map(val));
     const stops = sc.filter((l) => l.stopH > 0).sort((a, b) => b.stopH - a.stopH).slice(0, 10);
     return `
-    <h1>Patterns</h1>
-    <p class="lede">${esc(viewName())}. Cuts of the late lines.</p>
+    <h1>Analysis</h1>
+    <p class="lede">${esc(viewName())}. Cuts of the past due lines.</p>
     ${periodBar()}
     <div class="row" style="margin:10px 0"><span class="seg">${tabs.map(([id, n]) => `<button data-act="set" data-k="patTab" data-v="${id}" aria-pressed="${S.patTab === id}">${n}</button>`).join('')}</span></div>
     ${patternNote(sc)}
@@ -581,9 +581,9 @@
     return `
     <h1>Finance</h1>
     <p class="lede">${esc(viewName())}. All suppliers, all buyers. Money spent, money at risk and money lost to misses.</p>
-    ${periodBar('POs placed count by release date, receipts by receipt date, misses by need date.')}
+    ${periodBar('Order value placed counts by release date, receipts by receipt date, misses by need date.')}
     <div class="grid tiles">
-      ${kv('POs placed', money(sum(placed, (l) => l.value)), `${new Set(placed.map((l) => l.po)).size} POs`)}
+      ${kv('Order value placed', money(sum(placed, (l) => l.value)), `${new Set(placed.map((l) => l.po)).size} POs`)}
       ${kv('Received (goods receipt)', money(sum(recd, (l) => l.value)), `${recd.length} PO lines`)}
       ${kv('Purchase price variance', sign(ppv), ppv > 0 ? 'Unfavorable: paid above standard cost' : 'Favorable: paid below standard cost')}
       ${kv('Expedite and premium freight', money(exp), `${due.filter((l) => l.exp > 0).length} lines`)}
@@ -593,7 +593,7 @@
 
     <h2>By quarter</h2>
     <div class="tablewrap"><table>
-      <thead><tr><th>Quarter</th><th class="num">POs placed</th><th class="num">Received</th><th class="num">PPV</th><th class="num">Expedite</th><th class="num">Line stop cost</th></tr></thead>
+      <thead><tr><th>Quarter</th><th class="num">Order value placed</th><th class="num">Received</th><th class="num">PPV</th><th class="num">Expedite</th><th class="num">Line stop cost</th></tr></thead>
       <tbody>${qRows.map((r) => `<tr><td>${r.q}${r.partial ? ' <span class="muted">to date</span>' : ''}${r.from < DATA_FROM ? ' <span class="chip warn">partial data</span>' : ''}</td><td class="num">${money(r.pl)}</td><td class="num">${money(r.rc)}</td><td class="num">${sign(r.ppv)}</td><td class="num">${money(r.exp)}</td><td class="num">${money(r.stop)}</td></tr>`).join('')}</tbody>
     </table></div>
 
