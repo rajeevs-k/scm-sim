@@ -183,8 +183,9 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 500; color: var(--muted); font-size: 13px; vertical-align: bottom; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-.card td:first-child { padding-left: 0; }
-.card td:last-child { padding-right: 0; }
+.card td:first-child, .card th:first-child { padding-left: 0; }
+.card td:last-child, .card th:last-child { padding-right: 0; }
+.card th { white-space: normal; }
 .tablewrap { overflow-x: auto; border-top: 2px solid var(--rule); }
 .tablewrap table th:first-child, .tablewrap table td:first-child { padding-left: 4px; }
 .grouped tbody th { font-size: 15px; font-weight: 650; color: var(--ink); background: var(--panel); white-space: normal; }

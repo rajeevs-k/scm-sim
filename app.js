@@ -56,7 +56,7 @@
   /* ---------- session state (this tab only) ---------- */
   const KEY = 'scm-sim-v3';
   let S = {
-    view: 'lead', srcTab: 'whatif', srcPart: '', srcIn: {}, props: [], budget: 20000, sentDemand: false, period: 'r13', from: '', to: '', oq: 'this', fixes: {}, dup: {}, tags: {}, notes: {}, done: {}, watch: {}, cover: {},
+    view: 'lead', srcTab: 'overview', srcPart: '', srcIn: {}, props: [], budget: 20000, sentDemand: false, period: 'r13', from: '', to: '', oq: 'this', fixes: {}, dup: {}, tags: {}, notes: {}, done: {}, watch: {}, cover: {},
     reports: [], rfq: { sent: false, offset: 0, item: null }, rankBy: 'stop', clsF: 'all', causeF: 'all', patTab: 'supplier',
     dc: { issuesOnly: true, buyer: 'all', supplier: 'all', q: '', limit: 100 },
   };
@@ -216,6 +216,26 @@
     save();
   }
 
+  /* ----- Team lead: the open work per buyer, and the data problems to fix ----- */
+  function leadOverview(soon) {
+    const count = (id, f) => LINES.filter((l) => workerOf(l) === id && f(l)).length;
+    const rows = M.buyers.map((b) => ({
+      b, over: count(b.id, (l) => l.overdue && included(l)), exp: soon.filter((l) => workerOf(l) === b.id).length,
+      rel: count(b.id, (l) => l.planned && l.releaseBy <= addD(NOW, 14)),
+    })).sort((a, b) => b.over + b.exp - a.over - a.exp);
+    const bad = LINES.filter((l) => l.dq && !l.planned && !included(l));
+    const reports = S.reports.filter((x) => x.status === 'open').length;
+    const issues = Object.keys(ISSUE).map((k) => [ISSUE[k], k === 'dup' ? new Set(bad.filter((l) => l.dq === k && !S.dup[l.key]).map((l) => l.key)).size : bad.filter((l) => l.dq === k).length]).concat([['Reported by buyers', reports]]).filter((x) => x[1] > 0);
+    return `<div class="grid cols2 split">
+      <div class="card"><h2>Late orders by buyer</h2><table>
+        <thead><tr><th>Buyer</th><th class="num">Overdue</th><th class="num">Expected late</th><th class="num">To release in two weeks</th></tr></thead>
+        <tbody>${rows.map((x) => `<tr><td><strong>${esc(x.b.name)}</strong></td><td class="num ${x.over ? 'bad-t' : ''}">${x.over}</td><td class="num">${x.exp}</td><td class="num">${x.rel}</td></tr>`).join('')}</tbody></table></div>
+      <div class="card"><h2>Data problems to fix</h2><table>
+        <tbody>${issues.map((x) => `<tr><td>${esc(x[0])}</td><td class="num"><strong>${x[1]}</strong></td></tr>`).join('') || '<tr><td class="muted">Nothing to fix.</td></tr>'}</tbody></table>
+        <p><button class="btn" data-go="check">Open Data check</button></p></div>
+    </div>`;
+  }
+
   /* ----- A buyer's own orders: what is late, by supplier, and what to release next ----- */
   function buyerOrders(soon) {
     // An overdue order counts the days so far. An order on the way counts the days it is expected to miss by.
@@ -275,7 +295,8 @@
     ${out ? `<p class="muted">${out} PO lines in this period are not counted because their data does not join cleanly. ${has('lead') ? 'See Data check.' : 'The Team lead is checking them.'}</p>` : ''}
     <div class="kp n${tiles.length}">${tiles.join('')}</div>
 
-    ${buyer ? buyerOrders(soon) : `<h2>Open orders expected late <span class="chip">${soon.length}</span></h2>
+    ${buyer ? buyerOrders(soon) : `${leadOverview(soon)}
+    <h2>Open orders expected late <span class="chip">${soon.length}</span></h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Part and supplier</th><th>PO</th>${has('lead') ? '<th>Buyer</th>' : ''}<th>Need date</th><th>Expected</th><th class="num">Days late</th></tr></thead>
       <tbody>${soon.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td><strong>${esc(l.desc)}</strong><div class="muted">${esc(l.supplier.name)}</div></td>
@@ -690,8 +711,9 @@
       .sort((a, b) => b.qty13 * b.p.unit - a.qty13 * a.p.unit);
   }
 
-  function whatIf(part, qty13) {
-    const g = (k, d) => (S.srcIn[k] !== undefined && S.srcIn[k] !== '' ? Number(S.srcIn[k]) : d);
+  function whatIf(part, qty13, inputs) {
+    const given = inputs || S.srcIn;
+    const g = (k, d) => (given[k] !== undefined && given[k] !== '' ? Number(given[k]) : d);
     const D = g('D', qty13 * 4);
     const p = g('p', part.unit);
     const S0 = g('S', 42);
@@ -717,14 +739,39 @@
   }
 
   function rSourcing() {
-    const tabs = [['whatif', 'MOQ and price breaks'], ['suppliers', 'Supplier scorecard'], ['risk', 'Supply risk']];
+    const tabs = [['overview', 'Overview'], ['whatif', 'MOQ and price breaks'], ['suppliers', 'Supplier scorecard'], ['risk', 'Supply risk']];
     const seg = `<span class="seg">${tabs.map(([id, n]) => `<button data-act="set" data-k="srcTab" data-v="${id}" aria-pressed="${S.srcTab === id}">${n}</button>`).join('')}</span>`;
     let body = '';
     if (S.srcTab === 'suppliers') body = srcSuppliers();
     else if (S.srcTab === 'risk') body = srcRisk();
-    else body = srcWhatIf();
+    else if (S.srcTab === 'whatif') body = srcWhatIf();
+    else body = srcOverview();
     return `<h1>Sourcing</h1><p class="lede">${esc(viewName())}. All suppliers. Try changes before you pursue them.</p>
     <div class="row" style="margin:10px 0">${seg}</div>${body}`;
+  }
+
+  const openDesignChange = (pn) => LINES.some((l) => l.pn === pn && noteOf(l) && /revision/i.test(noteOf(l).text));
+
+  /* The first page of sourcing: price breaks that pay off at today's usage, and suppliers with late orders on the way. */
+  function srcOverview() {
+    const breaks = srcParts().filter((x) => !openDesignChange(x.p.pn)).map((x) => {
+      const best = whatIf(x.p, x.qty13, {}).rows.filter((o) => !o.cur && o.save > 0 && !o.flags.some((f) => f.startsWith('Over'))).sort((a, b) => b.save - a.save)[0];
+      return best && { p: x.p, best };
+    }).filter(Boolean).sort((a, b) => b.best.save - a.best.save);
+    const top = breaks.slice(0, 8);
+    const sups = supplierRows().filter((x) => x.risk > 0).sort((a, b) => b.risk - a.risk || a.otd - b.otd);
+    return `<h2>Price breaks worth asking for <span class="chip">${breaks.length}</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Part</th><th class="num">MOQ today</th><th class="num">Order quantity</th><th class="num">Discount</th><th class="num">Saves a year</th><th class="num">Extra stock</th><th></th></tr></thead>
+      <tbody>${top.map((x) => `<tr><td><strong>${esc(x.p.desc)}</strong> <span class="muted">${esc(x.p.pn)}</span></td><td class="num">${x.p.moq.toLocaleString('en-US')}</td><td class="num">${x.best.qty.toLocaleString('en-US')}</td><td class="num">${+(x.best.d * 100).toFixed(1)}%</td>
+        <td class="num ok">${moneyFull(x.best.save)}</td><td class="num">${moneyFull(x.best.extra)}</td><td class="num"><button class="btn" data-act="srcOpen" data-pn="${esc(x.p.pn)}">Open</button></td></tr>`).join('') || '<tr><td colspan="7" class="muted">None at today\'s usage.</td></tr>'}</tbody>
+    </table></div>
+    ${breaks.length > top.length ? `<p class="muted">The ${top.length} largest savings are shown.</p>` : ''}
+    <h2>Suppliers at risk <span class="chip">${sups.length}</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Supplier</th><th>Buyer</th><th class="num">Orders expected late, any date</th><th class="num">On time, 13 weeks</th><th class="num">Single-source parts</th></tr></thead>
+      <tbody>${sups.map((x) => `<tr><td><strong>${esc(x.s.name)}</strong></td><td>${esc(BUY[x.s.buyerId].name)}</td><td class="num">${x.risk}</td><td class="num ${x.otd < 0.8 ? 'bad-t' : ''}">${Math.round(x.otd * 100)}%</td><td class="num">${x.single || ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">None.</td></tr>'}</tbody>
+    </table></div>`;
   }
 
   function srcWhatIf() {
@@ -791,15 +838,19 @@
     return { list, used, saved };
   }
 
-  function srcSuppliers() {
+  function supplierRows() {
     const w = { from: addD(NOW, -90), to: NOW };
-    const rows = M.suppliers.map((s) => {
+    return M.suppliers.map((s) => {
       const ls = INC.filter((l) => l.supplierId === s.id && inPeriod(l, w));
       const rc = ls.filter((l) => l.received);
       const single = M.parts.filter((p) => p.approved.length === 1 && p.approved[0] === s.id).length;
       const risk = LINES.filter((l) => l.supplierId === s.id && l.atRisk).length;
       return { s, n: ls.length, otd: ls.length ? 1 - ls.filter(supplierSideLate).length / ls.length : null, val: sum(ls, (l) => l.value), ppv: sum(rc, ppvOf), exp: sum(ls, (l) => l.exp), single, risk };
     }).filter((r) => r.n > 0).sort((a, b) => a.otd - b.otd);
+  }
+
+  function srcSuppliers() {
+    const rows = supplierRows();
     return `<p class="muted">Last 13 weeks. On-time delivery here does not count lines we released late. Sorted with the weakest first.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Supplier</th><th>Region</th><th>Family</th><th>Buyer</th><th class="num">Deliveries due</th><th class="num">Value</th><th class="num">On time</th><th class="num">PPV</th><th class="num">Expedite</th><th class="num">Single-source parts</th><th class="num">Open lines at risk</th></tr></thead>
@@ -872,6 +923,21 @@
     return `
     <h1>Demand</h1>
     <p class="lede">${esc(viewName())}. Builds by machine model, forecast against actual, and what a forecast change does to parts on order.</p>
+    <div class="callout">
+      <strong class="big">Forecast change: ${d.cut.m}, ${mName(d.cut.from)} to ${mName(d.cut.to)}, down from ${drop} builds to ${sum(cutCells, (c) => c.latest)}</strong>
+      <p>Customer orders for these months moved out. ${sum(cutCells, (c) => c.a)} builds are still scheduled.</p>
+      <p>Parts for these builds not yet received: <strong>${rel.length}</strong> PO lines on order (${money(sum(rel, (l) => l.value))}) and <strong>${pl.length}</strong> lines not released yet (${money(sum(pl, (l) => l.value))}). Buyers need to know before they release or expedite.</p>
+      <div class="row"><span class="chip">Demand control agent</span><button class="btn" data-act="demandNotice">Draft a notice to the buyers</button>${S.sentDemand ? ' <span class="chip good">✓ Sent (simulated)</span>' : ''}</div>
+      <p class="muted">The forecast change is planted in the synthetic data. Which builds are cancelled is the planner's decision, so the notice lists every affected line.</p>
+    </div>
+
+    <h2>Parts on order for these builds <span class="chip">${rel.length}</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Part and supplier</th><th>PO</th><th>Buyer</th><th>Need date</th><th class="num">Quantity</th><th class="num">Value</th></tr></thead>
+      <tbody>${rel.slice().sort((a, b) => b.value - a.value).slice(0, 10).map((l) => `<tr><td><strong>${esc(l.desc)}</strong><div class="muted">${esc(l.supplier.name)}</div></td><td>${esc(l.po)}</td><td>${esc(nameOf(workerOf(l)))}</td><td>${fmtDs(l.needDate)}</td><td class="num">${l.qty.toLocaleString('en-US')}</td><td class="num">${money(l.value)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">None.</td></tr>'}</tbody>
+    </table></div>
+    ${rel.length > 10 ? '<p class="muted">The ten largest by value are shown. The notice lists every line.</p>' : ''}
+
     <h2>Builds per month</h2>
     <p class="muted">Past months: actual builds / forecast made three months before. This month and later: scheduled builds / latest forecast. A red number is the change since last month's forecast.</p>
     <div class="tablewrap"><table>
@@ -886,14 +952,6 @@
         <td class="num ${Math.abs(r.bias) > 0.15 ? 'bad-t' : ''}">${r.bias == null ? '' : (r.bias > 0 ? '+' : '') + Math.round(r.bias * 100) + '%'}${r.bias > 0.15 ? ' over-forecast' : r.bias < -0.15 ? ' under-forecast' : ''}</td></tr>`).join('')}</tbody>
     </table></div>
     <p class="muted">Accuracy = 1 − sum of |actual − forecast| ÷ sum of actual. Bias = (forecast − actual) ÷ actual. Months before ${mName(DATA_FROM.slice(0, 7))} have no data.</p>
-
-    <div class="callout">
-      <strong class="big">Forecast change: ${d.cut.m}, ${mName(d.cut.from)} to ${mName(d.cut.to)}, down from ${drop} builds to ${sum(cutCells, (c) => c.latest)}</strong>
-      <p>Customer orders for these months moved out. ${sum(cutCells, (c) => c.a)} builds are still scheduled.</p>
-      <p>Parts for these builds not yet received: <strong>${rel.length}</strong> PO lines on order (${money(sum(rel, (l) => l.value))}) and <strong>${pl.length}</strong> lines not released yet (${money(sum(pl, (l) => l.value))}). Buyers need to know before they release or expedite.</p>
-      <div class="row"><span class="chip">Demand control agent</span><button class="btn" data-act="demandNotice">Draft a notice to the buyers</button>${S.sentDemand ? ' <span class="chip good">✓ Sent (simulated)</span>' : ''}</div>
-      <p class="muted">The forecast change is planted in the synthetic data. Which builds are cancelled is the planner's decision, so the notice lists every affected line.</p>
-    </div>
 
     <h2>Parts used in all three models</h2>
     <p class="muted">A forecast change in any model moves these parts. They are also the best candidates for larger order quantities.</p>
@@ -1232,6 +1290,7 @@ ${buyerSign()}
           block: r.flags.find((f) => f.startsWith('Over')) || (design ? 'open design change' : '') });
         render(); break;
       }
+      case 'srcOpen': S.srcPart = ds.pn; S.srcIn = {}; S.srcTab = 'whatif'; render(); window.scrollTo(0, 0); break;
       case 'delProp': S.props = S.props.filter((x) => x.pn !== ds.pn); render(); break;
       case 'moqDraft': dlg.innerHTML = moqDraftHtml(S.props.find((x) => x.pn === ds.pn)); if (!dlg.open) dlg.showModal(); break;
       case 'demandNotice': dlg.innerHTML = demandNoticeHtml(); if (!dlg.open) dlg.showModal(); break;
