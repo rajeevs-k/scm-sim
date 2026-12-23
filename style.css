@@ -160,6 +160,7 @@ button.btn:disabled { opacity: .5; cursor: default; }
 
 /* the row of main numbers */
 .kp { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--rule); margin-top: 18px; }
+.kp.n3 { grid-template-columns: repeat(3, 1fr); }
 .kp > div { padding: 14px 16px 4px; border-right: 1px solid var(--line); }
 .kp > div:first-child { padding-left: 0; }
 .kp > div:last-child { border-right: 0; padding-right: 0; }
@@ -186,6 +187,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .card td:last-child { padding-right: 0; }
 .tablewrap { overflow-x: auto; border-top: 2px solid var(--rule); }
 .tablewrap table th:first-child, .tablewrap table td:first-child { padding-left: 4px; }
+.grouped tbody th { font-size: 15px; font-weight: 650; color: var(--ink); background: var(--panel); white-space: normal; }
+.grouped td { vertical-align: middle; }
 tr.click { cursor: pointer; }
 tr.click:hover td, tr.click:focus-visible td { background: var(--panel); }
 
@@ -233,7 +236,7 @@ pre.draft {
 
 /* ---------- narrow screens: the side menu becomes a row that scrolls sideways ---------- */
 @media (max-width: 1100px) {
-  .kp { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .kp, .kp.n3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .kp > div, .kp > div:first-child { padding: 12px 12px 4px 0; border-right: 0; }
 }
 @media (max-width: 900px) {
@@ -257,7 +260,7 @@ pre.draft {
   .clock { padding-left: 18px; margin-top: 0; }
   .side { grid-template-columns: minmax(0, 1fr); }
   .rights { padding-bottom: 0; }
-  .kp, .tiles { grid-template-columns: 1fr 1fr; }
+  .kp, .kp.n3, .tiles { grid-template-columns: 1fr 1fr; }
   .bars .b { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 3.4em; gap: 10px; }
   .kv { grid-template-columns: 1fr; }
 }
