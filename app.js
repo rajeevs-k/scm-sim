@@ -216,6 +216,30 @@
     save();
   }
 
+  /* ----- A buyer's own orders: what is late, by supplier, and what to release next ----- */
+  function buyerOrders(soon) {
+    // An overdue order counts the days so far. An order on the way counts the days it is expected to miss by.
+    const days = (l) => (l.overdue ? l.daysLate : diff(l.expected, l.needDate));
+    const lines = LINES.filter((l) => inWork(l) && l.overdue && included(l)).concat(soon).sort((a, b) => days(b) - days(a));
+    const groups = [...groupBy(lines, (l) => l.supplierId)];   // the lines are sorted, so the worst supplier comes first
+    const rel = LINES.filter((l) => inWork(l) && l.planned && l.releaseBy <= addD(NOW, 14)).sort((a, b) => a.releaseBy.localeCompare(b.releaseBy));
+    return `<h2>Orders late or expected late <span class="chip">${lines.length}</span></h2>
+    <div class="tablewrap"><table class="grouped">
+      <thead><tr><th>Part</th><th>PO</th><th>Need date</th><th>Expected</th><th class="num">Days late</th><th></th></tr></thead>
+      ${groups.map(([sid, ls]) => `<tbody><tr><th colspan="6" scope="rowgroup">${esc(SUP[sid].name)} <span class="muted">· ${ls.length} order${ls.length > 1 ? 's' : ''}</span></th></tr>
+        ${ls.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td>${esc(l.desc)}${doneChips('open:' + l.id)}</td><td>${esc(l.po)}</td><td>${fmtDs(l.needDate)}</td>
+          <td>${l.expected <= NOW ? `<span class="muted">${fmtDs(l.expected)}, passed</span>` : fmtDs(l.expected)}</td><td class="num bad-t">${days(l)}${l.overdue ? ' so far' : ''}</td>
+          <td class="num"><button class="btn" data-act="item" data-item="open:${l.id}">Actions</button></td></tr>`).join('')}</tbody>`).join('') || '<tbody><tr><td colspan="6" class="muted">Nothing is late.</td></tr></tbody>'}
+    </table></div>
+
+    <h2>To release in the next two weeks <span class="chip">${rel.length}</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Release by</th><th>Part and supplier</th><th class="num">Quantity</th><th class="num">Value</th><th>Need date</th></tr></thead>
+      <tbody>${rel.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td><strong>${fmtDs(l.releaseBy)}</strong></td><td><strong>${esc(l.desc)}</strong><div class="muted">${esc(l.supplier.name)}</div></td>
+        <td class="num">${l.qty.toLocaleString('en-US')}</td><td class="num">${money(l.value)}</td><td>${fmtDs(l.needDate)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nothing to release.</td></tr>'}</tbody>
+    </table></div>`;
+  }
+
   /* ----- Account summary ----- */
   function rSummary() {
     const p = period();
@@ -229,6 +253,16 @@
     const total = stopC + exp + wait;
     const stops = sc.filter((l) => l.stopH > 0);
     const out = LINES.filter((l) => l.past && !l.planned && !included(l) && inPeriod(l, p) && inView(l)).length;
+    const tile = {
+      value: `<div>Order value placed<b>${money(sum(placed, (l) => l.value))}</b><small>${poCount} POs, ${placed.length} lines released in the period</small></div>`,
+      onTime: `<div>On-time delivery<b>${pct(onTime, sc.length)}</b><small>${onTime} of ${sc.length} deliveries due arrived by the need date</small></div>`,
+      late: `<div>Late deliveries<b>${late.length}</b><small>${money(sum(late, (l) => l.value))} of value · ${late.filter((l) => !l.received).length} still open</small></div>`,
+      stops: `<div>Line stop hours<b>${H} h</b><small>${stops.length} stops</small></div>`,
+      cost: `<div>Cost of the misses<b>${money(total)}</b><small>Line stop, expedite and waiting kits</small></div>`,
+    };
+    // A buyer opens on their own orders. Line stop hours and cost stay on the Analysis screen.
+    const buyer = !!ME().buyerId;
+    const tiles = buyer ? [tile.onTime, tile.value, tile.late] : [tile.value, tile.onTime, tile.late, tile.stops, tile.cost];
     // Orders on the way that will miss a need date in the next 30 days.
     const soon = LINES.filter((l) => inWork(l) && l.atRisk && included(l) && l.needDate <= addD(NOW, 30))
       .sort((a, b) => a.needDate.localeCompare(b.needDate) || b.expected.localeCompare(a.expected));
@@ -239,20 +273,14 @@
     </div>
     ${periodBar()}
     ${out ? `<p class="muted">${out} PO lines in this period are not counted because their data does not join cleanly. ${has('lead') ? 'See Data check.' : 'The Team lead is checking them.'}</p>` : ''}
-    <div class="kp">
-      <div>Order value placed<b>${money(sum(placed, (l) => l.value))}</b><small>${poCount} POs, ${placed.length} lines released in the period</small></div>
-      <div>On-time delivery<b>${pct(onTime, sc.length)}</b><small>${onTime} of ${sc.length} deliveries due arrived by the need date</small></div>
-      <div>Late deliveries<b>${late.length}</b><small>${money(sum(late, (l) => l.value))} of value · ${late.filter((l) => !l.received).length} still open</small></div>
-      <div>Line stop hours<b>${H} h</b><small>${stops.length} stops</small></div>
-      <div>Cost of the misses<b>${money(total)}</b><small>Line stop, expedite and waiting kits</small></div>
-    </div>
+    <div class="kp n${tiles.length}">${tiles.join('')}</div>
 
-    <h2>Open orders expected late <span class="chip">${soon.length}</span></h2>
+    ${buyer ? buyerOrders(soon) : `<h2>Open orders expected late <span class="chip">${soon.length}</span></h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Part and supplier</th><th>PO</th>${has('lead') ? '<th>Buyer</th>' : ''}<th>Need date</th><th>Expected</th><th class="num">Days late</th></tr></thead>
       <tbody>${soon.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td><strong>${esc(l.desc)}</strong><div class="muted">${esc(l.supplier.name)}</div></td>
         <td>${esc(l.po)}</td>${has('lead') ? `<td>${buyerPick(l)}</td>` : ''}<td>${fmtDs(l.needDate)}</td><td>${fmtDs(l.expected)}</td><td class="num bad-t">${diff(l.expected, l.needDate)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Nothing is expected late.</td></tr>'}</tbody>
-    </table></div>`;
+    </table></div>`}`;
   }
 
   /* ----- Late deliveries ----- */
