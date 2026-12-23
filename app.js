@@ -183,7 +183,11 @@
   const ALL = [['summary', 'Account summary', 'buyer'], ['late', 'Late deliveries', 'buyer'], ['patterns', 'Analysis', 'buyer'], ['open', 'Open orders', 'buyer'],
     ['check', 'Data check', 'lead'], ['finance', 'Finance', 'finance'], ['sourcing', 'Sourcing', 'sourcing'], ['demand', 'Demand', 'demand']];
   const screens = () => ALL.filter((s) => has(s[2]));
+  // The synthetic data message can be closed. It comes back on every screen change and on refresh.
+  const showBanner = (on) => { $('#banner').hidden = !on; };
   let screen = 'summary';
+  // 'your-data' is a page of its own, outside the demo company: no menu, no synthetic numbers.
+  const YOURS = 'your-data';
 
   function renderTop() {
     $('#steps').innerHTML = screens().map(([id, name]) => `<button data-go="${id}" ${id === screen ? 'aria-current="page"' : ''}>${name}</button>`).join('');
@@ -194,7 +198,16 @@
     $('#clock').innerHTML = `<strong>${cw(TODAY)}</strong> · ${fmtD(TODAY)}<span class="muted"> · data as of ${fmtDs(NOW)}</span>`;
   }
 
+  function rYours() {
+    return `<h1>Your data</h1>
+    <p class="lede big">Under construction. Stay tuned for updates.</p>`;
+  }
+
   function render() {
+    const yours = screen === YOURS;
+    document.querySelectorAll('#modes button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.mode === 'mine') === yours)));
+    ['#side', '#clock', '#demo-note'].forEach((id) => { $(id).hidden = yours; });
+    if (yours) { showBanner(false); $('#view').innerHTML = rYours(); return; }
     if (!screens().some((s) => s[0] === screen)) screen = screens()[0][0];
     INC = compute();
     renderTop();
@@ -1162,11 +1175,15 @@ ${buyerSign()}
   }
 
   /* ---------- events ---------- */
-  // The synthetic data message can be closed. It comes back on every screen change and on refresh.
-  const showBanner = (on) => { $('#banner').hidden = !on; };
   function go(id) { showBanner(true); screen = id; history.replaceState(null, '', location.search + '#' + id); render(); window.scrollTo(0, 0); $('#view').focus({ preventScroll: true }); }
 
   function onClick(e) {
+    const md = e.target.closest('[data-mode]');
+    if (md) {
+      const id = md.dataset.mode === 'mine' ? YOURS : screens()[0][0];
+      if ((id === YOURS) !== (screen === YOURS)) go(id);
+      return;
+    }
     const g = e.target.closest('[data-go]');
     if (g) { go(g.dataset.go); return; }
     const t = e.target.closest('[data-act]');
@@ -1273,12 +1290,12 @@ ${buyerSign()}
   });
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
-    if (screens().some((s) => s[0] === h) && h !== screen) { showBanner(true); screen = h; render(); }
+    if ((h === YOURS || screens().some((s) => s[0] === h)) && h !== screen) { showBanner(true); screen = h; render(); }
   });
 
   $('#banner-close').addEventListener('click', () => { showBanner(false); $('#view').focus({ preventScroll: true }); });
 
   const h0 = location.hash.slice(1);
-  if (ALL.some((s) => s[0] === h0)) screen = h0;
+  if (h0 === YOURS || ALL.some((s) => s[0] === h0)) screen = h0;
   render();
 })();
