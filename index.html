@@ -18,11 +18,15 @@
     <strong class="logo">scm-sim</strong>
     <span class="muted">Supply chain mockup</span>
   </div>
+  <div class="seg" id="modes" role="group" aria-label="Whose data">
+    <button type="button" data-mode="demo">Demo company</button>
+    <button type="button" data-mode="mine">Your data</button>
+  </div>
   <div class="clock" id="clock"></div>
 </header>
 
 <div class="shell">
-  <div class="side">
+  <div class="side" id="side">
     <label class="viewas">
       <span>View as</span>
       <select id="viewas"></select>
@@ -39,7 +43,7 @@
     <main id="view" tabindex="-1"></main>
 
     <footer>
-      <p>All data is synthetic and every number is an assumption. Agent actions are simulated and nothing leaves your browser. Notes live in this browser tab only.</p>
+      <p id="demo-note">All data is synthetic and every number is an assumption. Agent actions are simulated and nothing leaves your browser. Notes live in this browser tab only.</p>
       <p>
         <a href="https://github.com/rajeevs-k/scm-sim/blob/main/specs/spec-v4.md" target="_blank" rel="noopener">Spec</a> ·
         <a href="https://github.com/rajeevs-k/scm-sim/discussions" target="_blank" rel="noopener">Say what is useful or wrong</a>
