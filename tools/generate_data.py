@@ -107,6 +107,23 @@ NAMES = {
     "Connectors and cables": ["M12 connector", "Cable assembly", "Terminal block", "Harness", "Plug connector"],
     "Fasteners and hardware": ["Hex screw", "Washer", "Nut", "Dowel pin", "Clamp", "Rivet", "Spring pin"],
 }
+# What the item master says about each kind of part, next to its name.
+ABOUT = {
+    "Servo motor": "AC servo motor with encoder", "Drive controller": "Motor drive controller, cabinet mounted",
+    "Gear motor": "Motor with built-in gear reducer", "Brake motor": "Motor with holding brake", "Servo drive": "Amplifier for servo motor",
+    "Planetary gearbox": "Low-backlash planetary reducer", "Worm gearbox": "Right-angle worm reducer", "Helical gearbox": "Inline helical reducer",
+    "Hydraulic cylinder": "Double-acting press cylinder", "Pump unit": "Hydraulic pump with motor", "Manifold block": "Machined block for valves",
+    "Pressure valve": "Pressure relief valve", "Accumulator": "Pressure storage vessel", "Servo valve": "Flow control valve for press cylinder",
+    "Housing casting": "Cast iron gearbox housing", "Bracket casting": "Cast iron support bracket", "Base casting": "Cast iron machine base",
+    "Flange casting": "Cast iron mounting flange", "Cover panel": "Painted steel cover", "Mounting plate": "Laser-cut steel plate",
+    "Guard panel": "Safety guard, painted steel", "Bracket": "Bent steel bracket", "Chassis tray": "Folded tray for electronics",
+    "Control board": "Circuit board for machine control", "Sensor module": "Position sensor with cable", "Relay module": "Safety relay, rail mounted",
+    "I/O card": "Input and output card for controller", "Power supply": "24 V DC supply, rail mounted",
+    "M12 connector": "Round sensor connector, screw lock", "Cable assembly": "Cable cut to length with connectors",
+    "Terminal block": "Wire terminal, rail mounted", "Harness": "Wire harness for control cabinet", "Plug connector": "Multi-pin plug for cabinet wiring",
+    "Hex screw": "Hex head screw, zinc plated", "Washer": "Flat washer, zinc plated", "Nut": "Hex nut, zinc plated",
+    "Dowel pin": "Hardened steel locating pin", "Clamp": "Steel clamp for hoses and cables", "Rivet": "Blind rivet, aluminium", "Spring pin": "Slotted steel pin",
+}
 PART_SPEC = [
     ("Motors and drives", "A", 6), ("Motors and drives", "B", 4),
     ("Gearboxes", "A", 4), ("Gearboxes", "B", 2),
@@ -672,6 +689,7 @@ SIZE = {"Motors and drives": "Medium", "Gearboxes": "Large", "Hydraulics": "Medi
         "Sheet metal": "Large", "Electronics": "Small", "Connectors and cables": "Small", "Fasteners and hardware": "Small"}
 for p_ in parts:
     c = p_["cls"]
+    p_["about"] = ABOUT[p_["desc"].rsplit(" ", 1)[0]]
     p_["size"] = SIZE[p_["family"]]
     p_["moq"] = 1 if c == "A" else R2.choice([10, 20, 25, 50]) if c == "B" else R2.choice([500, 1000, 2000, 5000])
     p_["breaks"] = [] if c == "A" else [
