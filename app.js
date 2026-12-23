@@ -56,7 +56,7 @@
   /* ---------- session state (this tab only) ---------- */
   const KEY = 'scm-sim-v3';
   let S = {
-    view: 'lead', srcTab: 'whatif', srcPart: '', srcIn: {}, props: [], budget: 20000, sentDemand: false, period: 'r13', from: '', to: '', oq: 'this', fixes: {}, dup: {}, tags: {}, notes: {}, done: {}, watch: {},
+    view: 'lead', srcTab: 'whatif', srcPart: '', srcIn: {}, props: [], budget: 20000, sentDemand: false, period: 'r13', from: '', to: '', oq: 'this', fixes: {}, dup: {}, tags: {}, notes: {}, done: {}, watch: {}, cover: {},
     reports: [], rfq: { sent: false, offset: 0, item: null }, rankBy: 'stop', clsF: 'all', causeF: 'all', patTab: 'supplier',
     dc: { issuesOnly: true, buyer: 'all', supplier: 'all', q: '', limit: 100 },
   };
@@ -115,6 +115,11 @@
   const has = (r) => ME().rights.includes(r);
   const nameOf = (id) => (BUY[id] ? BUY[id].name : (PEOPLE.find((p) => p.id === id) || { name: id }).name);
   const inView = (l) => !ME().buyerId || l.curBuyerId === ME().buyerId;
+  /* The team lead can give one open order to another buyer, for example during a vacation.
+     It moves the work only: past results stay with the supplier's own buyer. */
+  const workerOf = (l) => S.cover[l.id] || l.curBuyerId;
+  const inWork = (l) => !ME().buyerId || workerOf(l) === ME().buyerId;
+  const buyerPick = (l) => `<select data-act="cover" data-id="${l.id}" aria-label="Buyer for ${esc(l.desc)}, PO ${esc(l.po)}">${M.buyers.map((b) => `<option value="${b.id}" ${workerOf(l) === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>`;
   const viewName = () => ME().name + ', ' + ME().title + (ME().buyerId ? ' (own suppliers)' : '');
 
   function compute() {
@@ -153,7 +158,7 @@
         <select data-act="period">${opt('r13', 'Rolling 13 weeks')}${opt('tq', 'This quarter to date')}${opt('pq', 'Previous quarter')}${opt('fy', 'Financial year to date')}${opt('pfy', 'Previous financial year')}${opt('custom', 'Choose dates')}</select></label>
       ${S.period === 'custom' ? `<label class="row" style="gap:6px"><span class="muted">From</span><input type="date" data-act="from" value="${esc(S.from || addD(NOW, -90))}" min="${DATA_FROM}" max="${NOW}"></label>
         <label class="row" style="gap:6px"><span class="muted">To</span><input type="date" data-act="to" value="${esc(S.to || NOW)}" min="${DATA_FROM}" max="${NOW}"></label>` : ''}
-      <span class="muted">${fmtD(p.from)} (${cw(p.from)}) to ${fmtD(p.to)} (${cw(p.to)}). ${dateBasis || 'Lines count by need date.'}${S.period === 'fy' || S.period === 'pfy' ? ' Financial year = calendar year (assumption).' : ''}</span>
+      <span class="muted">${fmtD(p.from)} (${cw(p.from)}) to ${fmtD(p.to)} (${cw(p.to)}). ${dateBasis || 'Deliveries count by need date.'}${S.period === 'fy' || S.period === 'pfy' ? ' Financial year = calendar year (assumption).' : ''}</span>
       ${p.from < DATA_FROM ? `<span class="chip warn">The synthetic data starts ${fmtD(DATA_FROM)}</span>` : ''}
     </div>`;
   }
@@ -175,7 +180,7 @@
   const agentChip = (k, extra) => `<span class="chip ${AGENT[k][1]}">${AGENT[k][0]}${extra ? ' · ' + extra : ''}</span>`;
 
   /* ---------- screens ---------- */
-  const ALL = [['summary', 'Account summary', 'buyer'], ['late', 'Past due', 'buyer'], ['patterns', 'Analysis', 'buyer'], ['open', 'Open orders', 'buyer'],
+  const ALL = [['summary', 'Account summary', 'buyer'], ['late', 'Late deliveries', 'buyer'], ['patterns', 'Analysis', 'buyer'], ['open', 'Open orders', 'buyer'],
     ['check', 'Data check', 'lead'], ['finance', 'Finance', 'finance'], ['sourcing', 'Sourcing', 'sourcing'], ['demand', 'Demand', 'demand']];
   const screens = () => ALL.filter((s) => has(s[2]));
   let screen = 'summary';
@@ -210,13 +215,10 @@
     const stopC = H * RATE, exp = sum(sc, (l) => l.exp), wait = sum(sc, (l) => l.wait);
     const total = stopC + exp + wait;
     const stops = sc.filter((l) => l.stopH > 0);
-    const bc = stops.filter((l) => l.cls !== 'A');
     const out = LINES.filter((l) => l.past && !l.planned && !included(l) && inPeriod(l, p) && inView(l)).length;
-    const parts3 = [['Line stop', stopC, '#7aa2e3', `${H} h × ${moneyFull(RATE)}`], ['Expedite', exp, '#e0a458', 'Freight, overtime, premium'], ['Waiting kits', wait, '#8fbf9f', `Kit value × ${Math.round(CARRY * 100)}% × days late ÷ 365`]];
-    const cls = ['A', 'B', 'C'].map((c) => {
-      const x = sc.filter((l) => l.cls === c), lt = x.filter((l) => l.late);
-      return { c, n: x.length, v: sum(x, (l) => l.value), lt: lt.length, lv: sum(lt, (l) => l.value), h: sum(x, (l) => l.stopH), s: x.filter((l) => l.stopH > 0).length };
-    });
+    // Orders on the way that will miss a need date in the next 30 days.
+    const soon = LINES.filter((l) => inWork(l) && l.atRisk && included(l) && l.needDate <= addD(NOW, 30))
+      .sort((a, b) => a.needDate.localeCompare(b.needDate) || b.expected.localeCompare(a.expected));
     return `
     <div class="row" style="justify-content:space-between;align-items:flex-end">
       <div><h1>Account summary</h1><p class="lede">${esc(viewName())} · ${esc(p.label)}</p></div>
@@ -224,42 +226,23 @@
     </div>
     ${periodBar()}
     ${out ? `<p class="muted">${out} PO lines in this period are not counted because their data does not join cleanly. ${has('lead') ? 'See Data check.' : 'The Team lead is checking them.'}</p>` : ''}
-    <div class="grid tiles">
-      <div class="card tile"><div class="l">Order value placed</div><div class="v">${money(sum(placed, (l) => l.value))}</div><div class="s">${poCount} POs, ${placed.length} lines released in the period</div></div>
-      <div class="card tile"><div class="l">On-time delivery</div><div class="v">${pct(onTime, sc.length)}</div><div class="s">${onTime} of ${sc.length} PO lines due were received by the need date</div></div>
-      <div class="card tile"><div class="l">Past due lines</div><div class="v">${late.length}</div><div class="s">${money(sum(late, (l) => l.value))} of value · ${late.filter((l) => !l.received).length} still open</div></div>
-      <div class="card tile"><div class="l">Line stop hours</div><div class="v">${H} h</div><div class="s">${stops.length} stops</div></div>
-      <div class="card tile"><div class="l">Cost of the misses</div><div class="v">${money(total)}</div><div class="s">Line stop, expedite and waiting kits</div></div>
+    <div class="kp">
+      <div>Order value placed<b>${money(sum(placed, (l) => l.value))}</b><small>${poCount} POs, ${placed.length} lines released in the period</small></div>
+      <div>On-time delivery<b>${pct(onTime, sc.length)}</b><small>${onTime} of ${sc.length} deliveries due arrived by the need date</small></div>
+      <div>Late deliveries<b>${late.length}</b><small>${money(sum(late, (l) => l.value))} of value · ${late.filter((l) => !l.received).length} still open</small></div>
+      <div>Line stop hours<b>${H} h</b><small>${stops.length} stops</small></div>
+      <div>Cost of the misses<b>${money(total)}</b><small>Line stop, expedite and waiting kits</small></div>
     </div>
 
-    <div class="grid cols2" style="margin-top:12px">
-      <div class="card">
-        <h3 style="margin-top:0">What the misses cost</h3>
-        <div class="stack" role="img" aria-label="Split of the cost">${parts3.map((x) => `<i style="width:${total ? (100 * x[1]) / total : 0}%;background:${x[2]}"></i>`).join('')}</div>
-        <table style="margin-top:8px"><tbody>
-        ${parts3.map((x) => `<tr><td><span class="sw" style="background:${x[2]}"></span>${x[0]}<div class="muted">${x[3]}</div></td><td class="num">${money(x[1])}</td><td class="num">${pct(x[1], total)}</td></tr>`).join('')}
-        <tr><td><strong>Total</strong></td><td class="num"><strong>${money(total)}</strong></td><td></td></tr>
-        </tbody></table>
-        <p class="muted">Not counted: customer penalties, lost sales, late machine shipments.</p>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">Line stops by class of the part that arrived last</h3>
-        <table><tbody>${cls.map((r) => `<tr><td>${clsChip(r.c)}</td><td class="num">${r.s} stops</td><td class="num">${r.h} h</td></tr>`).join('')}</tbody></table>
-        <p class="muted">${stops.length ? `${bc.length} of ${stops.length} stops waited for a class B or C part. Every build needs its whole kit, so a cheap part stops the line as hard as an expensive one.` : 'No stops in this period.'}</p>
-        <h3>Inputs (assumptions)</h3>
-        <p class="muted">${moneyFull(RATE)} per line stop hour (placeholder, no benchmark). Carrying rate ${Math.round(CARRY * 100)}% a year (no source yet).</p>
-      </div>
-    </div>
-
-    <h2>By value class</h2>
+    <h2>Open orders expected late <span class="chip">${soon.length}</span></h2>
     <div class="tablewrap"><table>
-      <thead><tr><th>Class</th><th class="num">PO lines due</th><th class="num">Value</th><th class="num">Past due lines</th><th class="num">Past due %</th><th class="num">Late value</th><th class="num">Stop hours</th></tr></thead>
-      <tbody>${cls.map((r) => `<tr><td>${clsChip(r.c)}</td><td class="num">${r.n}</td><td class="num">${money(r.v)}</td><td class="num">${r.lt}</td><td class="num">${pct(r.lt, r.n)}</td><td class="num">${money(r.lv)}</td><td class="num">${r.h}</td></tr>`).join('')}</tbody>
-    </table></div>
-    <p class="muted">Class is set by line value. A is the top group of lines, about 65% of the value.</p>`;
+      <thead><tr><th>Part and supplier</th><th>PO</th>${has('lead') ? '<th>Buyer</th>' : ''}<th>Need date</th><th>Expected</th><th class="num">Days late</th></tr></thead>
+      <tbody>${soon.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td><strong>${esc(l.desc)}</strong><div class="muted">${esc(l.supplier.name)}</div></td>
+        <td>${esc(l.po)}</td>${has('lead') ? `<td>${buyerPick(l)}</td>` : ''}<td>${fmtDs(l.needDate)}</td><td>${fmtDs(l.expected)}</td><td class="num bad-t">${diff(l.expected, l.needDate)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Nothing is expected late.</td></tr>'}</tbody>
+    </table></div>`;
   }
 
-  /* ----- Past due ----- */
+  /* ----- Late deliveries ----- */
   const TAGS = ['Quality hold', 'Demand change', 'Design change', 'Supplier capacity', 'Other'];
 
   function rLate() {
@@ -269,8 +252,8 @@
     ls.sort((a, b) => (S.rankBy === 'stop' ? (b.stopH - a.stopH || b.exp - a.exp) : (b.exp - a.exp || b.stopH - a.stopH)) || b.daysLate - a.daysLate);
     const seg = (key, val, label) => `<button data-act="set" data-k="${key}" data-v="${val}" aria-pressed="${S[key] === val}">${label}</button>`;
     return `
-    <h1>Past due</h1>
-    <p class="lede">${esc(viewName())}. A line is past due if it arrived after the need date, or is still open past it. Select a line to see why, record a cause or report a discrepancy.</p>
+    <h1>Late deliveries</h1>
+    <p class="lede">${esc(viewName())}. A delivery is late if it arrived after the need date, or is still open past it. Select a line to see why, record a cause or report a discrepancy.</p>
     ${periodBar()}
     <div class="row" style="margin:10px 0">
       <span class="muted">Rank by</span><span class="seg">${seg('rankBy', 'stop', 'Line stop hours')}${seg('rankBy', 'exp', 'Expedite cost')}</span>
@@ -304,7 +287,7 @@
     <div class="dlg-h"><h2 id="dlg-title">${l.id} · ${esc(l.desc)}</h2>${clsChip(l.cls)}<button class="btn" data-act="close">Close</button></div>
     <div class="dlg-b">
       <dl class="kv">
-        <dt>Supplier</dt><dd>${esc(l.supplier.name)} · assigned to ${esc(BUY[l.curBuyerId].name)}${l.supplier.prevBuyerId ? ` (was ${esc(BUY[l.supplier.prevBuyerId].name)})` : ''}</dd>
+        <dt>Supplier</dt><dd>${esc(l.supplier.name)} · assigned to ${esc(nameOf(workerOf(l)))}${l.supplier.prevBuyerId ? ` (was ${esc(BUY[l.supplier.prevBuyerId].name)})` : ''}</dd>
         <dt>Part</dt><dd>${esc(l.pnShown)}${l.pnShown !== l.pn ? ` <span class="chip warn">item master: ${esc(l.pn)}</span>` : ''} · ${esc(l.family)}</dd>
         <dt>Build (kit)</dt><dd>${esc(l.buildId)}, kit date ${fmtD(l.needDate)} (${cw(l.needDate)})</dd>
         <dt>Order</dt><dd>${l.po ? 'PO ' + esc(l.po) + ' · ' : ''}${l.qty} × ${moneyFull(l.unit)} = ${moneyFull(l.value)} · ${esc(l.poType)}</dd>
@@ -325,6 +308,37 @@
     </div>`;
   }
 
+  /* ----- What the misses cost, and line stops by class (Analysis) ----- */
+  function missesHtml(sc) {
+    const H = sum(sc, (l) => l.stopH);
+    const stopC = H * RATE, exp = sum(sc, (l) => l.exp), wait = sum(sc, (l) => l.wait);
+    const total = stopC + exp + wait;
+    const stops = sc.filter((l) => l.stopH > 0);
+    const bc = stops.filter((l) => l.cls !== 'A');
+    const parts3 = [['Line stop', stopC, `${H} h × ${moneyFull(RATE)}`], ['Expedite', exp, 'Freight, overtime, premium'], ['Waiting kits', wait, `Kit value × ${Math.round(CARRY * 100)}% × days late ÷ 365`]];
+    const bars = (rows) => {
+      const top = Math.max(...rows.map((x) => x.n));
+      return `<div class="bars">${rows.map((x) => `<div class="b ${top && x.n === top ? 'hot' : ''}"><span>${x.name}<small>${x.sub}</small></span><i><u style="width:${top ? (100 * x.n) / top : 0}%"></u></i><b>${x.v}</b></div>`).join('')}</div>`;
+    };
+    const cls = ['A', 'B', 'C'].map((c) => { const x = stops.filter((l) => l.cls === c); return { c, s: x.length, h: sum(x, (l) => l.stopH) }; });
+    return `
+    <div class="grid cols2 split">
+      <div class="card">
+        <h2>What the misses cost</h2>
+        ${bars(parts3.map((x) => ({ name: x[0], n: x[1], sub: `${pct(x[1], total)} · ${x[2]}`, v: money(x[1]) })))}
+        <p class="total"><strong>Total</strong><strong>${money(total)}</strong></p>
+        <p class="muted">Not counted: customer penalties, lost sales, late machine shipments.</p>
+      </div>
+      <div class="card">
+        <h2>Line stops by class of the part that arrived last</h2>
+        ${bars(cls.map((r) => ({ name: 'Class ' + r.c, n: r.h, sub: `${r.s} stops`, v: `${r.h} h` })))}
+        <p class="muted">${stops.length ? `${bc.length} of ${stops.length} stops waited for a class B or C part. Every build needs its whole kit, so a cheap part stops the line as hard as an expensive one.` : 'No stops in this period.'}</p>
+        <h3>Inputs (assumptions)</h3>
+        <p class="muted">${moneyFull(RATE)} per line stop hour (placeholder, no benchmark). Carrying rate ${Math.round(CARRY * 100)}% a year (no source yet).</p>
+      </div>
+    </div>`;
+  }
+
   /* ----- Patterns ----- */
   function rPatterns() {
     const sc = scope();
@@ -337,25 +351,28 @@
       rows.sort((a, b) => b.late - a.late);
     } else {
       const f = sup ? supplierSideLate : (l) => l.late;
-      rows = [...groupBy(sc, key)].map(([k, a]) => ({ k, n: a.length, late: a.filter(f).length, h: sum(a, (l) => l.stopH), c: sum(a, (l) => l.cost) }));
+      rows = [...groupBy(sc, key)].map(([k, a]) => ({ k, n: a.length, late: a.filter(f).length, v: sum(a, (l) => l.value), lv: sum(a.filter(f), (l) => l.value), h: sum(a, (l) => l.stopH), c: sum(a, (l) => l.cost) }));
       if (sup) rows = rows.filter((r) => r.n >= 5);
       rows.sort((a, b) => (S.patTab === 'class' ? a.k.localeCompare(b.k) : b.late / b.n - a.late / a.n || b.late - a.late));
       if (sup) rows = rows.slice(0, 12);
     }
+    const byCls = S.patTab === 'class';
     const val = (r) => (S.patTab === 'cause' ? r.late : r.late / r.n);
     const maxv = Math.max(0.0001, ...rows.map(val));
     const stops = sc.filter((l) => l.stopH > 0).sort((a, b) => b.stopH - a.stopH).slice(0, 10);
     return `
     <h1>Analysis</h1>
-    <p class="lede">${esc(viewName())}. Cuts of the past due lines.</p>
+    <p class="lede">${esc(viewName())}. Cuts of the late deliveries.</p>
     ${periodBar()}
     <div class="row" style="margin:10px 0"><span class="seg">${tabs.map(([id, n]) => `<button data-act="set" data-k="patTab" data-v="${id}" aria-pressed="${S.patTab === id}">${n}</button>`).join('')}</span></div>
     ${patternNote(sc)}
     <div class="tablewrap"><table>
-      <thead><tr><th>${tabs.find((t) => t[0] === S.patTab)[1]}</th>${S.patTab === 'cause' ? '' : '<th class="num">PO lines</th>'}<th class="num">${sup ? 'Late, supplier side' : 'Late'}</th>${S.patTab === 'cause' ? '' : `<th class="num">${sup ? 'Share' : 'Late %'}</th>`}<th style="width:22%"></th><th class="num">Stop h</th><th class="num">Cost</th></tr></thead>
-      <tbody>${rows.map((r) => `<tr><td>${esc(r.k)}</td>${S.patTab === 'cause' ? '' : `<td class="num">${r.n}</td>`}<td class="num">${r.late}</td>${S.patTab === 'cause' ? '' : `<td class="num">${pct(r.late, r.n)}</td>`}
-          <td><div class="bar ${val(r) === maxv ? 'bad' : ''}"><i style="width:${(100 * val(r)) / maxv}%"></i></div></td><td class="num">${r.h}</td><td class="num">${money(r.c)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">No data.</td></tr>'}</tbody>
+      <thead><tr><th>${tabs.find((t) => t[0] === S.patTab)[1]}</th>${S.patTab === 'cause' ? '' : `<th class="num">Deliveries due</th>${byCls ? '<th class="num">Value</th>' : ''}`}<th class="num">${sup ? 'Late, supplier side' : 'Late'}</th>${byCls ? '<th class="num">Late value</th>' : ''}${S.patTab === 'cause' ? '' : `<th class="num">${sup ? 'Share' : 'Late %'}</th>`}<th style="width:22%"></th><th class="num">Stop h</th><th class="num">Cost</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td>${esc(r.k)}</td>${S.patTab === 'cause' ? '' : `<td class="num">${r.n}</td>${byCls ? `<td class="num">${money(r.v)}</td>` : ''}`}<td class="num">${r.late}</td>${byCls ? `<td class="num">${money(r.lv)}</td>` : ''}${S.patTab === 'cause' ? '' : `<td class="num">${pct(r.late, r.n)}</td>`}
+          <td><div class="bar ${val(r) === maxv ? 'bad' : ''}"><i style="width:${(100 * val(r)) / maxv}%"></i></div></td><td class="num">${r.h}</td><td class="num">${money(r.c)}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No data.</td></tr>'}</tbody>
     </table></div>
+    ${byCls ? '<p class="muted">Class is set by line value. A is the top group of lines, about 65% of the value.</p>' : ''}
+    ${missesHtml(sc)}
     <h2>Top ten delays by line stop hours</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Line</th><th>Part and supplier</th><th>Class</th><th class="num">Days late</th><th class="num">Stop h</th><th>Cause</th></tr></thead>
@@ -369,7 +386,7 @@
     if (S.patTab === 'supplier') {
       const g = [...groupBy(sc, (l) => l.supplier.name)].filter(([, a]) => a.length >= 5)
         .map(([k, a]) => [k, a.length, a.filter(supplierSideLate).length]).sort((a, b) => b[2] / b[1] - a[2] / a[1])[0];
-      return g ? `<div class="note-box warn"><strong>${esc(g[0])}</strong> is late on ${g[2]} of ${g[1]} PO lines (${pct(g[2], g[1])}), not counting lines we released late.</div>` : '';
+      return g ? `<div class="note-box warn"><strong>${esc(g[0])}</strong> is late on ${g[2]} of ${g[1]} deliveries (${pct(g[2], g[1])}), not counting lines we released late.</div>` : '';
     }
     if (S.patTab === 'family' || S.patTab === 'cause') {
       const bl = sc.filter((l) => l.late && (l.auto === 'Buyer' || l.auto === 'Both'));
@@ -407,7 +424,7 @@
   function openData() {
     const q = quarterWindow();
     const hi = recent13();
-    const mine = LINES.filter(inView);
+    const mine = LINES.filter(inWork);
     const attention = mine.filter((l) => (l.overdue && included(l)) || (l.atRisk && l.needDate >= q.from && l.needDate <= q.to))
       .filter((l) => S.oq === 'this' || !l.overdue)
       .sort((a, b) => (a.overdue === b.overdue ? a.needDate.localeCompare(b.needDate) : a.overdue ? -1 : 1));
@@ -448,7 +465,7 @@
       const days = diff(g.lines[0].releaseBy, NOW);
       return (days <= 7 ? `Release due in ${days} days.` : '') + (fam ? ' In the last 13 weeks many lines in this part family were released late.' : '');
     };
-    const whyRev = (g) => { const r = d.hi.rate[g.sid]; return `Late on ${r.late} of ${r.n} PO lines in the last 13 weeks (${pct(r.late, r.n)}), not counting lines we released late.`; };
+    const whyRev = (g) => { const r = d.hi.rate[g.sid]; return `Late on ${r.late} of ${r.n} deliveries in the last 13 weeks (${pct(r.late, r.n)}), not counting lines we released late.`; };
     const whyAuto = () => 'Class C, on time on every line in the last 13 weeks, no change after the PO.';
     return `
     <h1>Open orders</h1>
@@ -597,7 +614,7 @@
       <tbody>${qRows.map((r) => `<tr><td>${r.q}${r.partial ? ' <span class="muted">to date</span>' : ''}${r.from < DATA_FROM ? ' <span class="chip warn">partial data</span>' : ''}</td><td class="num">${money(r.pl)}</td><td class="num">${money(r.rc)}</td><td class="num">${sign(r.ppv)}</td><td class="num">${money(r.exp)}</td><td class="num">${money(r.stop)}</td></tr>`).join('')}</tbody>
     </table></div>
 
-    <div class="grid cols2" style="margin-top:12px">
+    <div class="grid cols2 split">
       <div class="card">
         <h3 style="margin-top:0">Expedite: who caused it</h3>
         <table><tbody>${byCause.map((r) => `<tr><td><strong>${r.k}</strong><div class="muted">${r.why}</div></td><td class="num">${r.n}</td><td class="num">${money(r.v)}</td></tr>`).join('')}</tbody></table>
@@ -744,7 +761,7 @@
     }).filter((r) => r.n > 0).sort((a, b) => a.otd - b.otd);
     return `<p class="muted">Last 13 weeks. On-time delivery here does not count lines we released late. Sorted with the weakest first.</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>Supplier</th><th>Region</th><th>Family</th><th>Buyer</th><th class="num">PO lines</th><th class="num">Value</th><th class="num">On time</th><th class="num">PPV</th><th class="num">Expedite</th><th class="num">Single-source parts</th><th class="num">Open lines at risk</th></tr></thead>
+      <thead><tr><th>Supplier</th><th>Region</th><th>Family</th><th>Buyer</th><th class="num">Deliveries due</th><th class="num">Value</th><th class="num">On time</th><th class="num">PPV</th><th class="num">Expedite</th><th class="num">Single-source parts</th><th class="num">Open lines at risk</th></tr></thead>
       <tbody>${rows.map((r) => `<tr><td>${esc(r.s.name)}${r.s.approved ? '' : ' <span class="chip warn">not approved</span>'}</td><td>${r.s.region}</td><td>${esc(r.s.family)}</td><td>${esc(BUY[r.s.buyerId].name)}</td><td class="num">${r.n}</td><td class="num">${money(r.val)}</td>
         <td class="num ${r.otd < 0.8 ? 'bad-t' : ''}">${Math.round(r.otd * 100)}%</td><td class="num">${sign(r.ppv)}</td><td class="num">${money(r.exp)}</td><td class="num">${r.single || ''}</td><td class="num">${r.risk || ''}</td></tr>`).join('')}</tbody>
     </table></div>`;
@@ -1145,7 +1162,9 @@ ${buyerSign()}
   }
 
   /* ---------- events ---------- */
-  function go(id) { screen = id; history.replaceState(null, '', location.search + '#' + id); render(); window.scrollTo(0, 0); $('#view').focus({ preventScroll: true }); }
+  // The synthetic data message can be closed. It comes back on every screen change and on refresh.
+  const showBanner = (on) => { $('#banner').hidden = !on; };
+  function go(id) { showBanner(true); screen = id; history.replaceState(null, '', location.search + '#' + id); render(); window.scrollTo(0, 0); $('#view').focus({ preventScroll: true }); }
 
   function onClick(e) {
     const g = e.target.closest('[data-go]');
@@ -1188,7 +1207,7 @@ ${buyerSign()}
         const ref = (($('#rep-ref') || {}).value || '').trim();
         const line = LINES.find((l) => l.id.toLowerCase() === ref.toLowerCase()) || LINES.find((l) => l.po === ref);
         if (!line) { $('#rep-err').textContent = 'No line or PO with that number.'; break; }
-        if (!inView(line)) { $('#rep-err').textContent = 'That line belongs to another buyer.'; break; }
+        if (!inView(line) && !inWork(line)) { $('#rep-err').textContent = 'That line belongs to another buyer.'; break; }
         S.reports.push({ by: ME().buyerId || ME().id, line: line.id, ref, issue: $('#rep-issue').value, note: $('#rep-note').value, status: 'open' });
         save();
         dlg.innerHTML = `<div class="dlg-b"><p><strong>Sent to the Team lead.</strong> Report on ${esc(line.id)} (PO ${esc(line.po)}).</p><div class="dlg-f"><button class="btn primary" data-act="close">Close</button></div></div>`;
@@ -1225,10 +1244,15 @@ ${buyerSign()}
 
   function onChange(e) {
     const t = e.target;
-    if (t.id === 'viewas') { S.view = t.value; screen = screens()[0][0]; history.replaceState(null, '', location.search + '#' + screen); render(); return; }
+    if (t.id === 'viewas') { showBanner(true); S.view = t.value; screen = screens()[0][0]; history.replaceState(null, '', location.search + '#' + screen); render(); return; }
     if (t.dataset && t.dataset.si) { S.srcIn[t.dataset.si] = t.value; render(); const el = document.querySelector(`[data-si="${t.dataset.si}"]`); if (el) el.focus(); return; }
     if (t.dataset && t.dataset.act === 'srcPart') { S.srcPart = t.value; S.srcIn = {}; render(); return; }
     if (t.dataset && t.dataset.act === 'budget') { S.budget = Number(t.value) || 0; render(); return; }
+    if (t.dataset && t.dataset.act === 'cover') {
+      const id = t.dataset.id;
+      if (t.value === LBY[id].curBuyerId) delete S.cover[id]; else S.cover[id] = t.value;
+      render(); const el = document.querySelector(`[data-act="cover"][data-id="${id}"]`); if (el) el.focus(); return;
+    }
     const a = t.dataset && t.dataset.act;
     if (a === 'causeF') S.causeF = t.value;
     else if (a === 'period') { S.period = t.value; if (t.value === 'custom' && !S.from) { S.from = addD(NOW, -90); S.to = NOW; } }
@@ -1249,8 +1273,10 @@ ${buyerSign()}
   });
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
-    if (screens().some((s) => s[0] === h) && h !== screen) { screen = h; render(); }
+    if (screens().some((s) => s[0] === h) && h !== screen) { showBanner(true); screen = h; render(); }
   });
+
+  $('#banner-close').addEventListener('click', () => { showBanner(false); $('#view').focus({ preventScroll: true }); });
 
   const h0 = location.hash.slice(1);
   if (ALL.some((s) => s[0] === h0)) screen = h0;
