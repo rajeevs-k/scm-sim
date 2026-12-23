@@ -181,8 +181,9 @@
 
   /* ---------- screens ---------- */
   const ALL = [['summary', 'Account summary', 'buyer'], ['late', 'Late deliveries', 'buyer'], ['patterns', 'Analysis', 'buyer'], ['open', 'Open orders', 'buyer'],
-    ['check', 'Data check', 'lead'], ['finance', 'Finance', 'finance'], ['sourcing', 'Sourcing', 'sourcing'], ['demand', 'Demand', 'demand']];
-  const screens = () => ALL.filter((s) => has(s[2]));
+    ['finance', 'Finance', 'finance'], ['sourcing', 'Sourcing', 'sourcing'], ['demand', 'Demand', 'demand'], ['check', 'Data check', 'lead', 'finance', 'sourcing', 'demand']];
+  const screens = () => ALL.filter((s) => s.slice(2).some(has));
+  const canCheck = () => screens().some((s) => s[0] === 'check');
   // The synthetic data message can be closed. It comes back on every screen change and on refresh.
   const showBanner = (on) => { $('#banner').hidden = !on; };
   let screen = 'summary';
@@ -225,7 +226,7 @@
     })).sort((a, b) => b.over + b.exp - a.over - a.exp);
     const bad = LINES.filter((l) => l.dq && !l.planned && !included(l));
     const reports = S.reports.filter((x) => x.status === 'open').length;
-    const issues = Object.keys(ISSUE).map((k) => [ISSUE[k], k === 'dup' ? new Set(bad.filter((l) => l.dq === k && !S.dup[l.key]).map((l) => l.key)).size : bad.filter((l) => l.dq === k).length]).concat([['Reported by buyers', reports]]).filter((x) => x[1] > 0);
+    const issues = Object.keys(ISSUE).map((k) => [ISSUE[k], k === 'dup' ? new Set(bad.filter((l) => l.dq === k && !S.dup[l.key]).map((l) => l.key)).size : bad.filter((l) => l.dq === k).length]).concat([['Reported discrepancies', reports]]).filter((x) => x[1] > 0);
     return `<div class="grid cols2 split">
       <div class="card"><h2>Late orders by buyer</h2><table>
         <thead><tr><th>Buyer</th><th class="num">Overdue</th><th class="num">Expected late</th><th class="num">To release in two weeks</th></tr></thead>
@@ -292,15 +293,15 @@
       <button class="btn" data-act="report">Report a discrepancy</button>
     </div>
     ${periodBar()}
-    ${out ? `<p class="muted">${out} PO lines in this period are not counted because their data does not join cleanly. ${has('lead') ? 'See Data check.' : 'The Team lead is checking them.'}</p>` : ''}
+    ${out ? `<p class="muted">${out} PO lines in this period are not counted because their data does not join cleanly. ${canCheck() ? 'See Data check.' : 'The Team lead is checking them.'}</p>` : ''}
     <div class="kp n${tiles.length}">${tiles.join('')}</div>
 
     ${buyer ? buyerOrders(soon) : `${leadOverview(soon)}
     <h2>Open orders expected late <span class="chip">${soon.length}</span></h2>
     <div class="tablewrap"><table>
-      <thead><tr><th>Part and supplier</th><th>PO</th>${has('lead') ? '<th>Buyer</th>' : ''}<th>Need date</th><th>Expected</th><th class="num">Days late</th></tr></thead>
-      <tbody>${soon.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td><strong>${esc(l.desc)}</strong><div class="muted">${esc(l.supplier.name)}</div></td>
-        <td>${esc(l.po)}</td>${has('lead') ? `<td>${buyerPick(l)}</td>` : ''}<td>${fmtDs(l.needDate)}</td><td>${fmtDs(l.expected)}</td><td class="num bad-t">${diff(l.expected, l.needDate)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Nothing is expected late.</td></tr>'}</tbody>
+      <thead><tr><th>Part</th><th>Supplier</th><th>PO</th>${has('lead') ? '<th>Buyer</th>' : ''}<th>Need date</th><th>Expected</th><th class="num">Days late</th></tr></thead>
+      <tbody>${soon.map((l) => `<tr class="click" tabindex="0" data-act="openLine" data-id="${l.id}"><td><strong>${esc(l.desc)}</strong><div>${esc(l.pn)}</div><div class="muted">${esc(PART[l.pn].about)}</div></td>
+        <td>${esc(l.supplier.name)}</td><td>${esc(l.po)}</td>${has('lead') ? `<td>${buyerPick(l)}</td>` : ''}<td>${fmtDs(l.needDate)}</td><td>${fmtDs(l.expected)}</td><td class="num bad-t">${diff(l.expected, l.needDate)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nothing is expected late.</td></tr>'}</tbody>
     </table></div>`}`;
   }
 
@@ -563,7 +564,7 @@
     ${trackerHtml()}`;
   }
 
-  /* ----- Data check (Team lead) ----- */
+  /* ----- Data check: everyone but the plain buyers sees it, only the Team lead approves a fix ----- */
   const ISSUE = { format: 'Part number not in the item master', dup: 'Same PO line key twice', unit: 'Unit differs: PO each, receipt box of 12' };
 
   function rCheck() {
@@ -579,7 +580,9 @@
     const open = S.reports.filter((r) => r.status === 'open');
     const fmtRows = LINES.filter((l) => l.dq === 'format' && !S.fixes[l.id]);
     const status = (l) => (l.planned ? 'To release' : l.received ? (l.late ? 'Received late' : 'Received') : l.overdue ? 'Overdue' : l.atRisk ? 'At risk' : 'On order');
+    const lead = has('lead');
     const fix = (l) => {
+      if (!lead) return `<button class="btn" data-act="report" data-line="${l.id}">Report</button>`;
       if (l.dq === 'format') return S.fixes[l.id] ? `<span class="chip good">Matched</span> <button class="btn" data-act="unfix" data-id="${l.id}">Undo</button>` : `<button class="btn" data-act="fix" data-id="${l.id}">Match to ${esc(l.pn)}</button>`;
       if (l.dq === 'dup') return S.dup[l.key] === l.id ? '<span class="chip good">Kept</span>' : S.dup[l.key] ? '<span class="chip">Left out</span>' : `<button class="btn" data-act="pickDup" data-key="${esc(l.key)}" data-id="${l.id}">Keep this row</button>`;
       if (l.dq === 'unit') return '<span class="muted">Ask the plant. Not summed, not converted.</span>';
@@ -588,26 +591,26 @@
     const opt = (v, t, cur) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${esc(t)}</option>`;
     return `
     <h1>Data check</h1>
-    <p class="lede">Every PO line, every supplier. The ${AGENT.info[0].toLowerCase()} flags rows that do not join cleanly. Nothing changes until you approve it. Source: ${esc(M.meta.source)}, as of ${fmtD(NOW)}.</p>
-    <h2>Reported by buyers <span class="chip">${open.length}</span></h2>
+    <p class="lede">Every PO line, every supplier. The ${AGENT.info[0].toLowerCase()} flags rows that do not join cleanly. Nothing changes until ${lead ? 'you approve' : 'the Team lead approves'} it. Source: ${esc(M.meta.source)}, as of ${fmtD(NOW)}.</p>
+    <h2>Reported discrepancies <span class="chip">${open.length}</span></h2>
     ${S.reports.length ? `<div class="tablewrap"><table><thead><tr><th>From</th><th>Line</th><th>Issue</th><th>Note</th><th>Status</th><th></th></tr></thead><tbody>
       ${S.reports.map((r, i) => `<tr><td>${esc(nameOf(r.by))}</td><td>${esc(r.line || r.ref)}</td><td>${esc(r.issue)}</td><td>${esc(r.note)}</td>
         <td>${r.status === 'open' ? '<span class="chip warn">Open</span>' : `<span class="chip">${esc(r.status)}</span>`}</td>
-        <td>${r.status === 'open' ? `<button class="btn" data-act="rep" data-i="${i}" data-s="Fixed">Mark fixed</button> <button class="btn" data-act="rep" data-i="${i}" data-s="Dismissed">Dismiss</button>` : ''}</td></tr>`).join('')}
-      </tbody></table></div>` : '<p class="muted">No reports yet. Buyers report from the Account summary or from a line.</p>'}
+        <td>${lead && r.status === 'open' ? `<button class="btn" data-act="rep" data-i="${i}" data-s="Fixed">Mark fixed</button> <button class="btn" data-act="rep" data-i="${i}" data-s="Dismissed">Dismiss</button>` : ''}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="muted">No reports yet.</p>'}
     <h2>PO lines</h2>
     <div class="row" style="margin:8px 0">
       <label class="row" style="gap:6px"><input type="checkbox" data-act="dcIssues" ${f.issuesOnly ? 'checked' : ''}> Only rows with an issue or a report</label>
       <select data-act="dcBuyer" aria-label="Buyer">${opt('all', 'All buyers', f.buyer)}${M.buyers.map((b) => opt(b.id, b.name, f.buyer)).join('')}</select>
       <select data-act="dcSup" aria-label="Supplier">${opt('all', 'All suppliers', f.supplier)}${M.suppliers.map((s) => opt(s.id, s.name, f.supplier)).join('')}</select>
       <input type="search" data-act="dcQ" placeholder="Search PO, part, line" value="${esc(f.q)}" aria-label="Search">
-      ${fmtRows.length ? `<button class="btn" data-act="fixAll">Match all ${fmtRows.length} part numbers</button>` : ''}
+      ${lead && fmtRows.length ? `<button class="btn" data-act="fixAll">Match all ${fmtRows.length} part numbers</button>` : ''}
       <span class="sp"></span><span class="muted">${total} rows</span>
     </div>
     <div class="tablewrap"><table>
       <thead><tr><th>Line</th><th>PO</th><th>Part as on the PO</th><th>Supplier</th><th>Buyer</th><th>Need</th><th>Status</th><th>Issue</th><th></th></tr></thead>
       <tbody>${ls.map((l) => `<tr><td>${l.id}</td><td>${esc(l.po)}</td><td>${esc(l.pnShown)}<div class="muted">${esc(l.desc)}</div></td><td>${esc(l.supplier.name)}</td><td>${esc(BUY[l.curBuyerId].name)}</td>
-        <td>${fmtDs(l.needDate)}</td><td>${status(l)}</td><td>${l.dq ? esc(ISSUE[l.dq]) : S.reports.some((r) => r.line === l.id) ? 'Reported by a buyer' : ''}</td><td>${fix(l)}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No rows.</td></tr>'}</tbody>
+        <td>${fmtDs(l.needDate)}</td><td>${status(l)}</td><td>${l.dq ? esc(ISSUE[l.dq]) : S.reports.some((r) => r.line === l.id) ? 'Reported' : ''}</td><td>${fix(l)}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No rows.</td></tr>'}</tbody>
     </table></div>
     ${total > ls.length ? `<div class="row end" style="margin-top:8px"><button class="btn" data-act="dcMore">Show more</button></div>` : ''}`;
   }
@@ -1048,6 +1051,7 @@ ${ME().name}
     const st = dlgState;
     if (st.mode === 'line') return lineDialog(LBY[st.id]);
     if (st.mode === 'report') return reportHtml(st.line);
+    if (st.mode === 'move') return moveHtml(st);
     const it = getItem(st.item);
     if (!it) return `<div class="dlg-b"><p>This item is not in the current view.</p><div class="dlg-f"><button class="btn" data-act="close">Close</button></div></div>`;
     if (st.mode === 'list') {
@@ -1239,6 +1243,42 @@ ${buyerSign()}
     </div>`;
   }
 
+  /* The team lead gives an order to another buyer: confirm first, then tell the three people involved. */
+  function moveHtml(st) {
+    const l = LBY[st.id], from = nameOf(st.from), to = nameOf(st.to);
+    const people = [ME().name, from, to];
+    if (st.step === 'ask') {
+      return `<div class="dlg-h"><h2 id="dlg-title">Do you want to confirm changes?</h2></div>
+      <div class="dlg-b"><dl class="kv">
+        <dt>Part</dt><dd><strong>${esc(l.desc)}</strong> · ${esc(l.pn)}</dd>
+        <dt>PO</dt><dd>${esc(l.po)}</dd>
+        <dt>Buyer</dt><dd>${esc(from)} → <strong>${esc(to)}</strong></dd></dl>
+        <div class="dlg-f"><button class="btn" data-act="close">No</button><button class="btn primary" data-act="moveYes">Yes</button></div></div>`;
+    }
+    if (st.step === 'sent') {
+      return `<div class="dlg-h"><h2 id="dlg-title">Email sent</h2><span class="sim">Simulated</span></div>
+      <div class="dlg-b"><p>${people.map(esc).join(', ')}</p>
+        <div class="dlg-f"><button class="btn primary" data-act="close">Close</button></div></div>`;
+    }
+    return `<div class="dlg-h"><h2 id="dlg-title">Send an email informing the change</h2><span class="sim">Simulated</span></div>
+    <div class="dlg-b"><pre class="draft">${esc(`To: ${people.join(', ')}
+Subject: PO ${l.po} moved from ${from} to ${to}
+
+Hello,
+
+PO ${l.po} is now with ${to}. ${from} had it before.
+
+Part: ${l.desc} (${l.pn})
+Supplier: ${l.supplier.name}
+Quantity: ${l.qty.toLocaleString('en-US')}
+Need date: ${fmtD(l.needDate)}
+Expected: ${fmtD(l.expected)}
+
+Regards,
+${ME().name}`)}</pre>
+      <div class="dlg-f"><button class="btn" data-act="close">Don't send</button><button class="btn primary" data-act="moveSend">Send email</button></div></div>`;
+  }
+
   /* RFQ tracker */
   function trackerHtml() {
     if (!S.rfq.sent || !S.rfq.item) return '';
@@ -1311,7 +1351,7 @@ ${buyerSign()}
         const ref = (($('#rep-ref') || {}).value || '').trim();
         const line = LINES.find((l) => l.id.toLowerCase() === ref.toLowerCase()) || LINES.find((l) => l.po === ref);
         if (!line) { $('#rep-err').textContent = 'No line or PO with that number.'; break; }
-        if (!inView(line) && !inWork(line)) { $('#rep-err').textContent = 'That line belongs to another buyer.'; break; }
+        if (!canCheck() && !inView(line) && !inWork(line)) { $('#rep-err').textContent = 'That line belongs to another buyer.'; break; }
         S.reports.push({ by: ME().buyerId || ME().id, line: line.id, ref, issue: $('#rep-issue').value, note: $('#rep-note').value, status: 'open' });
         save();
         dlg.innerHTML = `<div class="dlg-b"><p><strong>Sent to the Team lead.</strong> Report on ${esc(line.id)} (PO ${esc(line.po)}).</p><div class="dlg-f"><button class="btn primary" data-act="close">Close</button></div></div>`;
@@ -1322,6 +1362,12 @@ ${buyerSign()}
       case 'edit': dlgState.edit = true; showDlg(); break;
       case 'doneEdit': dlgState.text = ($('#edit-text') || {}).value; dlgState.edit = false; showDlg(); break;
       case 'back': dlgState = dlgState.item.startsWith('line:') ? { mode: 'line', id: dlgState.item.slice(5) } : { mode: 'list', item: dlgState.item }; showDlg(); break;
+      case 'moveYes': {
+        const st = dlgState;
+        if (st.to === LBY[st.id].curBuyerId) delete S.cover[st.id]; else S.cover[st.id] = st.to;
+        st.step = 'mail'; render(); showDlg(); break;
+      }
+      case 'moveSend': dlgState.step = 'sent'; showDlg(); break;
       case 'close': dlg.close(); break;
       case 'confirm': {
         const it = getItem(ds.item);
@@ -1353,9 +1399,9 @@ ${buyerSign()}
     if (t.dataset && t.dataset.act === 'srcPart') { S.srcPart = t.value; S.srcIn = {}; render(); return; }
     if (t.dataset && t.dataset.act === 'budget') { S.budget = Number(t.value) || 0; render(); return; }
     if (t.dataset && t.dataset.act === 'cover') {
-      const id = t.dataset.id;
-      if (t.value === LBY[id].curBuyerId) delete S.cover[id]; else S.cover[id] = t.value;
-      render(); const el = document.querySelector(`[data-act="cover"][data-id="${id}"]`); if (el) el.focus(); return;
+      // The list keeps the old buyer until the change is confirmed.
+      const id = t.dataset.id, from = workerOf(LBY[id]), to = t.value;
+      t.value = from; dlgState = { mode: 'move', id, from, to, step: 'ask' }; showDlg(); return;
     }
     const a = t.dataset && t.dataset.act;
     if (a === 'causeF') S.causeF = t.value;
@@ -1380,6 +1426,10 @@ ${buyerSign()}
     if ((h === YOURS || screens().some((s) => s[0] === h)) && h !== screen) { showBanner(true); screen = h; render(); }
   });
 
+  $('#dlg').addEventListener('close', () => {
+    const el = dlgState && dlgState.mode === 'move' && document.querySelector(`[data-act="cover"][data-id="${dlgState.id}"]`);
+    if (el) el.focus();
+  });
   $('#banner-close').addEventListener('click', () => { showBanner(false); $('#view').focus({ preventScroll: true }); });
 
   const h0 = location.hash.slice(1);
