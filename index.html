@@ -8,32 +8,45 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="banner" role="note">Synthetically generated data. Any similarity to a real company is accidental.</div>
+<div class="banner" id="banner" role="note">
+  <p>Synthetically generated data. Any similarity to a real company is accidental.</p>
+  <button type="button" id="banner-close" aria-label="Close this message">×</button>
+</div>
 
 <header class="top">
   <div class="brand">
-    <strong>scm-sim</strong>
+    <strong class="logo">scm-sim</strong>
     <span class="muted">Supply chain mockup</span>
   </div>
   <div class="clock" id="clock"></div>
-  <label class="viewas">
-    <span>View as</span>
-    <select id="viewas" aria-label="View as"></select>
-  </label>
-  <div class="rights" id="rights"></div>
 </header>
 
-<nav class="steps" id="steps" aria-label="Screens"></nav>
+<div class="shell">
+  <div class="side">
+    <label class="viewas">
+      <span>View as</span>
+      <select id="viewas"></select>
+    </label>
+    <div class="rights" id="rights"></div>
+    <nav class="steps" id="steps" aria-label="Screens"></nav>
+    <div class="projects">
+      <span>Projects</span>
+      <p>Will be developed shortly.</p>
+    </div>
+  </div>
 
-<main id="view" tabindex="-1"></main>
+  <div class="page">
+    <main id="view" tabindex="-1"></main>
 
-<footer>
-  <p>All data is synthetic and every number is an assumption. Agent actions are simulated and nothing leaves your browser. Notes live in this browser tab only.</p>
-  <p>
-    <a href="https://github.com/rajeevs-k/scm-sim/blob/main/specs/spec-v4.md" target="_blank" rel="noopener">Spec</a> ·
-    <a href="https://github.com/rajeevs-k/scm-sim/discussions" target="_blank" rel="noopener">Say what is useful or wrong</a>
-  </p>
-</footer>
+    <footer>
+      <p>All data is synthetic and every number is an assumption. Agent actions are simulated and nothing leaves your browser. Notes live in this browser tab only.</p>
+      <p>
+        <a href="https://github.com/rajeevs-k/scm-sim/blob/main/specs/spec-v4.md" target="_blank" rel="noopener">Spec</a> ·
+        <a href="https://github.com/rajeevs-k/scm-sim/discussions" target="_blank" rel="noopener">Say what is useful or wrong</a>
+      </p>
+    </footer>
+  </div>
+</div>
 
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 
